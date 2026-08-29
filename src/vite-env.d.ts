@@ -15,6 +15,7 @@ declare module '*.css' {
 // Vite environment variables
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string;
+  readonly VITE_WEB3FORMS_ACCESS_KEY: string;
   // Add more env variables here as needed
 }
 
