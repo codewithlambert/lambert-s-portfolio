@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "work", to: "/work" },
   { label: "services", to: "/services" },
   { label: "about", to: "/about" },
+  { label: "resume", to: "/resume" },
   { label: "contact", to: "/contact" },
 ];
 

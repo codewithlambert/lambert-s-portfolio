@@ -49,6 +49,43 @@
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--border)) hsl(var(--background));
   }
+
+  /* Printing (resume download): flip to a light, ink-friendly palette */
+  @media print {
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 0 0% 8%;
+      --card: 0 0% 97%;
+      --card-foreground: 0 0% 8%;
+      --border: 0 0% 82%;
+      --muted: 0 0% 90%;
+      --muted-foreground: 0 0% 32%;
+    }
+
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    header,
+    nav,
+    footer,
+    .custom-cursor-dot,
+    .custom-cursor-ring,
+    .cursor-trail-point {
+      display: none !important;
+    }
+
+    .scroll-fade-in,
+    .stagger-item,
+    .float,
+    .float-delayed {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 @layer utilities {
