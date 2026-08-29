@@ -1,12 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Download } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 
-const skills = ["javascript", "mysql", "postgresql", "rest apis", "git", "react", "node.js", "next.js", "typescript", "tailwind css", "supabase", "firebase", "groq api", "vercel", "cloudflare"];
+const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "ocr + llm pipelines", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture"];
 const experience = [
-  ["builder", "lynktern", "2026 — present"], 
-  ["intern", "niit port harcourt", "2025"], 
+  ["builder", "lynktern", "2025 — present"],
+  ["intern", "niit port harcourt", "2025"],
   ["freelance developer", "independent", "2024 — present"]
 ];
 const strengths = [
@@ -47,6 +48,13 @@ function AboutPage() {
                 <p>I'm currently a computer science student, but most of what I've learned came from building: breaking things, fixing them, and figuring out why they broke in the first place.</p>
                 <p>Right now, I'm building <span className="text-foreground font-medium">lynktern</span>, a platform focused on fixing how students manage SIWES and internships in Nigeria.</p>
               </div>
+              <Link
+                to="/resume"
+                className="mt-8 inline-flex items-center gap-2 rounded-full border border-foreground/70 px-6 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+              >
+                <Download className="h-4 w-4" />
+                download resume
+              </Link>
             </div>
             
             {/* Profile Card with Glassmorphism */}
@@ -65,7 +73,7 @@ function AboutPage() {
                   }}
                 />
               </div>
-              <h3 className="text-base font-semibold text-foreground">DORBOROBARI SAMUEL LAMBERTt</h3>
+              <h3 className="text-base font-semibold text-foreground">DORBOROBARI SAMUEL LAMBERT</h3>
               <p className="mt-1 text-sm text-muted-foreground">port harcourt, nigeria</p>
               <p className="mt-1 text-xs text-muted-foreground/60">backed by God.</p>
             </div>

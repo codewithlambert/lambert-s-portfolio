@@ -5,6 +5,7 @@ const navigation = [
   { label: "about", to: "/about" },
   { label: "projects", to: "/work" },
   { label: "services", to: "/services" },
+  { label: "resume", to: "/resume" },
   { label: "contact", to: "/contact" },
 ] as const;
 
