@@ -51,7 +51,7 @@ function WorkPage() {
   const matchRoute = useMatchRoute();
   const isCaseStudy = matchRoute({ to: "/work/$projectId", fuzzy: false });
 
-  useScrollAnimation();
+  useScrollAnimation([isCaseStudy]);
 
   if (isCaseStudy) {
     return <Outlet />;

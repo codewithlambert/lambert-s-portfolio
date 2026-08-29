@@ -3,7 +3,10 @@ import { Mail, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { GithubIcon, TwitterIcon } from "hugeicons-react";
 import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { submitForm } from "@/lib/submitForm";
 import React from "react";
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -41,7 +44,25 @@ function CalendarBooking() {
   const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
   const [step, setStep] = React.useState<'date' | 'time' | 'details'>('date');
-  
+  const [status, setStatus] = React.useState<SubmitStatus>('idle');
+
+  const handleBookingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!selectedDate || !selectedTime) return;
+    setStatus('submitting');
+    const formData = new FormData(e.currentTarget);
+    const ok = await submitForm({
+      subject: "New call booking — lambert.",
+      form_type: "booking",
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      topic: String(formData.get('topic') || ''),
+      date: selectedDate.toISOString(),
+      time: selectedTime,
+    });
+    setStatus(ok ? 'success' : 'error');
+  };
+
   const monthNames = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
   const dayNames = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   
@@ -102,32 +123,35 @@ function CalendarBooking() {
   const days = getDaysInMonth(currentDate);
 
   if (step === 'details' && selectedDate && selectedTime) {
+    if (status === 'success') {
+      return (
+        <div className="mx-auto max-w-2xl">
+          <div className="card-surface p-8 text-center">
+            <h2 className="text-2xl font-semibold mb-2">call booked.</h2>
+            <p className="text-sm text-muted-foreground">
+              thanks — i'll get back to you to confirm the details.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="mx-auto max-w-2xl">
-        <button 
+        <button
           onClick={() => setStep('time')}
           className="mb-6 flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft className="h-4 w-4" /> back to time slots
         </button>
-        
+
         <div className="card-surface p-8">
           <h2 className="text-2xl font-semibold mb-2">confirm your call</h2>
           <p className="text-sm text-muted-foreground mb-8">
             {selectedDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at {selectedTime}
           </p>
-          
-          <form 
-            name="booking" 
-            method="POST" 
-            data-netlify="true"
-            action="/success.html"
-            className="space-y-6"
-          >
-            <input type="hidden" name="form-name" value="booking" />
-            <input type="hidden" name="date" value={selectedDate.toISOString()} />
-            <input type="hidden" name="time" value={selectedTime} />
-            
+
+          <form onSubmit={handleBookingSubmit} className="space-y-6">
             <div>
               <label htmlFor="booking-name" className="block text-sm font-medium mb-2">name</label>
               <input
@@ -164,11 +188,19 @@ function CalendarBooking() {
               />
             </div>
 
+            {status === 'error' && (
+              <p className="text-sm text-red-400">
+                something went wrong sending that — try again, or email directly at{" "}
+                <a href="mailto:igweajurijosph@gmail.com" className="underline">igweajurijosph@gmail.com</a>.
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full bg-foreground text-background py-3 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
+              disabled={status === 'submitting'}
+              className="w-full bg-foreground text-background py-3 rounded-lg text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-60"
             >
-              confirm booking
+              {status === 'submitting' ? 'sending...' : 'confirm booking'}
             </button>
           </form>
         </div>
@@ -280,6 +312,22 @@ function CalendarBooking() {
 function ContactPage() {
   useScrollAnimation();
   const [showCalendar, setShowCalendar] = React.useState(false);
+  const [status, setStatus] = React.useState<SubmitStatus>('idle');
+
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus('submitting');
+    const formData = new FormData(e.currentTarget);
+    if (formData.get('bot-field')) return;
+    const ok = await submitForm({
+      subject: "New message — lambert.",
+      form_type: "contact",
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      message: String(formData.get('message') || ''),
+    });
+    setStatus(ok ? 'success' : 'error');
+  };
 
   return (
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
@@ -355,70 +403,79 @@ function ContactPage() {
             {/* Right - Message Form */}
             <div className="card-surface p-8">
               <h2 className="text-2xl font-semibold mb-6">send a message</h2>
-              <form 
-                name="contact" 
-                method="POST" 
-                data-netlify="true"
-                netlify-honeypot="bot-field"
-                action="/success.html"
-                className="space-y-6"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>
-                    Don't fill this out: <input name="bot-field" />
-                  </label>
-                </p>
-
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                    placeholder="your name"
-                  />
+              {status === 'success' ? (
+                <div className="text-center py-8">
+                  <p className="text-lg font-medium">message sent.</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    thanks for reaching out — i'll get back to you as soon as possible.
+                  </p>
                 </div>
+              ) : (
+                <form onSubmit={handleContactSubmit} className="space-y-6">
+                  <p className="hidden">
+                    <label>
+                      Don't fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </p>
 
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                    placeholder="your@email.com"
-                  />
-                </div>
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium mb-2">
+                      name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      placeholder="your name"
+                    />
+                  </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                    placeholder="your message..."
-                  />
-                </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                      email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                      placeholder="your@email.com"
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  className="w-full bg-foreground text-background py-3 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
-                >
-                  send message
-                </button>
-              </form>
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium mb-2">
+                      message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      required
+                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+                      placeholder="your message..."
+                    />
+                  </div>
+
+                  {status === 'error' && (
+                    <p className="text-sm text-red-400">
+                      something went wrong sending that — try again, or email directly at{" "}
+                      <a href="mailto:igweajurijosph@gmail.com" className="underline">igweajurijosph@gmail.com</a>.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    className="w-full bg-foreground text-background py-3 rounded-lg text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-60"
+                  >
+                    {status === 'submitting' ? 'sending...' : 'send message'}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         ) : (

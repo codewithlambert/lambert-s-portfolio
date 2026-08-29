@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export function useScrollAnimation() {
+export function useScrollAnimation(deps: unknown[] = []) {
   useEffect(() => {
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
@@ -21,5 +21,5 @@ export function useScrollAnimation() {
     return () => {
       elements.forEach((el) => observer.unobserve(el));
     };
-  }, []);
+  }, deps);
 }

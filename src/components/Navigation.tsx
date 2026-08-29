@@ -128,13 +128,13 @@ export function Navigation() {
                       damping: 30,
                       mass: 0.7,
                     }}
-                    className="absolute inset-0 rounded-[20px] bg-white/95 shadow-[0_0_20px_rgba(255,255,255,0.3),0_8px_32px_rgba(255,255,255,0.1)] backdrop-blur-md"
+                    className="absolute inset-0 overflow-hidden rounded-[20px] bg-white/95 shadow-[0_0_20px_rgba(255,255,255,0.3),0_8px_32px_rgba(255,255,255,0.1)] backdrop-blur-md"
                   >
                     {/* Spider web SVG overlay - subtle */}
                     <img
                       src="/button.svg"
                       alt=""
-                      className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 opacity-20"
+                      className="pointer-events-none absolute -right-2 -top-2 h-12 w-12 opacity-20"
                     />
                   </motion.div>
                 )}
