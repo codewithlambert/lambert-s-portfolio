@@ -6,6 +6,7 @@ import { SpiderWeb } from "@/components/SpiderWeb";
 import { Navigation } from "@/components/Navigation";
 import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { PROJECTS } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,55 +27,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PROJECTS = [
-  {
-    title: "lynktern",
-    desc: "siwes platform for nigerian students.",
-    img: "/shot-lynktern.png",
-    projectId: "lynktern",
-  },
-  {
-    title: "aesthura",
-    desc: "interior design portfolio and booking platform.",
-    img: "/shot-aesthura.png",
-    imgClass: "object-cover object-left-top",
-    projectId: "aesthura",
-  },
-  {
-    title: "shipixa",
-    desc: "shipping & logistics platform.",
-    img: "/shot-shipixa.jpg",
-    imgClass: "object-cover",
-    projectId: "shipixa",
-  },
-  {
-    title: "classiq store",
-    desc: "e-commerce store experience.",
-    img: "/shot-classiq.png",
-    imgClass: "object-cover object-top",
-    projectId: "classiq-store",
-  },
-  {
-    title: "nxlstchz",
-    desc: "crocheted streetwear brand platform.",
-    img: "/shot-nxlstchz.png",
-    imgClass: "object-cover",
-    projectId: "nxlstchz",
-  },
-];
-
 function ProjectCard({
   title,
   desc,
   img,
   imgClass,
-  projectId,
+  slug,
 }: {
   title: string;
   desc: string;
   img: string;
   imgClass?: string;
-  projectId: string;
+  slug: string;
 }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
 
@@ -96,7 +60,7 @@ function ProjectCard({
   return (
     <Link
       ref={cardRef}
-      to={`/work/${projectId}`}
+      to={`/work/${slug}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="card-surface tilt-card hover-lift group grid grid-cols-[minmax(0,1fr)_42%] items-stretch overflow-hidden transition-colors hover:border-foreground/25 scroll-fade-in"
@@ -179,7 +143,7 @@ function Index() {
 
           {/* Featured - Lynktern (always visible) */}
           <Link
-            to="/work/lynktern"
+            to={`/work/${PROJECTS[0].slug}`}
             className="card-surface group mt-5 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_1.15fr] scroll-fade-in"
           >
             <div className="flex flex-col p-6 sm:p-8">
@@ -187,9 +151,9 @@ function Index() {
                 <Star className="h-3.5 w-3.5 fill-current" />
                 featured
               </span>
-              <h3 className="mt-8 text-4xl font-semibold tracking-tight lg:text-5xl">lynktern</h3>
+              <h3 className="mt-8 text-4xl font-semibold tracking-tight lg:text-5xl">{PROJECTS[0].title}</h3>
               <p className="mt-4 max-w-[28ch] text-[0.95rem] text-muted-foreground">
-                siwes platform for nigerian students.
+                {PROJECTS[0].desc}
               </p>
               <span className="mt-10 inline-flex items-center gap-3 text-[0.95rem] lg:mt-auto">
                 view case study
@@ -198,8 +162,8 @@ function Index() {
             </div>
             <div className="relative min-h-[220px] overflow-hidden md:min-h-[300px]">
               <img
-                src="/shot-lynktern.png"
-                alt="lynktern dashboard preview"
+                src={PROJECTS[0].img}
+                alt={`${PROJECTS[0].title} dashboard preview`}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
               />

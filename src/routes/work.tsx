@@ -2,6 +2,7 @@ import { createFileRoute, Link, Outlet, useMatchRoute } from "@tanstack/react-ro
 import { ArrowUpRight, Star } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { PROJECTS } from "@/lib/projects";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -12,40 +13,6 @@ export const Route = createFileRoute("/work")({
   }),
   component: WorkPage,
 });
-
-const PROJECTS = [
-  {
-    title: "lynktern",
-    desc: "siwes platform for nigerian students.",
-    img: "/shot-lynktern.png",
-    featured: true,
-    projectId: "lynktern",
-  },
-  {
-    title: "aesthura",
-    desc: "interior design portfolio and booking platform.",
-    img: "/shot-aesthura.png",
-    projectId: "aesthura",
-  },
-  {
-    title: "shipixa",
-    desc: "shipping & logistics platform.",
-    img: "/shot-shipixa.jpg",
-    projectId: "shipixa",
-  },
-  {
-    title: "classiq store",
-    desc: "e-commerce store experience.",
-    img: "/shot-classiq.png",
-    projectId: "classiq-store",
-  },
-  {
-    title: "nxlstchz",
-    desc: "crocheted streetwear brand platform.",
-    img: "/shot-nxlstchz.png",
-    projectId: "nxlstchz",
-  },
-];
 
 function WorkPage() {
   const matchRoute = useMatchRoute();
@@ -75,7 +42,7 @@ function WorkPage() {
 
         {/* Featured Project */}
         <Link
-          to={`/work/${PROJECTS[0].projectId}`}
+          to={`/work/${PROJECTS[0].slug}`}
           className="card-surface group mb-8 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_1.15fr] scroll-fade-in"
         >
           <div className="flex flex-col p-6 sm:p-8">
@@ -109,7 +76,7 @@ function WorkPage() {
           {PROJECTS.slice(1).map((project) => (
             <Link
               key={project.title}
-              to={`/work/${project.projectId}`}
+              to={`/work/${project.slug}`}
               className="card-surface group grid grid-cols-[minmax(0,1fr)_42%] items-stretch overflow-hidden transition-colors hover:border-foreground/25 sm:grid-cols-1 scroll-fade-in"
             >
               <div className="relative aspect-[4/3] overflow-hidden sm:order-1">

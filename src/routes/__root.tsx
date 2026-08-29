@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
 } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 import { CursorTrail } from "@/components/CursorTrail";
@@ -114,6 +115,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <Footer />
+      <Analytics />
     </QueryClientProvider>
   );
 }
