@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     overview:
       "lynktern digitizes the siwes workflow with structured logs, ai assistance, placement matching, and reporting in one system.",
     features: [
-      "ai-assisted logbook writing and validation",
+      "ai logbook generator that transforms raw user notes into structured, week-by-week, export-ready entries",
       "ocr + llm pipeline that converts handwritten/scanned logbooks into structured digital records",
       "internship matching engine connecting students with relevant companies",
       "role-based dashboards for students, companies, supervisors, and admins",
@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
       "cac-verified company onboarding and registration",
     ],
     howItWorks:
-      "students record activities in structured weekly logs, or scan handwritten ones through an ocr + llm pipeline that extracts and normalizes the text. ai helps refine entries, progress is stored centrally, and reports are generated as docx exports from the recorded work. supervisors and companies review activity through role-based dashboards.",
+      "students type raw notes about their week, or scan handwritten logs through an ocr + llm pipeline that extracts and normalizes the text. an ai logbook generator turns that raw input into formal, context-aware, week-by-week entries using llm prompting, ready to export in report-friendly format. progress is stored centrally, and full reports are generated as docx exports from the recorded work. supervisors and companies review activity through role-based dashboards.",
     stack: ["react", "typescript", "next.js", "tailwind css", "supabase", "postgresql", "groq api", "gemini api", "openai api"],
     live: "https://lynktern.pro",
     impact: "live platform actively supporting student workflows, replacing manual siwes logbook writing with ai-assisted generation and reducing time spent on academic reporting.",
