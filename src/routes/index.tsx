@@ -11,16 +11,16 @@ import { PROJECTS } from "@/lib/projects";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "lambert. — building systems in silence" },
+      { title: "Dorborobari Samuel Lambert — Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of lambert, a developer building digital systems and experiences with clean code and minimal design.",
+          "Portfolio of Dorborobari Samuel Lambert, a full-stack developer and founder of Lynktern, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
       },
-      { property: "og:title", content: "lambert. — building systems in silence" },
+      { property: "og:title", content: "Dorborobari Samuel Lambert — Full-Stack Developer" },
       {
         property: "og:description",
-        content: "Selected work: lynktern, aesthura, shipixa, classiq store, nxlstchz.",
+        content: "Portfolio of Dorborobari Samuel Lambert (lambert.), building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
       },
     ],
   }),
@@ -112,6 +112,9 @@ function Index() {
             <h1 className="mt-3 text-[3.75rem] font-extrabold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[6.5rem]">
               <span className="inline-block animate-typewriter">lambert.</span>
             </h1>
+            <p className="mt-1 text-sm tracking-wide text-muted-foreground/70">
+              dorborobari samuel lambert
+            </p>
             <p className="mt-2 text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.03em] text-muted-foreground sm:text-5xl lg:mt-1 lg:text-[3.5rem]">
               building systems<br />in silence.
             </p>
