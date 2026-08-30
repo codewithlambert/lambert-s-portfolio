@@ -103,7 +103,7 @@ function Index() {
               alt=""
               width={912}
               height={1200}
-              className="absolute right-[2%] top-4 w-[42%] max-w-[240px] opacity-95 animate-spider-spin lg:right-[16%] lg:top-0 lg:w-[16%] lg:max-w-[190px]"
+              className="absolute right-[2%] top-4 w-[42%] max-w-[240px] opacity-95 animate-spider-climb lg:right-[16%] lg:top-0 lg:w-[16%] lg:max-w-[190px]"
             />
           </div>
 
