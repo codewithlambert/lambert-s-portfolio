@@ -24,9 +24,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.MISTRAL_API_KEY;
   if (!apiKey) {
-    res.status(500).json({ error: "Chat isn't configured yet — missing GROQ_API_KEY." });
+    res.status(500).json({ error: "Chat isn't configured yet — missing MISTRAL_API_KEY." });
     return;
   }
 
@@ -52,28 +52,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const mistralRes = await fetch("https://api.mistral.ai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "mistral-small-latest",
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed],
         temperature: 0.6,
         max_tokens: 400,
       }),
     });
 
-    if (!groqRes.ok) {
-      const text = await groqRes.text();
-      console.error("Groq API error", groqRes.status, text);
+    if (!mistralRes.ok) {
+      const text = await mistralRes.text();
+      console.error("Mistral API error", mistralRes.status, text);
       res.status(502).json({ error: "The AI is unavailable right now — try again shortly." });
       return;
     }
 
-    const data = await groqRes.json();
+    const data = await mistralRes.json();
     const reply: string = data?.choices?.[0]?.message?.content ?? "Sorry, I couldn't generate a response.";
     res.status(200).json({ reply });
   } catch (err) {

@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Send, X, Briefcase } from "lucide-react";
 
-// TODO: replace with the real WhatsApp number, digits only, country code first (e.g. "2348012345678")
-const WHATSAPP_NUMBER = "YOUR_WHATSAPP_NUMBER";
+const WHATSAPP_NUMBER = "2349164786698";
 const WHATSAPP_MESSAGE = "hey lambert, I found your portfolio and I'd like to talk about a project.";
 
 type Message = { role: "user" | "assistant"; content: string };
