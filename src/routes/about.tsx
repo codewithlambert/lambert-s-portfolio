@@ -4,7 +4,7 @@ import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 
-const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "ocr + llm pipelines", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture"];
+const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "fastapi", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture"];
 const experience = [
   ["builder", "lynktern", "2025 — present"],
   ["intern", "niit port harcourt", "2025"],
