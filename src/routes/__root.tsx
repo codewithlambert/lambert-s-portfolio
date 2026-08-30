@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 import { CursorTrail } from "@/components/CursorTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ChatWidget } from "@/components/ChatWidget";
 
 import appCss from "../styles.css?url";
 
@@ -116,6 +117,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <Footer />
+      <ChatWidget />
       <Analytics />
     </QueryClientProvider>
   );
