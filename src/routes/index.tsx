@@ -32,12 +32,14 @@ function ProjectCard({
   desc,
   img,
   imgClass,
+  imgFilterClass,
   slug,
 }: {
   title: string;
   desc: string;
   img: string;
   imgClass?: string;
+  imgFilterClass?: string;
   slug: string;
 }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
@@ -77,7 +79,7 @@ function ProjectCard({
           src={img}
           alt={`${title} preview`}
           loading="lazy"
-          className={`absolute inset-0 h-full w-full ${imgClass || 'object-cover'} opacity-90 grayscale brightness-75 transition-all duration-300 group-hover:grayscale-0 group-hover:brightness-100`}
+          className={`absolute inset-0 h-full w-full ${imgClass || 'object-cover'} opacity-90 ${imgFilterClass || 'grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100'} transition-all duration-300`}
         />
       </div>
     </Link>

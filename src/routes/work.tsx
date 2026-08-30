@@ -84,7 +84,7 @@ function WorkPage() {
                   src={project.img}
                   alt={`${project.title} preview`}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-90 transition-all duration-300"
+                  className={`absolute inset-0 h-full w-full ${project.imgClass || 'object-cover'} opacity-90 transition-all duration-300`}
                 />
               </div>
               <div className="flex flex-col justify-between p-5 sm:order-2 sm:p-6">

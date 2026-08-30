@@ -16,6 +16,8 @@ export type Project = {
   future: string[];
   img: string;
   imgClass?: string;
+  /** Overrides the default grayscale/dim treatment used for photo screenshots — set for text-heavy screenshots (e.g. code/API responses) that need to stay legible at rest. */
+  imgFilterClass?: string;
   featured?: boolean;
 };
 
@@ -85,6 +87,8 @@ export const PROJECTS: Project[] = [
       "direct integration with lynktern's docx export pipeline",
     ],
     img: "/shot-logbookai.png",
+    imgClass: "object-contain bg-white p-3",
+    imgFilterClass: "brightness-100",
   },
   {
     slug: "aesthura",
