@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
       "batch generation for full-term logbooks",
       "direct integration with lynktern's docx export pipeline",
     ],
-    img: "/shot-lynktern.png",
+    img: "/shot-logbookai.png",
   },
   {
     slug: "aesthura",
