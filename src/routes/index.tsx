@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Dorborobari Samuel Lambert — Full-Stack Developer" },
       {
         property: "og:description",
-        content: "Portfolio of Dorborobari Samuel Lambert (lambert.), building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
+        content: "Portfolio of Dorborobari Samuel Lambert, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
       },
     ],
   }),
@@ -103,7 +103,7 @@ function Index() {
               alt=""
               width={912}
               height={1200}
-              className="absolute right-[2%] top-4 w-[42%] max-w-[240px] opacity-95 animate-swing lg:right-[16%] lg:top-0 lg:w-[16%] lg:max-w-[190px]"
+              className="absolute right-[2%] top-4 w-[42%] max-w-[240px] opacity-95 animate-spider-climb lg:right-[16%] lg:top-0 lg:w-[16%] lg:max-w-[190px]"
             />
           </div>
 
