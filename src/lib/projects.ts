@@ -60,6 +60,33 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    slug: "ai-siwes-logbook-generator",
+    title: "ai siwes logbook generator",
+    desc: "ai system for generating formal siwes logbook entries.",
+    tagline: "converts raw student activity into formal academic logbook entries",
+    tags: ["ai", "python", "llm"],
+    problem:
+      "writing formal, consistent siwes logbook entries from raw daily or weekly activity is repetitive and time-consuming, and manually written entries vary wildly in structure and tone.",
+    overview:
+      "a dedicated ai microservice (a lynktern module) that takes raw student activity notes and generates structured, professional siwes logbook entries through a prompt engineering pipeline.",
+    features: [
+      "converts raw student activity into formal siwes entries",
+      "generates professional academic logbook paragraphs",
+      "standardizes internship reporting format",
+    ],
+    howItWorks:
+      "raw activity notes are sent to a fastapi service, which runs them through a prompt engineering pipeline against an llm (mistral ai) to produce formal, context-aware, week-by-week logbook entries in a standardized, report-ready format.",
+    stack: ["python", "fastapi", "mistral ai", "prompt engineering"],
+    impact:
+      "designed an ai system that transforms raw internship activities into formal academic logbook entries used for siwes documentation.",
+    future: [
+      "richer tone/style controls per university's reporting format",
+      "batch generation for full-term logbooks",
+      "direct integration with lynktern's docx export pipeline",
+    ],
+    img: "/shot-lynktern.png",
+  },
+  {
     slug: "aesthura",
     title: "aesthura",
     desc: "interior design portfolio and booking platform.",
