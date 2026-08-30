@@ -21,8 +21,8 @@ const CONTACTS = [
 
 const skillGroups = [
   { label: "frontend engineering", items: ["react", "next.js", "vite", "tailwind css", "typescript"] },
-  { label: "backend engineering", items: ["node.js", "supabase (postgresql)", "firebase"] },
-  { label: "ai systems", items: ["openai api", "gemini api", "groq llms", "ocr + llm pipelines"] },
+  { label: "backend engineering", items: ["node.js", "python", "fastapi", "supabase (postgresql)", "firebase"] },
+  { label: "ai systems", items: ["openai api", "gemini api", "groq llms", "mistral ai", "ocr + llm pipelines", "prompt engineering"] },
   { label: "database design", items: ["postgresql schema design", "relational modeling", "firestore"] },
   { label: "devops / tools", items: ["git", "github", "vercel", "cloudflare workers", "postman"] },
   { label: "system design", items: ["auth systems", "rbac", "multi-tenant architecture", "rest apis", "file processing pipelines"] },
@@ -152,23 +152,27 @@ function ResumePage() {
               </ul>
             </div>
 
-            {/* AI Logbook Generator System */}
+            {/* AI SIWES Logbook Generator System */}
             <div>
               <div className="flex flex-wrap items-baseline gap-2">
-                <h3 className="text-xl font-semibold">ai logbook generator system (lynktern module)</h3>
+                <h3 className="text-xl font-semibold">ai siwes logbook generator system (lynktern module)</h3>
                 <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-muted-foreground">new</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">ai systems engineer</p>
               <p className="mt-4 leading-relaxed text-foreground/90">
-                advanced ai system that converts raw user input into structured weekly logbook entries
-                for internship documentation.
+                designed an ai system that transforms raw internship activities into formal academic
+                logbook entries used for siwes documentation.
               </p>
-              <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
-                <li>— ai-driven transformation of raw notes into formal reports</li>
-                <li>— week-by-week structured logbook generation</li>
-                <li>— context-aware formatting using llm prompts</li>
-                <li>— export-ready structured output (report-friendly format)</li>
+              <p className="mt-6 text-sm font-semibold text-foreground">what it does</p>
+              <ul className="mt-2 space-y-1.5 text-sm text-foreground/90">
+                <li>— converts raw student activity into formal siwes entries</li>
+                <li>— generates professional academic logbook paragraphs</li>
+                <li>— standardizes internship reporting format</li>
               </ul>
+              <p className="mt-6 text-sm font-semibold text-foreground">tech</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                python · fastapi · mistral ai / llm api · prompt engineering pipeline
+              </p>
             </div>
 
             {/* AI Logbook Digitizer */}
