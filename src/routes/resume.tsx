@@ -152,6 +152,25 @@ function ResumePage() {
               </ul>
             </div>
 
+            {/* AI Logbook Generator System */}
+            <div>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <h3 className="text-xl font-semibold">ai logbook generator system (lynktern module)</h3>
+                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-muted-foreground">new</span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">ai systems engineer</p>
+              <p className="mt-4 leading-relaxed text-foreground/90">
+                advanced ai system that converts raw user input into structured weekly logbook entries
+                for internship documentation.
+              </p>
+              <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
+                <li>— ai-driven transformation of raw notes into formal reports</li>
+                <li>— week-by-week structured logbook generation</li>
+                <li>— context-aware formatting using llm prompts</li>
+                <li>— export-ready structured output (report-friendly format)</li>
+              </ul>
+            </div>
+
             {/* AI Logbook Digitizer */}
             <div>
               <h3 className="text-xl font-semibold">ai logbook digitizer (lynktern module)</h3>

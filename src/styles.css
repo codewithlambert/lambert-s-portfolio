@@ -217,44 +217,38 @@
   }
 }
 
-/* Spider idles at the bottom of its thread, climbs partway up, pauses, then rappels back down */
-@-webkit-keyframes spider-climb {
-  0% { -webkit-transform: translateY(0) rotate(-3deg); transform: translateY(0) rotate(-3deg); }
-  7% { -webkit-transform: translateY(0) rotate(3deg); transform: translateY(0) rotate(3deg); }
-  14% { -webkit-transform: translateY(0) rotate(-2deg); transform: translateY(0) rotate(-2deg); }
-  22% { -webkit-transform: translateY(0) rotate(2deg); transform: translateY(0) rotate(2deg); }
-  34% { -webkit-transform: translateY(-42px) rotate(0deg); transform: translateY(-42px) rotate(0deg); }
-  44% { -webkit-transform: translateY(-42px) rotate(3deg); transform: translateY(-42px) rotate(3deg); }
-  54% { -webkit-transform: translateY(-42px) rotate(-3deg); transform: translateY(-42px) rotate(-3deg); }
-  64% { -webkit-transform: translateY(-42px) rotate(0deg); transform: translateY(-42px) rotate(0deg); }
-  76% { -webkit-transform: translateY(0) rotate(-2deg); transform: translateY(0) rotate(-2deg); }
-  86% { -webkit-transform: translateY(0) rotate(2deg); transform: translateY(0) rotate(2deg); }
-  100% { -webkit-transform: translateY(0) rotate(-3deg); transform: translateY(0) rotate(-3deg); }
+/* Spider traces a small orbiting loop while spinning in place, like it's actively weaving a web */
+@-webkit-keyframes spider-spin {
+  0% { -webkit-transform: translate(16px, 0) rotate(0deg); transform: translate(16px, 0) rotate(0deg); }
+  12.5% { -webkit-transform: translate(11px, 8.5px) rotate(90deg); transform: translate(11px, 8.5px) rotate(90deg); }
+  25% { -webkit-transform: translate(0, 12px) rotate(180deg); transform: translate(0, 12px) rotate(180deg); }
+  37.5% { -webkit-transform: translate(-11px, 8.5px) rotate(270deg); transform: translate(-11px, 8.5px) rotate(270deg); }
+  50% { -webkit-transform: translate(-16px, 0) rotate(360deg); transform: translate(-16px, 0) rotate(360deg); }
+  62.5% { -webkit-transform: translate(-11px, -8.5px) rotate(450deg); transform: translate(-11px, -8.5px) rotate(450deg); }
+  75% { -webkit-transform: translate(0, -12px) rotate(540deg); transform: translate(0, -12px) rotate(540deg); }
+  87.5% { -webkit-transform: translate(11px, -8.5px) rotate(630deg); transform: translate(11px, -8.5px) rotate(630deg); }
+  100% { -webkit-transform: translate(16px, 0) rotate(720deg); transform: translate(16px, 0) rotate(720deg); }
 }
 
-@keyframes spider-climb {
-  0% { -webkit-transform: translateY(0) rotate(-3deg); transform: translateY(0) rotate(-3deg); }
-  7% { -webkit-transform: translateY(0) rotate(3deg); transform: translateY(0) rotate(3deg); }
-  14% { -webkit-transform: translateY(0) rotate(-2deg); transform: translateY(0) rotate(-2deg); }
-  22% { -webkit-transform: translateY(0) rotate(2deg); transform: translateY(0) rotate(2deg); }
-  34% { -webkit-transform: translateY(-42px) rotate(0deg); transform: translateY(-42px) rotate(0deg); }
-  44% { -webkit-transform: translateY(-42px) rotate(3deg); transform: translateY(-42px) rotate(3deg); }
-  54% { -webkit-transform: translateY(-42px) rotate(-3deg); transform: translateY(-42px) rotate(-3deg); }
-  64% { -webkit-transform: translateY(-42px) rotate(0deg); transform: translateY(-42px) rotate(0deg); }
-  76% { -webkit-transform: translateY(0) rotate(-2deg); transform: translateY(0) rotate(-2deg); }
-  86% { -webkit-transform: translateY(0) rotate(2deg); transform: translateY(0) rotate(2deg); }
-  100% { -webkit-transform: translateY(0) rotate(-3deg); transform: translateY(0) rotate(-3deg); }
+@keyframes spider-spin {
+  0% { -webkit-transform: translate(16px, 0) rotate(0deg); transform: translate(16px, 0) rotate(0deg); }
+  12.5% { -webkit-transform: translate(11px, 8.5px) rotate(90deg); transform: translate(11px, 8.5px) rotate(90deg); }
+  25% { -webkit-transform: translate(0, 12px) rotate(180deg); transform: translate(0, 12px) rotate(180deg); }
+  37.5% { -webkit-transform: translate(-11px, 8.5px) rotate(270deg); transform: translate(-11px, 8.5px) rotate(270deg); }
+  50% { -webkit-transform: translate(-16px, 0) rotate(360deg); transform: translate(-16px, 0) rotate(360deg); }
+  62.5% { -webkit-transform: translate(-11px, -8.5px) rotate(450deg); transform: translate(-11px, -8.5px) rotate(450deg); }
+  75% { -webkit-transform: translate(0, -12px) rotate(540deg); transform: translate(0, -12px) rotate(540deg); }
+  87.5% { -webkit-transform: translate(11px, -8.5px) rotate(630deg); transform: translate(11px, -8.5px) rotate(630deg); }
+  100% { -webkit-transform: translate(16px, 0) rotate(720deg); transform: translate(16px, 0) rotate(720deg); }
 }
 
-.animate-spider-climb {
-  -webkit-transform-origin: top center;
-  transform-origin: top center;
-  -webkit-animation: spider-climb 16s ease-in-out infinite;
-  animation: spider-climb 16s ease-in-out infinite;
+.animate-spider-spin {
+  -webkit-animation: spider-spin 12s linear infinite;
+  animation: spider-spin 12s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-spider-climb {
+  .animate-spider-spin {
     -webkit-animation: none;
     animation: none;
   }
