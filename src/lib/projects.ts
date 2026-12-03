@@ -19,6 +19,12 @@ export type Project = {
   /** Overrides the default grayscale/dim treatment used for photo screenshots — set for text-heavy screenshots (e.g. code/API responses) that need to stay legible at rest. */
   imgFilterClass?: string;
   featured?: boolean;
+  /** Muted looping video shown in place of the screenshot on featured cards and case studies. */
+  video?: string;
+  /** Short silent loop for cards. */
+  videoLoop?: string;
+  /** Client or employer, shown on the case study. */
+  client?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -59,7 +65,47 @@ export const PROJECTS: Project[] = [
       "richer supervisor feedback workflows",
     ],
     img: "/shot-lynktern.png",
+    video: "/motion/lynktern-whole-degree.mp4",
+    videoLoop: "/motion/reel-loop.mp4",
     featured: true,
+  },
+  {
+    slug: "ada-atelier",
+    title: "ada atelier",
+    client: "ada atelier",
+    desc: "store back office for a fashion & bag brand.",
+    tagline: "the back office behind the ada atelier store: orders, stock, customers, marketing and point of sale",
+    tags: ["client-work", "e-commerce", "dashboard"],
+    problem:
+      "a growing fashion and bag brand was running orders, stock, discounts and in-person sales across chats, spreadsheets and memory. nobody had one view of what sold, what shipped or what was running low.",
+    overview:
+      "i was brought on to build the admin for the ada atelier store: one back office where staff manage orders, products, customers, campaigns, discounts, the online storefront and in-store sales, with sign-in and staff roles on supabase.",
+    features: [
+      "overview with sales report, latest transactions and best sellers",
+      "orders with status tabs, search, channel filter, bulk actions, csv export and a status-step detail panel",
+      "products in grid and list views with stock warnings, photo upload and colourways",
+      "customer segments and profiles with full order history",
+      "analytics: revenue, sales by category, top cities and traffic sources",
+      "marketing campaigns and discount codes with usage bars and live switches",
+      "online store controls: maintenance mode, announcement bar, domain, payments, seo and pages",
+      "point of sale with tap-to-add, colours, vat, cash / card / transfer and receipts",
+      "ctrl k command menu to jump to any section, product, order or customer",
+      "marking an online order shipped emails the customer automatically",
+    ],
+    howItWorks:
+      "a react single-page app (vite, tailwind css, recharts) sits on supabase. staff sign in with roles enforced by the database, notifications arrive live, and every list maps to a table in a single schema. overview, analytics and marketing read live data, and a one-click demo mode gives prospects a view-only tour.",
+    stack: ["react", "typescript", "vite", "tailwind css", "recharts", "supabase", "postgresql"],
+    live: "https://adaatelier.vercel.app",
+    impact:
+      "gives the brand one place to run the business, from the online store to the counter, replacing scattered chats and spreadsheets.",
+    challenges: [
+      "designing nine dense sections that still feel calm to use every day",
+      "staff roles and sign-in locked down at the database level",
+      "one data model shared by online orders and in-store point of sale",
+    ],
+    future: ["move remaining sections from sample data to live tables", "inventory alerts by sms", "multi-location stock"],
+    img: "/shot-adaatelier.png",
+    imgClass: "object-cover object-top",
   },
   {
     slug: "ai-siwes-logbook-generator",

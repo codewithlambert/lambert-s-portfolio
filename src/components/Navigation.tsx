@@ -1,12 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SpiderMark } from "./SpiderMark";
-import { Menu, Home, LayoutGrid, User, Mail, Sparkles } from "lucide-react";
+import { Menu, Home, LayoutGrid, User, Mail, Sparkles, Clapperboard } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
 const NAV_LINKS = [
   { label: "home", to: "/" },
   { label: "work", to: "/work" },
+  { label: "motion", to: "/motion" },
   { label: "services", to: "/services" },
   { label: "about", to: "/about" },
   { label: "resume", to: "/resume" },
@@ -110,6 +111,7 @@ export function Navigation() {
           {[
             { label: "home", icon: Home, to: "/" },
             { label: "work", icon: LayoutGrid, to: "/work" },
+            { label: "motion", icon: Clapperboard, to: "/motion" },
             { label: "about", icon: User, to: "/about" },
             { label: "contact", icon: Mail, to: "/contact" },
           ].map(({ label, icon: Icon, to }) => {
