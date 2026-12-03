@@ -208,9 +208,9 @@ function Index() {
               <ArrowUpRight className="h-5 w-5" strokeWidth={1.5} />
             </Link>
           </div>
-          <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-[1.6fr_1fr]">
+          <div className={`mt-5 grid gap-4 sm:gap-5 ${MOTION.length > 1 ? "lg:grid-cols-[1.6fr_1fr]" : ""}`}>
             {MOTION.map((m) => (
-              <MotionCard key={m.slug} piece={m} />
+              <MotionCard key={m.slug} piece={m} large={MOTION.length === 1} />
             ))}
           </div>
 
