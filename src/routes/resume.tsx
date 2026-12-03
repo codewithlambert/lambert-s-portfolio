@@ -227,7 +227,7 @@ function ResumePage() {
             </div>
             <p className="mt-1 text-sm text-muted-foreground">motion designer · brand films</p>
             <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
-              <li>— directed and animated lynktern's launch films ("your whole degree, finally figured out", "the future of university")</li>
+              <li>— directed and animated lynktern's launch film "your whole degree, finally figured out"</li>
               <li>— built a code-first pipeline: blender world → three.js camera plates → remotion type, ui and logo animation → ffmpeg</li>
               <li>— original sound design and kinetic typography cut to the beat</li>
             </ul>

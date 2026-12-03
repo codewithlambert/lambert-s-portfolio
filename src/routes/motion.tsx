@@ -54,7 +54,7 @@ function MotionPage() {
         <MotionCard piece={lead} large />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground scroll-fade-in">{lead.desc}</p>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className={`mt-10 grid gap-5 ${rest.length ? "md:grid-cols-2" : ""}`}>
           {rest.map((p) => (
             <div key={p.slug}>
               <MotionCard piece={p} />

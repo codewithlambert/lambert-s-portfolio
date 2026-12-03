@@ -29,18 +29,4 @@ export const MOTION: MotionPiece[] = [
     poster: "/motion/lynktern-whole-degree.jpg",
     featured: true,
   },
-  {
-    slug: "future-of-university",
-    title: "the future of university",
-    client: "lynktern",
-    year: "2026",
-    duration: "0:45",
-    format: "16:9 · preview cut",
-    desc:
-      "brand film set in \"the hall\", an original 3d world of emerald-lit arches on a black mirror floor. learn, discover, build, turn knowledge into experience, ending on the animated lynktern mark.",
-    role: ["world building", "3d", "camera choreography", "logo animation", "sound design"],
-    tools: ["blender", "three.js", "remotion", "ffmpeg"],
-    video: "/motion/lynktern-future-of-university.mp4",
-    poster: "/motion/lynktern-future-of-university.jpg",
-  },
 ];
