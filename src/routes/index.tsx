@@ -7,6 +7,8 @@ import { Navigation } from "@/components/Navigation";
 import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { PROJECTS } from "@/lib/projects";
+import { MOTION } from "@/lib/motion";
+import { MotionCard } from "@/components/MotionCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -110,7 +112,7 @@ function Index() {
           </div>
 
           <div className="relative pt-8 lg:pt-14">
-            <p className="text-eyebrow">— developer</p>
+            <p className="text-eyebrow">— developer · motion designer</p>
             <h1 className="mt-3 text-[3.75rem] font-extrabold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[6.5rem]">
               <span className="inline-block animate-typewriter">lambert.</span>
             </h1>
@@ -166,12 +168,25 @@ function Index() {
               </span>
             </div>
             <div className="relative min-h-[220px] overflow-hidden md:min-h-[300px]">
-              <img
-                src={PROJECTS[0].img}
-                alt={`${PROJECTS[0].title} dashboard preview`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
-              />
+              {PROJECTS[0].videoLoop ? (
+                <video
+                  src={PROJECTS[0].videoLoop}
+                  poster={PROJECTS[0].img}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label={`${PROJECTS[0].title} launch film`}
+                  className="absolute inset-0 h-full w-full object-cover opacity-90 transition-all duration-300"
+                />
+              ) : (
+                <img
+                  src={PROJECTS[0].img}
+                  alt={`${PROJECTS[0].title} dashboard preview`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
+                />
+              )}
             </div>
           </Link>
 
@@ -179,6 +194,23 @@ function Index() {
           <div className="mt-5 hidden grid-cols-2 gap-4 sm:gap-5 lg:grid lg:grid-cols-3">
             {PROJECTS.slice(1).map((p) => (
               <ProjectCard key={p.title} {...p} />
+            ))}
+          </div>
+
+          {/* Motion design */}
+          <div className="mt-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+            <p className="text-eyebrow truncate">— motion design</p>
+            <Link
+              to="/motion"
+              className="inline-flex shrink-0 items-center gap-3 text-[0.95rem] text-foreground/90 hover:text-foreground"
+            >
+              view reel
+              <ArrowUpRight className="h-5 w-5" strokeWidth={1.5} />
+            </Link>
+          </div>
+          <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-[1.6fr_1fr]">
+            {MOTION.map((m) => (
+              <MotionCard key={m.slug} piece={m} />
             ))}
           </div>
 

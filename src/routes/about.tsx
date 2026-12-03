@@ -4,9 +4,11 @@ import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 
-const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "fastapi", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture"];
+const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "fastapi", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
 const experience = [
   ["builder", "lynktern", "2025 — present"],
+  ["full-stack developer (contract)", "ada atelier", "2026"],
+  ["motion designer", "lynktern motion studio", "2026 — present"],
   ["intern", "niit port harcourt", "2025"],
   ["freelance developer", "independent", "2024 — present"]
 ];

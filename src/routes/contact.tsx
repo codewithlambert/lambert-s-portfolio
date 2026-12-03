@@ -27,8 +27,8 @@ const CONTACTS = [
   },
   {
     label: "twitter",
-    value: "@_yk_lambert",
-    href: "https://twitter.com/_yk_lambert",
+    value: "@dev_nextdoor",
+    href: "https://twitter.com/dev_nextdoor",
     icon: TwitterIcon,
   },
   {

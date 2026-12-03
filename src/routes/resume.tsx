@@ -25,6 +25,7 @@ const skillGroups = [
   { label: "ai systems", items: ["openai api", "gemini api", "groq llms", "mistral ai", "ocr + llm pipelines", "prompt engineering"] },
   { label: "database design", items: ["postgresql schema design", "relational modeling", "firestore"] },
   { label: "devops / tools", items: ["git", "github", "vercel", "cloudflare workers", "postman"] },
+  { label: "motion design", items: ["remotion", "blender", "three.js", "kinetic typography", "product ui animation", "ffmpeg"] },
   { label: "system design", items: ["auth systems", "rbac", "multi-tenant architecture", "rest apis", "file processing pipelines"] },
 ];
 
@@ -80,7 +81,7 @@ function ResumePage() {
           </div>
 
           <p className="mt-8 text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground">
-            full-stack developer · ai systems engineer · edtech founder
+            full-stack developer · ai systems engineer · motion designer · edtech founder
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground/90">
             computer science student and full-stack engineer building production-grade software systems
@@ -206,6 +207,31 @@ function ResumePage() {
         </Section>
 
         <Section title="experience">
+          <div className="mb-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold">ada atelier</h3>
+              <p className="text-sm text-muted-foreground">2026</p>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">full-stack developer (contract) · store back office</p>
+            <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
+              <li>— built the admin for the ada atelier store: orders, products, customers, analytics, marketing, discounts, online store and point of sale</li>
+              <li>— supabase sign-in, database-enforced staff roles and live notifications</li>
+              <li>— shipped-order emails, csv export, ctrl k command menu and a view-only demo mode</li>
+              <li>— react · typescript · vite · tailwind css · recharts · supabase</li>
+            </ul>
+          </div>
+          <div className="mb-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-semibold">lynktern motion studio</h3>
+              <p className="text-sm text-muted-foreground">2026 — present</p>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">motion designer · brand films</p>
+            <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
+              <li>— directed and animated lynktern's launch films ("your whole degree, finally figured out", "the future of university")</li>
+              <li>— built a code-first pipeline: blender world → three.js camera plates → remotion type, ui and logo animation → ffmpeg</li>
+              <li>— original sound design and kinetic typography cut to the beat</li>
+            </ul>
+          </div>
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-lg font-semibold">niit port harcourt</h3>

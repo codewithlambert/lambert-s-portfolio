@@ -62,12 +62,25 @@ function WorkPage() {
             </span>
           </div>
           <div className="relative min-h-[220px] overflow-hidden md:min-h-[300px]">
-            <img
-              src={PROJECTS[0].img}
-              alt={`${PROJECTS[0].title} preview`}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
-            />
+            {PROJECTS[0].videoLoop ? (
+              <video
+                src={PROJECTS[0].videoLoop}
+                poster={PROJECTS[0].img}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={`${PROJECTS[0].title} launch film`}
+                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-all duration-300"
+              />
+            ) : (
+              <img
+                src={PROJECTS[0].img}
+                alt={`${PROJECTS[0].title} preview`}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
+              />
+            )}
           </div>
         </Link>
 
