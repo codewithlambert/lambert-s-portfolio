@@ -1,178 +1,80 @@
-# lambert. — Portfolio
+# lambert. — portfolio
 
-A premium minimalist portfolio website built with modern web technologies.
+Personal site of **Dorborobari Samuel Lambert**: full-stack developer and founder of [Lynktern](https://lynktern.pro).
 
-## 🎨 Design Philosophy
+**Live:** [lambert-s-portfolio.vercel.app](https://lambert-s-portfolio.vercel.app)
 
-- **Pure Black Background** (#000000) - No gradients, no bright colors
-- **Minimal UI** - Clean, quiet, and controlled design
-- **Spider-Themed Identity** - Subtle spider elements for visual depth
-- **Typography** - Space Grotesk for headings, Inter for body text
-- **Lowercase Aesthetic** - Selectively applied for modern feel
+It shows case studies for my product and client work, a motion design reel, my services and my résumé. There's also an AI chat widget that answers questions about my work.
 
-## 🚀 Tech Stack
+## Stack
 
-- **Framework**: React 18
-- **Build Tool**: Vite
-- **Routing**: TanStack Router
-- **Styling**: TailwindCSS
-- **State Management**: TanStack Query
-- **Animations**: Framer Motion + Custom CSS
-- **Icons**: Hugeicons React
-- **Language**: TypeScript
+- **React 18 + TypeScript**, bundled with **Vite**
+- **TanStack Router** (file-based routes) and **TanStack Query**
+- **Tailwind CSS**, **Framer Motion**
+- **Vercel** for hosting, analytics and the serverless chat endpoint
+- **Mistral AI** behind `api/chat.ts` for the chat widget
+- **Web3Forms** for the contact and booking forms
+- **Vitest** + Testing Library for tests
 
-## ✨ Features
+## Pages
 
-- 🕷️ Spider loading animation
-- 📱 Fully responsive (mobile & desktop)
-- 🎭 Smooth page transitions
-- 🎯 Floating pill navbar (desktop)
-- 📊 Tech stack marquee
-- 🎨 Custom scrollbar
-- ⌨️ Typewriter effect on headings
-- 🔄 Swinging spider animation
-- 🎪 Bottom navigation (mobile)
-- 🌓 Dark theme optimized
+| Route | What's there |
+|-------|--------------|
+| `/` | Hero, selected work, motion reel, tech stack |
+| `/work` | All projects |
+| `/work/:projectId` | Case study: problem, how it works, stack, impact |
+| `/motion` | Motion design work |
+| `/services` | What I build and how I work |
+| `/about` | Background and skills |
+| `/resume` | Résumé |
+| `/contact` | Contact and booking forms |
 
-## 📁 Project Structure
+## Project layout
 
 ```
-lambert-portfolio/
-├── public/              # Static assets
-│   ├── favicon.png
-│   ├── spider-*.png/jpg
-│   └── shot-*.png/jpg   # Project screenshots
-├── src/
-│   ├── components/      # React components
-│   │   ├── Navigation.tsx
-│   │   ├── SpiderLoader.tsx
-│   │   ├── TechStackMarquee.tsx
-│   │   ├── SpiderMark.tsx
-│   │   └── SpiderWeb.tsx
-│   ├── routes/          # Page routes
-│   │   ├── __root.tsx
-│   │   ├── index.tsx    # Home page
-│   │   ├── work.tsx     # Projects listing
-│   │   ├── work.$projectId.tsx  # Project details
-│   │   ├── about.tsx
-│   │   └── contact.tsx
-│   ├── lib/             # Utilities and config
-│   ├── styles.css       # Global styles
-│   ├── main.tsx         # App entry point
-│   └── router.tsx       # Router configuration
-├── index.html
-├── vite.config.ts
-└── tailwind.config.js
+api/chat.ts           serverless chat endpoint (Mistral)
+public/               images, screenshots, motion videos
+src/
+  routes/             one file per page (TanStack file routes)
+  components/         navigation, chat widget, cursor, spider visuals, etc.
+  hooks/              scroll, parallax, magnetic and reduced-motion hooks
+  lib/projects.ts     project and case study content
+  lib/motion.ts       motion reel content
+  lib/config.ts       site config and links
 ```
 
-## 🛠️ Development
+To add or edit a project, change `src/lib/projects.ts`. The home page, `/work` and the case study pages all read from it.
 
-### Prerequisites
-
-- Node.js 18 or higher
-- npm or yarn
-
-### Installation
+## Running locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+cp .env.example .env.local   # fill in the keys
+npm run dev                  # http://localhost:3000
 ```
 
-Visit `http://localhost:3000` to see your portfolio.
+| Script | Does |
+|--------|------|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm test` | Run tests |
 
-### Available Scripts
+### Environment variables
 
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build
-npm run lint     # Run ESLint
-npm run test     # Run tests
-```
+| Name | Used for |
+|------|----------|
+| `VITE_WEB3FORMS_ACCESS_KEY` | Contact and booking forms |
+| `MISTRAL_API_KEY` | Chat widget (server-side only, set in Vercel too) |
 
-## 📦 Building for Production
+## Deploying
 
-```bash
-npm run build
-```
+See [DEPLOY.md](./DEPLOY.md).
 
-This creates an optimized build in the `dist/` directory ready for deployment.
+## Contact
 
-## 🚢 Deployment
-
-See [DEPLOY.md](./DEPLOY.md) for detailed deployment instructions for:
-- Vercel (Recommended)
-- Netlify
-- Cloudflare Pages
-- GitHub Pages
-
-Quick deploy to Vercel:
-```bash
-npm install -g vercel
-vercel
-```
-
-## 🎯 Routes
-
-- `/` - Home page with hero, featured work, and about section
-- `/work` - All projects grid
-- `/work/:projectId` - Individual project details
-- `/about` - About page
-- `/contact` - Contact information and form
-
-## 🔧 Configuration
-
-### Adding New Projects
-
-Edit `src/routes/index.tsx` and `src/routes/work.tsx`:
-
-```typescript
-const PROJECTS = [
-  {
-    title: "project name",
-    desc: "project description",
-    img: "/shot-project.png",
-    projectId: "project-id",
-  },
-];
-```
-
-### Customizing Colors
-
-Edit `src/styles.css`:
-
-```css
-:root {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 5%;
-  --border: 0 0% 10%;
-  --muted-foreground: 0 0% 62%;
-}
-```
-
-### Tech Stack Marquee
-
-Edit `src/components/TechStackMarquee.tsx`:
-
-```typescript
-const stacks = ["React", "TypeScript", "..."];
-```
-
-## 📄 License
+- Site: [lambert-s-portfolio.vercel.app/contact](https://lambert-s-portfolio.vercel.app/contact)
+- X: [@_yk_lambert](https://x.com/_yk_lambert)
+- GitHub: [@codewithlambert](https://github.com/codewithlambert)
 
 © 2026 lambert. All rights reserved.
-
-## 🤝 Contact
-
-- Email: igweajurijosph@gmail.com
-- Twitter: [@_yk_lambert](https://twitter.com/_yk_lambert)
-- GitHub: [codewithlambert](https://github.com/codewithlambert)
-
----
-
-**Built with ❤️ and silence.**
