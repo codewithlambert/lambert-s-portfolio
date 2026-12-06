@@ -38,8 +38,8 @@ function MotionPage() {
               motion.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              brand films and launch videos. i design the product and then i make it move, with the same
-              code-first precision on both.
+              brand films and launch videos. i design the product, then i make it move. same hands, same
+              standard. every frame earns its place, or it doesn't make the cut.
             </p>
           </div>
           <Link

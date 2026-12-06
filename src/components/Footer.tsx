@@ -16,7 +16,7 @@ export function Footer() {
         <div>
           <p className="text-2xl font-bold tracking-tight">lambert</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            ai engineer, developer &amp; motion designer.<br />building software, running a company.
+            ai engineer, developer &amp; motion designer.<br />built in silence. shipped in public.
           </p>
         </div>
         <div>
