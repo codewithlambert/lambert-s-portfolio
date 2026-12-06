@@ -1,4 +1,4 @@
-# lambert. — Portfolio
+# lambert. portfolio
 
 A premium minimalist portfolio website built with modern web technologies.
 

@@ -11,7 +11,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "contact — lambert." },
+      { title: "contact · lambert." },
       { name: "description", content: "Get in touch with lambert" },
     ],
   }),
@@ -52,7 +52,7 @@ function CalendarBooking() {
     setStatus('submitting');
     const formData = new FormData(e.currentTarget);
     const ok = await submitForm({
-      subject: "New call booking — lambert.",
+      subject: "New call booking · lambert.",
       form_type: "booking",
       name: String(formData.get('name') || ''),
       email: String(formData.get('email') || ''),
@@ -129,7 +129,7 @@ function CalendarBooking() {
           <div className="card-surface p-8 text-center">
             <h2 className="text-2xl font-semibold mb-2">call booked.</h2>
             <p className="text-sm text-muted-foreground">
-              thanks — i'll get back to you to confirm the details.
+              thanks, i'll get back to you to confirm the details.
             </p>
           </div>
         </div>
@@ -190,7 +190,7 @@ function CalendarBooking() {
 
             {status === 'error' && (
               <p className="text-sm text-red-400">
-                something went wrong sending that — try again, or email directly at{" "}
+                something went wrong sending that. try again, or email directly at{" "}
                 <a href="mailto:igweajurijosph@gmail.com" className="underline">igweajurijosph@gmail.com</a>.
               </p>
             )}
@@ -302,7 +302,7 @@ function CalendarBooking() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          weekdays only · 30-minute calls · 9am - 5pm WAT
+          weekdays only · 30-minute calls · 9am to 5pm WAT
         </p>
       </div>
     </div>
@@ -320,7 +320,7 @@ function ContactPage() {
     const formData = new FormData(e.currentTarget);
     if (formData.get('bot-field')) return;
     const ok = await submitForm({
-      subject: "New message — lambert.",
+      subject: "New message · lambert.",
       form_type: "contact",
       name: String(formData.get('name') || ''),
       email: String(formData.get('email') || ''),
@@ -407,7 +407,7 @@ function ContactPage() {
                 <div className="text-center py-8">
                   <p className="text-lg font-medium">message sent.</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    thanks for reaching out — i'll get back to you as soon as possible.
+                    thanks for reaching out. i'll get back to you as soon as possible.
                   </p>
                 </div>
               ) : (
@@ -462,7 +462,7 @@ function ContactPage() {
 
                   {status === 'error' && (
                     <p className="text-sm text-red-400">
-                      something went wrong sending that — try again, or email directly at{" "}
+                      something went wrong sending that. try again, or email directly at{" "}
                       <a href="mailto:igweajurijosph@gmail.com" className="underline">igweajurijosph@gmail.com</a>.
                     </p>
                   )}

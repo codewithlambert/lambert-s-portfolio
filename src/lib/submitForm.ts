@@ -3,7 +3,7 @@ const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string
 export async function submitForm(data: Record<string, string>): Promise<boolean> {
   if (!WEB3FORMS_ACCESS_KEY) {
     console.error(
-      "Missing VITE_WEB3FORMS_ACCESS_KEY — get a free key at https://web3forms.com and add it to your .env.local / Vercel project env vars."
+      "Missing VITE_WEB3FORMS_ACCESS_KEY. Get a free key at https://web3forms.com and add it to your .env.local / Vercel project env vars."
     );
     return false;
   }
