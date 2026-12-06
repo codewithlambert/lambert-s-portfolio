@@ -1,7 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 
 export function useCounterAnimation(end: number, duration: number = 2000) {
-  const [count, setCount] = useState(0);
+  // Starts at the real number, so the page shows it before (or without) the animation: link previews,
+  // crawlers and anything that doesn't run scripts used to see 0. It counts up from 0 once in view.
+  const [count, setCount] = useState(end);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
 

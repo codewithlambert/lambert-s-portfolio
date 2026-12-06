@@ -76,10 +76,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dorborobari Samuel Lambert — Full-Stack Developer" },
+      { title: "Dorborobari Samuel Lambert · AI Engineer & Full-Stack Developer" },
       { name: "description", content: "Portfolio of Dorborobari Samuel Lambert, a full-stack developer and founder of Lynktern, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria." },
       { name: "author", content: "Dorborobari Samuel Lambert" },
-      { property: "og:title", content: "Dorborobari Samuel Lambert — Full-Stack Developer" },
+      { property: "og:title", content: "Dorborobari Samuel Lambert · AI Engineer & Full-Stack Developer" },
       { property: "og:description", content: "Portfolio of Dorborobari Samuel Lambert, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

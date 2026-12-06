@@ -8,7 +8,7 @@ import { MOTION } from "@/lib/motion";
 export const Route = createFileRoute("/motion")({
   head: () => ({
     meta: [
-      { title: "motion — lambert." },
+      { title: "motion · lambert." },
       { name: "description", content: "Motion design, brand films and product launch videos by lambert" },
     ],
   }),
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/motion")({
 });
 
 const PIPELINE = [
-  { step: "01", title: "world", text: "original 3d spaces modelled in blender, never stock. one focal point per shot; black is a colour." },
+  { step: "01", title: "world", text: "original 3d spaces modelled in blender for product films; for business ads, live footage chosen and graded so the category is obvious in the first second." },
   { step: "02", title: "camera", text: "plates rendered from the same geometry in three.js: dolly for progress, track for experience, crane for what's next." },
   { step: "03", title: "type & ui", text: "kinetic type and real product interfaces composed in remotion, timed to the beat with custom easing." },
-  { step: "04", title: "sound", text: "original score and sfx stems, mixed and encoded with ffmpeg, then checked frame by frame." },
+  { step: "04", title: "sound", text: "score, sfx and voiceover mixed and encoded with ffmpeg, then checked frame by frame." },
 ];
 
 function MotionPage() {
@@ -33,7 +33,7 @@ function MotionPage() {
       <main className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:px-10">
         <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="text-eyebrow">— motion design</p>
+            <p className="text-eyebrow">motion design</p>
             <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-foreground lg:text-6xl">
               motion.
             </h1>
@@ -70,7 +70,7 @@ function MotionPage() {
           ))}
           <div className="card-surface flex flex-col justify-between p-6 sm:p-8 scroll-fade-in">
             <div>
-              <p className="text-eyebrow">— in the studio</p>
+              <p className="text-eyebrow">in the studio</p>
               <p className="mt-5 text-2xl font-semibold tracking-tight">more films on the way.</p>
               <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-muted-foreground">
                 social cuts, product walkthroughs and logo animations. need a launch film for your product?
@@ -87,7 +87,7 @@ function MotionPage() {
         </div>
 
         <section className="mt-24 border-t border-white/10 pt-12">
-          <p className="text-eyebrow mb-8">— how it's made</p>
+          <p className="text-eyebrow mb-8">how it's made</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PIPELINE.map((s, i) => (
               <div key={s.step} className="tile scroll-fade-in" style={{ transitionDelay: `${i * 0.08}s` }}>
