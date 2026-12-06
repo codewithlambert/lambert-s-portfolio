@@ -122,6 +122,10 @@ function Index() {
             <p className="mt-2 text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.03em] text-muted-foreground sm:text-5xl lg:mt-1 lg:text-[3.5rem]">
               building systems<br />in silence.
             </p>
+            <p className="mt-5 max-w-[46ch] text-[1.05rem] leading-relaxed text-muted-foreground/90">
+              i build in the dark. you see it when it works. one person writing the system, designing
+              the interface and making the film that sells it. no handoffs. no excuses.
+            </p>
             <Link
               to="/work"
               className="mt-8 inline-flex items-center gap-4 rounded-full border border-foreground/70 px-7 py-4 text-lg transition-colors hover:bg-foreground hover:text-background lg:mt-9 lg:py-3.5"
@@ -137,6 +141,9 @@ function Index() {
 
         {/* featured work */}
         <section id="work" className="relative mt-24 lg:mt-16">
+          <p className="mb-10 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            most people talk about what they'll build. i ship it, and let it speak.
+          </p>
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
             <p className="text-eyebrow truncate">selected work</p>
             <Link
@@ -198,7 +205,10 @@ function Index() {
           </div>
 
           {/* Motion design */}
-          <div className="mt-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+          <p className="mt-20 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            the code was only half of it. a product nobody understands is a product nobody uses. so i make it move.
+          </p>
+          <div className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
             <p className="text-eyebrow truncate">motion design</p>
             <Link
               to="/motion"
@@ -218,7 +228,10 @@ function Index() {
           </div>
 
           {/* About section */}
-          <div className="mt-5">
+          <p className="mt-20 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            that's the work. here's the one behind it.
+          </p>
+          <div className="mt-8">
             <Link
               id="about"
               to="/about"
@@ -234,8 +247,8 @@ function Index() {
               <div className="relative">
                 <p className="text-eyebrow">about</p>
                 <p className="mt-5 max-w-[34ch] text-[1.05rem] leading-relaxed text-foreground/90">
-                  i build digital systems and experiences. focused on clean code, minimal design and
-                  real impact.
+                  i don't wait for permission. i saw a problem, built the answer, and 413 students
+                  run on it now. the rest is just the next one.
                 </p>
               </div>
             </Link>

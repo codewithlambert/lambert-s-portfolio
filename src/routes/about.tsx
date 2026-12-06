@@ -6,17 +6,18 @@ import { StatCounter } from "@/components/StatCounter";
 
 const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "fastapi", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
 const experience = [
-  ["builder", "lynktern", "2025 to present"],
+  ["founder & engineer", "lynktern", "2025 to present"],
   ["full-stack developer (contract)", "ada atelier", "2026"],
   ["motion designer", "lynktern motion studio", "2026 to present"],
+  ["motion designer (client films)", "cha chow · aesthura", "2026"],
   ["intern", "niit port harcourt", "2025"],
   ["freelance developer", "independent", "2024 to present"]
 ];
 const strengths = [
-  { title: "systems thinking", text: "I think in flows, not pages: how data moves, how users behave, and how systems scale." }, 
-  { title: "product mindset", text: "I don't build isolated projects. I build things people can actually use." }, 
-  { title: "full-stack execution", text: "From idea to design to backend to deployment. I don't stop halfway." }, 
-  { title: "ownership", text: "I build independently. What ships reflects my decisions, good or bad." }
+  { title: "systems thinking", text: "I think in flows, not pages. How data moves, how people behave, where it breaks at scale. I see the whole machine before I touch a single part." }, 
+  { title: "ai that tells the truth", text: "My AI doesn't invent. It cites the page, marks what it can't read, and says when it isn't sure. Anything else is a liability with a nice interface." }, 
+  { title: "full-stack execution", text: "Idea, design, database, backend, deployment, launch film. I carry it the whole way. Nothing gets thrown over a wall, because there is no wall." }, 
+  { title: "ownership", text: "I build alone and I answer for everything that ships. Good or bad, it has my name on it. That's exactly how I want it." }
 ];
 
 export const Route = createFileRoute("/about")({ 
@@ -43,12 +44,14 @@ function AboutPage() {
           <div className="mt-6 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start">
             <div>
               <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-                still early.<br />already building.
+                nobody asked.<br />i built it anyway.
               </h1>
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-                <p>I didn't get into tech because it was trending. I got into it because I wanted to understand how things work, and eventually build my own.</p>
-                <p>I'm currently a computer science student, but most of what I've learned came from building: breaking things, fixing them, and figuring out why they broke in the first place.</p>
-                <p>Right now, I'm building <span className="text-foreground font-medium">lynktern</span>, a platform focused on fixing how students manage SIWES and internships in Nigeria.</p>
+                <p>Nobody handed me a roadmap. I wanted to know how things worked, then I wanted to build my own, and I never found a good reason to stop.</p>
+                <p>I study computer science at Rivers State University. The degree gives me the theory. Everything else came from building: freelance projects since 2024, training at NIIT Port Harcourt, client work like the Ada Atelier back office, and more nights than I can count watching my own code fail in front of real users until it didn't.</p>
+                <p>Then I watched SIWES happen to everyone around me. Logbooks written by hand. Reports nobody was ever taught to write. Placements found through whoever you happen to know. I didn't complain about it. I built <span className="text-foreground font-medium">lynktern</span>.</p>
+                <p>It started with SIWES. It's a full student companion now: the timetable and the deadlines, every course broken down topic by topic, an AI tutor that answers from your own notes and shows you the page, flashcards you can duel your classmates with, a revision plan for exam week, the internship, the report, the final-year project. 413 students run on it.</p>
+                <p>I don't hand things off. I design it, I build it, I ship it, and then I make the film that tells people why it matters. Doing all three isn't a flex. Each one keeps the others honest. The interface shows the code where it's wrong, the code shows the interface what it forgot, and the film shows both of them what the person on the other side actually cares about.</p>
               </div>
               <Link
                 to="/resume"
@@ -140,9 +143,9 @@ function AboutPage() {
           <p className="text-eyebrow mb-6">philosophy</p>
           <div className="glass-card p-8 sm:p-10">
             <blockquote className="space-y-6 text-xl font-medium leading-relaxed sm:text-2xl">
-              <p>"I don't build for the sake of building. Every project starts with a problem I've seen or experienced.</p>
-              <p>Most systems fail because they look good but don't hold up in real use. I focus on building things that actually work, even when no one is watching.</p>
-              <p>I'd rather ship something real than polish something that doesn't matter."</p>
+              <p>"I build for the moment nobody is watching. Not the demo, not the launch post. A student at eleven at night, the day before a deadline, on a cheap phone and a bad connection. That's where software tells the truth about itself.</p>
+              <p>So I make mine tell the truth too. AI that cites the page it used, marks what it couldn't read and says when it isn't sure. Systems that fail quietly and recover on their own instead of failing loudly in front of the one person who needed them.</p>
+              <p>Polish is easy. Working is rare. I'd rather ship one thing that holds than ten that look good in a screenshot."</p>
             </blockquote>
           </div>
         </section>
@@ -152,7 +155,7 @@ function AboutPage() {
           <p className="text-eyebrow mb-6">what i bring</p>
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">more than just code.</h2>
           <p className="mb-10 max-w-2xl text-lg text-muted-foreground">
-            I'm not just focused on writing features. I focus on how everything connects.
+            Features are easy to count. I care about what happens between them: where the data goes, where the user gets lost, where the system breaks first.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {strengths.map((item, i) => (
@@ -178,7 +181,7 @@ function AboutPage() {
         {/* Final Statement */}
         <div className="scroll-fade-in text-center">
           <p className="text-xl font-medium text-muted-foreground sm:text-2xl">
-            still early. still building. still having fun with it.
+            still early. still building. and i'm not slowing down.
           </p>
         </div>
       </main>
