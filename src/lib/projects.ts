@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
       "next.js on vercel with supabase (postgres, auth, storage, row-level security). text generation goes through a provider chain (mistral, groq, openrouter and others) with timeouts and fallbacks, and a separate python/fastapi service as the last resort. slow ai work (photo ocr, report drafts, document reading) runs as background jobs in a supabase edge function with its own time budget, and the app polls for results. embeddings (gemini, 768 dimensions) live in pgvector: similarity for matching, topic tagging and retrieval runs in sql, behind the same access checks as everything else. an ai health job, per-feature quotas and cost tracking keep it running on a student budget.",
     stack: ["next.js", "typescript", "react", "tailwind css", "supabase", "postgresql", "pgvector", "supabase edge functions", "deno", "python", "fastapi", "mistral ai", "gemini api", "groq api", "openrouter", "vercel"],
     live: "https://lynktern.pro",
-    impact: "live platform used by students for siwes logbooks, reports and study, replacing hand-written logbooks with ai-assisted writing and turning scattered notes into a searchable, cited course library.",
+    impact: "live platform with 413+ students using it for siwes logbooks, reports and study, replacing hand-written logbooks with ai-assisted writing and turning scattered notes into a searchable, cited course library.",
     challenges: [
       "never inventing work: prompts that keep a vague input vague, and ocr that marks [illegible] instead of guessing",
       "staying fast on vercel's short function limits by moving long ai work into background jobs",

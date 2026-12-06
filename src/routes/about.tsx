@@ -89,7 +89,7 @@ function AboutPage() {
             <StatCounter end={2} suffix="+" label="years building" delay={0} />
             <StatCounter end={5} suffix="+" label="projects shipped" delay={0.1} />
             <StatCounter end={1} label="live product" delay={0.2} />
-            <StatCounter end={80} suffix="+" label="users onboarded" delay={0.3} />
+            <StatCounter end={413} suffix="+" label="users onboarded" delay={0.3} />
           </div>
         </section>
 
