@@ -18,7 +18,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 function ChatPanel({ onClose }: { onClose: () => void }) {
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "hey — I'm lambert's portfolio assistant. ask me about his projects, stack, or how to get in touch." },
+    { role: "assistant", content: "hey, I'm lambert's portfolio assistant. ask me about his projects, stack, or how to get in touch." },
   ]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -93,7 +93,7 @@ function ChatPanel({ onClose }: { onClose: () => void }) {
         )}
         {error && (
           <p className="text-xs text-red-400">
-            something went wrong — try again, or use the "hire me" button to reach lambert directly.
+            something went wrong. try again, or use the "hire me" button to reach lambert directly.
           </p>
         )}
       </div>

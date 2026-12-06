@@ -13,13 +13,13 @@ import { MotionCard } from "@/components/MotionCard";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dorborobari Samuel Lambert — Full-Stack Developer" },
+      { title: "Dorborobari Samuel Lambert · AI Engineer & Full-Stack Developer" },
       {
         name: "description",
         content:
           "Portfolio of Dorborobari Samuel Lambert, a full-stack developer and founder of Lynktern, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
       },
-      { property: "og:title", content: "Dorborobari Samuel Lambert — Full-Stack Developer" },
+      { property: "og:title", content: "Dorborobari Samuel Lambert · AI Engineer & Full-Stack Developer" },
       {
         property: "og:description",
         content: "Portfolio of Dorborobari Samuel Lambert, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
@@ -112,7 +112,7 @@ function Index() {
           </div>
 
           <div className="relative pt-8 lg:pt-14">
-            <p className="text-eyebrow">— developer · motion designer</p>
+            <p className="text-eyebrow">ai engineer · developer · motion designer</p>
             <h1 className="mt-3 text-[3.75rem] font-extrabold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[6.5rem]">
               <span className="inline-block animate-typewriter">lambert.</span>
             </h1>
@@ -138,7 +138,7 @@ function Index() {
         {/* featured work */}
         <section id="work" className="relative mt-24 lg:mt-16">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-            <p className="text-eyebrow truncate">— selected work</p>
+            <p className="text-eyebrow truncate">selected work</p>
             <Link
               to="/work"
               className="inline-flex shrink-0 items-center gap-3 text-[0.95rem] text-foreground/90 hover:text-foreground"
@@ -199,7 +199,7 @@ function Index() {
 
           {/* Motion design */}
           <div className="mt-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-            <p className="text-eyebrow truncate">— motion design</p>
+            <p className="text-eyebrow truncate">motion design</p>
             <Link
               to="/motion"
               className="inline-flex shrink-0 items-center gap-3 text-[0.95rem] text-foreground/90 hover:text-foreground"
@@ -208,9 +208,12 @@ function Index() {
               <ArrowUpRight className="h-5 w-5" strokeWidth={1.5} />
             </Link>
           </div>
-          <div className={`mt-5 grid gap-4 sm:gap-5 ${MOTION.length > 1 ? "lg:grid-cols-[1.6fr_1fr]" : ""}`}>
-            {MOTION.map((m) => (
-              <MotionCard key={m.slug} piece={m} large={MOTION.length === 1} />
+          {/* Lead film full width, the rest two across. */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {MOTION.map((m, i) => (
+              <div key={m.slug} className={i === 0 ? "sm:col-span-2" : ""}>
+                <MotionCard piece={m} large={i === 0} />
+              </div>
             ))}
           </div>
 
@@ -229,7 +232,7 @@ function Index() {
                 className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[70%] object-cover object-left opacity-80"
               />
               <div className="relative">
-                <p className="text-eyebrow">— about</p>
+                <p className="text-eyebrow">about</p>
                 <p className="mt-5 max-w-[34ch] text-[1.05rem] leading-relaxed text-foreground/90">
                   i build digital systems and experiences. focused on clean code, minimal design and
                   real impact.
@@ -240,7 +243,7 @@ function Index() {
         </section>
 
         <footer id="contact" className="mt-16 hidden pb-10 text-eyebrow lg:block">
-          — © 2026 lambert. all rights reserved.
+          © 2026 lambert. all rights reserved.
         </footer>
       </main>
     </div>
