@@ -16,11 +16,11 @@ export function Footer() {
         <div>
           <p className="text-2xl font-bold tracking-tight">lambert</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            full-stack developer & entrepreneur.<br />building software, running a company.
+            ai engineer, developer &amp; motion designer.<br />building software, running a company.
           </p>
         </div>
         <div>
-          <p className="text-eyebrow">— navigation</p>
+          <p className="text-eyebrow">navigation</p>
           <nav className="mt-4 flex flex-col items-start gap-2 text-sm text-muted-foreground">
             {navigation.map((item) => <Link key={item.to} to={item.to} className="hover:text-foreground">{item.label}</Link>)}
             <a href="https://lynktern.pro" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">lynktern ↗</a>
@@ -28,7 +28,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-14 max-w-[1400px] border-t border-white/10 py-6 text-xs text-muted-foreground">
-        — © 2026 lambert. all rights reserved.
+        © 2026 lambert. all rights reserved.
       </div>
     </footer>
   );

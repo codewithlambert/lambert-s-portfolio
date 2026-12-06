@@ -7,7 +7,7 @@ import { PROJECTS } from "@/lib/projects";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "work — lambert." },
+      { title: "work · lambert." },
       { name: "description", content: "Selected projects and work by lambert" },
     ],
   }),
@@ -31,7 +31,7 @@ function WorkPage() {
       <main className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:px-10">
         {/* Header */}
         <div className="mb-16">
-          <p className="text-eyebrow">— selected work</p>
+          <p className="text-eyebrow">selected work</p>
           <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-foreground lg:text-6xl">
             projects.
           </h1>
