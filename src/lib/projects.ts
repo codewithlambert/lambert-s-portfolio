@@ -142,6 +142,44 @@ export const PROJECTS: Project[] = [
     imgFilterClass: "brightness-100",
   },
   {
+    slug: "haise",
+    title: "haise",
+    desc: "a side project for fun: my own personal ai, with memory, moods and a holographic body.",
+    tagline: "a personal ai with a mouth on it. it remembers what matters, reads the tone of what you said, and shows up as a hologram that reacts.",
+    tags: ["side-project", "ai", "ml"],
+    problem:
+      "every assistant i used forgot me between chats and answered a joke and a breakdown in the same polite voice. i wanted one that knew my projects, could tell banter from a bad day, and had an actual personality: sharp, sarcastic, but on my side.",
+    overview:
+      "haise started as a flask chatbot with a long personality prompt. it turned into a small ml project: semantic long-term memory in postgres, a tone classifier i trained and measured, a test suite for its behaviour, and a holographic avatar that changes with its mood. built for fun, mostly late at night.",
+    features: [
+      "long-term memory searched by meaning, not keywords: ask 'can my laptop train models?' and it finds the fact about 8gb of ram",
+      "haise saves facts on its own through a remember tool, and skips jokes and banter",
+      "a tone classifier with six moods (playful, frustrated, serious, excited, curious, vulnerable) that changes how it answers",
+      "web search as a tool, with groq as the main model and gemini as the fallback",
+      "a holographic avatar that tints and gestures by tone, glows with its voice, leans in while you type and mutters when you go quiet",
+      "a retrieval benchmark and a behaviour eval harness with an llm judge",
+      "a lora fine-tune notebook that runs on a free kaggle gpu, since my laptop can't train",
+    ],
+    howItWorks:
+      "every message is embedded once with gemini (768 dimensions). that one vector does two jobs: a cosine search over memories in supabase pgvector (hnsw index), and the input to the tone classifier. the persona, the detected tone and the retrieved memories go into the system prompt, then groq answers with tools for web search and saving facts, falling back to gemini if it fails. the browser plays the avatar: tone sets its colour and gesture, speech drives its glow.",
+    stack: ["python", "flask", "supabase", "postgresql", "pgvector", "scikit-learn", "gemini api", "groq api", "numpy", "javascript", "vercel"],
+    impact:
+      "a measured upgrade, not a vibe. on a 60-question benchmark the old keyword memory found the right fact in its top 3 only 35% of the time, and 23% when the question was reworded. the tone classifier scores 0.60 macro-f1 across six moods on cross-validation, against 0.17 for guessing, before any of my real messages are labelled.",
+    challenges: [
+      "one embedding call per message shared by memory and tone, so the ml adds no extra api round trips",
+      "teaching it what not to remember: jokes, insults and hypotheticals stay out",
+      "a personality that roasts you during banter but drops it when you're actually struggling",
+      "no gpu: everything heavy runs through apis or a free cloud notebook",
+    ],
+    future: [
+      "gemini-embedding results on the benchmark next to the keyword baseline",
+      "retrain the tone model on my own labelled messages",
+      "gesture video loops, then a live 3d version of the avatar",
+    ],
+    img: "/shot-haise.png",
+    imgClass: "object-cover object-top",
+  },
+  {
     slug: "aesthura",
     title: "aesthura",
     desc: "interior design portfolio and booking platform.",
