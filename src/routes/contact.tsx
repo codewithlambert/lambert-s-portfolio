@@ -341,7 +341,7 @@ function ContactPage() {
             contact.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            reach out for collaborations, questions, or just to say hello.
+            you have something that needs to exist. i make things exist. tell me what it is, and i'll tell you how it gets built.
           </p>
         </div>
 
