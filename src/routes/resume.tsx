@@ -150,7 +150,7 @@ function ResumePage() {
 
               <p className="mt-6 text-sm font-semibold text-foreground">product impact</p>
               <ul className="list-disc pl-5 marker:text-muted-foreground mt-2 space-y-1.5 text-sm text-foreground/90">
-                <li>live platform actively supporting student workflows (80+ users onboarded)</li>
+                <li>live platform actively supporting student workflows (413+ users onboarded)</li>
                 <li>replaces manual siwes logbook writing with ai-assisted generation</li>
                 <li>reduces time required for academic reporting and documentation</li>
               </ul>
@@ -251,7 +251,7 @@ function ResumePage() {
 
         <Section title="achievements">
           <ul className="list-disc pl-5 marker:text-muted-foreground space-y-2 text-foreground/90">
-            <li>built and launched a live ai-powered edtech saas platform (lynktern), onboarding 80+ users</li>
+            <li>built and launched a live ai-powered edtech saas platform (lynktern), onboarding 413+ users</li>
             <li>designed and deployed ai-assisted document generation systems</li>
             <li>integrated multiple llm apis into real production workflows</li>
             <li>developed multi-role saas architecture with rbac and authentication systems</li>
