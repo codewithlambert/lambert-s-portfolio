@@ -3,6 +3,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { useRef } from "react";
 
 import { SpiderWeb } from "@/components/SpiderWeb";
+import { WebThreads } from "@/components/WebThreads";
 import { Navigation } from "@/components/Navigation";
 import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -96,12 +97,15 @@ function Index() {
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
       <Navigation />
 
-      <main id="top" className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <main id="top" className="relative isolate mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+        {/* The spider's dragline, carried from the hero through the work to the about card. */}
+        <WebThreads />
         {/* hero */}
         <section className="relative">
           <div className="pointer-events-none absolute inset-x-0 -top-16 bottom-0 overflow-hidden">
             <SpiderWeb className="absolute right-[-6%] top-[-40%] h-[150%] w-[80%] text-web lg:right-[8%] lg:top-[-52%] lg:h-[190%] lg:w-[60%]" />
             <div className="absolute right-[10%] top-[-22rem] h-[22rem] w-px bg-border lg:right-[22%] lg:top-[-26rem] lg:h-[26rem]" />
+            <div data-web="1" className="absolute right-[10%] top-[18rem] h-px w-px lg:right-[22%] lg:top-[14.5rem]" />
             <img
               src="/spider-hanging.png"
               alt=""
@@ -122,6 +126,10 @@ function Index() {
             <p className="mt-2 text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.03em] text-muted-foreground sm:text-5xl lg:mt-1 lg:text-[3.5rem]">
               building systems<br />in silence.
             </p>
+            <p className="mt-5 max-w-[46ch] text-[1.05rem] leading-relaxed text-muted-foreground/90">
+              i build in the dark. you see it when it works. one person writing the system, designing
+              the interface and making the film that sells it. no handoffs. no excuses.
+            </p>
             <Link
               to="/work"
               className="mt-8 inline-flex items-center gap-4 rounded-full border border-foreground/70 px-7 py-4 text-lg transition-colors hover:bg-foreground hover:text-background lg:mt-9 lg:py-3.5"
@@ -137,6 +145,9 @@ function Index() {
 
         {/* featured work */}
         <section id="work" className="relative mt-24 lg:mt-16">
+          <p className="mb-10 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            most people talk about what they'll build. i ship it, and let it speak.
+          </p>
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
             <p className="text-eyebrow truncate">selected work</p>
             <Link
@@ -151,6 +162,8 @@ function Index() {
           {/* Featured - Lynktern (always visible) */}
           <Link
             to={`/work/${PROJECTS[0].slug}`}
+            data-web="2"
+            data-web-x="0.78"
             className="card-surface group mt-5 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_1.15fr] scroll-fade-in"
           >
             <div className="flex flex-col p-6 sm:p-8">
@@ -191,14 +204,17 @@ function Index() {
           </Link>
 
           {/* Other projects - Hidden on mobile, visible on desktop */}
-          <div className="mt-5 hidden grid-cols-2 gap-4 sm:gap-5 lg:grid lg:grid-cols-3">
+          <div data-web="2.5" data-web-x="0.78" className="mt-5 hidden grid-cols-2 gap-4 sm:gap-5 lg:grid lg:grid-cols-3">
             {PROJECTS.slice(1).map((p) => (
               <ProjectCard key={p.title} {...p} />
             ))}
           </div>
 
           {/* Motion design */}
-          <div className="mt-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+          <p className="mt-20 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            the code was only half of it. a product nobody understands is a product nobody uses. so i make it move.
+          </p>
+          <div className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
             <p className="text-eyebrow truncate">motion design</p>
             <Link
               to="/motion"
@@ -211,17 +227,22 @@ function Index() {
           {/* Lead film full width, the rest two across. */}
           <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {MOTION.map((m, i) => (
-              <div key={m.slug} className={i === 0 ? "sm:col-span-2" : ""}>
+              <div key={m.slug} className={i === 0 ? "sm:col-span-2" : ""} {...(i === 0 ? { "data-web": "3", "data-web-x": "0.22" } : {})}>
                 <MotionCard piece={m} large={i === 0} />
               </div>
             ))}
           </div>
 
           {/* About section */}
-          <div className="mt-5">
+          <p className="mt-20 max-w-[52ch] text-xl font-medium leading-snug text-foreground/90 sm:text-2xl scroll-fade-in">
+            that's the work. here's the one behind it.
+          </p>
+          <div className="mt-8">
             <Link
               id="about"
               to="/about"
+              data-web="4"
+              data-web-x="0.72"
               className="card-surface relative overflow-hidden p-6 sm:p-8 scroll-fade-in block"
               aria-label="about"
             >
@@ -229,13 +250,13 @@ function Index() {
                 src="/spider-macro.jpg"
                 alt=""
                 loading="lazy"
-                className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[70%] object-cover object-left opacity-80"
+                className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[70%] object-cover object-left opacity-55"
               />
               <div className="relative">
                 <p className="text-eyebrow">about</p>
                 <p className="mt-5 max-w-[34ch] text-[1.05rem] leading-relaxed text-foreground/90">
-                  i build digital systems and experiences. focused on clean code, minimal design and
-                  real impact.
+                  i don't wait for permission. i saw a problem, built the answer, and 413 students
+                  run on it now. the rest is just the next one.
                 </p>
               </div>
             </Link>

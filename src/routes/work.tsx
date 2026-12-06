@@ -36,7 +36,7 @@ function WorkPage() {
             projects.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            a collection of systems, products and experiences i've built.
+            every one of these started as a problem somebody had learned to live with. i didn't. this is what i built instead.
           </p>
         </div>
 
