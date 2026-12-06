@@ -3,6 +3,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import { useRef } from "react";
 
 import { SpiderWeb } from "@/components/SpiderWeb";
+import { WebThreads } from "@/components/WebThreads";
 import { Navigation } from "@/components/Navigation";
 import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -96,12 +97,15 @@ function Index() {
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
       <Navigation />
 
-      <main id="top" className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <main id="top" className="relative isolate mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+        {/* The spider's dragline, carried from the hero through the work to the about card. */}
+        <WebThreads />
         {/* hero */}
         <section className="relative">
           <div className="pointer-events-none absolute inset-x-0 -top-16 bottom-0 overflow-hidden">
             <SpiderWeb className="absolute right-[-6%] top-[-40%] h-[150%] w-[80%] text-web lg:right-[8%] lg:top-[-52%] lg:h-[190%] lg:w-[60%]" />
             <div className="absolute right-[10%] top-[-22rem] h-[22rem] w-px bg-border lg:right-[22%] lg:top-[-26rem] lg:h-[26rem]" />
+            <div data-web="1" className="absolute right-[10%] top-[18rem] h-px w-px lg:right-[22%] lg:top-[14.5rem]" />
             <img
               src="/spider-hanging.png"
               alt=""
@@ -158,6 +162,8 @@ function Index() {
           {/* Featured - Lynktern (always visible) */}
           <Link
             to={`/work/${PROJECTS[0].slug}`}
+            data-web="2"
+            data-web-x="0.78"
             className="card-surface group mt-5 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_1.15fr] scroll-fade-in"
           >
             <div className="flex flex-col p-6 sm:p-8">
@@ -198,7 +204,7 @@ function Index() {
           </Link>
 
           {/* Other projects - Hidden on mobile, visible on desktop */}
-          <div className="mt-5 hidden grid-cols-2 gap-4 sm:gap-5 lg:grid lg:grid-cols-3">
+          <div data-web="2.5" data-web-x="0.78" className="mt-5 hidden grid-cols-2 gap-4 sm:gap-5 lg:grid lg:grid-cols-3">
             {PROJECTS.slice(1).map((p) => (
               <ProjectCard key={p.title} {...p} />
             ))}
@@ -221,7 +227,7 @@ function Index() {
           {/* Lead film full width, the rest two across. */}
           <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {MOTION.map((m, i) => (
-              <div key={m.slug} className={i === 0 ? "sm:col-span-2" : ""}>
+              <div key={m.slug} className={i === 0 ? "sm:col-span-2" : ""} {...(i === 0 ? { "data-web": "3", "data-web-x": "0.22" } : {})}>
                 <MotionCard piece={m} large={i === 0} />
               </div>
             ))}
@@ -235,6 +241,8 @@ function Index() {
             <Link
               id="about"
               to="/about"
+              data-web="4"
+              data-web-x="0.72"
               className="card-surface relative overflow-hidden p-6 sm:p-8 scroll-fade-in block"
               aria-label="about"
             >
@@ -242,7 +250,7 @@ function Index() {
                 src="/spider-macro.jpg"
                 alt=""
                 loading="lazy"
-                className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[70%] object-cover object-left opacity-80"
+                className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[70%] object-cover object-left opacity-55"
               />
               <div className="relative">
                 <p className="text-eyebrow">about</p>
