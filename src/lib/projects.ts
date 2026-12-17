@@ -112,6 +112,42 @@ export const PROJECTS: Project[] = [
     imgClass: "object-cover object-top",
   },
   {
+    slug: "bahdel",
+    title: "bahdel",
+    client: "bahdel contracting services",
+    desc: "website for a port harcourt contracting company.",
+    tagline: "a full rebuild of the website for bahdel contracting services: civil works, fabrication, painting, supplies, maintenance and manpower supply",
+    tags: ["client-work", "website", "design"],
+    problem:
+      "bahdel's old site was a generic template: placeholder projects, a mock team, a contact form that couldn't actually send, an admin that wasn't safe to keep, and a quote tool showing prices in dollars nobody had agreed to.",
+    overview:
+      "i rebuilt it from a video reference of an industrial editorial site, then made it bahdel's own: the crane from their shield logo became a lattice divider, drawings-style dimension lines run under the headlines, a hazard-stripe band carries the six trades, and every section is numbered like a sheet in a drawing set. every figure on the page is one the company confirmed.",
+    features: [
+      "intro where the shield logo draws itself, then twelve columns lift away to reveal the page (once per visit, skipped for reduced motion)",
+      "fixed three-part nav whose section index updates as you scroll: site, capacity, trades, sectors, method, portfolio, enquire",
+      "chamfered-panel design system with drafting lines, seam nodes and a single orange accent",
+      "custom line-art icon for each trade, drawn as doubled strokes like engineering drawings",
+      "method section that pins on phones and turns vertical scroll into a right-to-left run through the five phases",
+      "enquiry form that sends through emailjs when configured and otherwise hands over a prefilled email or whatsapp message, never pretending it sent",
+      "quote request builder that replaced the old made-up price calculator",
+      "sitemap, structured data for a general contractor, branded share image, favicon and 404",
+    ],
+    howItWorks:
+      "next.js 16 app router with typescript and tailwind css. company facts live in one content file, so a figure like the project count changes everywhere at once. photography is resized by unsplash's cdn through a custom image loader, and every stock image that could be mistaken for a real job is labelled. the old admin was removed rather than patched, since nobody used it and its storage didn't persist on vercel.",
+    stack: ["next.js", "typescript", "react", "tailwind css", "radix ui", "react hook form", "zod", "emailjs", "vercel"],
+    live: "https://bahdelcs.vercel.app",
+    impact:
+      "gives a growing contracting company a site that looks like the trade it's in, built on facts the company signed off, with no placeholder content left.",
+    challenges: [
+      "taking the reference's visual language without copying its wording, brand or layout one-to-one",
+      "refusing to invent projects, figures or team members, and designing honest empty states instead",
+      "recomposing an asymmetric desktop layout for phones rather than just stacking it",
+    ],
+    future: ["real site photography from bahdel's jobs", "the full list of completed projects", "people section once roles are confirmed"],
+    img: "/shot-bahdel.png",
+    imgClass: "object-cover object-top",
+  },
+  {
     slug: "ai-siwes-logbook-generator",
     title: "ai siwes logbook generator",
     desc: "the fallback ai service behind lynktern's logbook writer.",
