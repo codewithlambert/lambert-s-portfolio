@@ -34,6 +34,10 @@ A premium minimalist portfolio website built with modern web technologies.
 - 🎪 Bottom navigation (mobile)
 - 🌓 Dark theme optimized
 
+## 🔬 Research
+
+- **[naija-pidgin-lm](https://github.com/codewithlambert/naija-pidgin-lm)**: teaching small language models Nigerian Pidgin. LoRA fine-tunes of Gemma 3 1B and Qwen3 1.7B, a tiny GPT built from scratch, and an open English-Pidgin dataset.
+
 ## 📁 Project Structure
 
 ```
