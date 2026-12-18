@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.hf-cache/
+*.gguf
+checkpoints/
+.idea/
+data/raw/
+data/train/
+adapters/
+*.zip
