@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
     title: "shipixa",
     desc: "shipment tracking platform.",
     tagline: "shipment tracking for customers, with an admin dashboard behind it",
-    tags: ["logistics", "tracking", "web"],
+    tags: ["side-project", "logistics", "tracking"],
     problem:
       "customers want to know where a shipment is without calling to ask, and the person sending it needs one place to post updates.",
     overview:
@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
     howItWorks:
       "an admin posts an update with a status and location. it is saved in supabase, added to the shipment's timeline, and an email goes to the customer with a link back to the tracking page.",
     stack: ["next.js", "typescript", "supabase", "tailwind css", "leaflet", "resend"],
-    impact: "built as two next.js apps: the tracking site and the admin dashboard. the project is currently paused.",
+    impact: "a side project, built as two next.js apps: the tracking site and the admin dashboard. it is currently paused.",
     challenges: [
       "keeping the customer site and the admin dashboard separate",
       "making a shipment's history readable at a glance",
