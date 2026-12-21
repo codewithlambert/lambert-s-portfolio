@@ -10,7 +10,7 @@ Projects:
 - Lynktern (lynktern.pro) — AI-powered SIWES/internship platform for Nigerian students: AI logbook generation, OCR digitizer for handwritten logs, internship matching, role-based dashboards, DOCX report export, CAC-verified company onboarding.
 - AI SIWES Logbook Generator — a standalone Python/FastAPI/Mistral AI microservice (a Lynktern module) that converts raw student activity notes into formal academic logbook entries.
 - Aesthura — interior design portfolio & booking platform.
-- Shipixa — shipping & logistics operations platform.
+- Shipixa — shipment tracking site with an admin dashboard (Next.js, Supabase).
 - Classiq Store — e-commerce storefront.
 - Nxlstchz — brand platform for a crocheted streetwear label.
 
