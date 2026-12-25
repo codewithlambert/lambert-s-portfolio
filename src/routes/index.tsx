@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Navigation } from "@/components/Navigation";
 import { SpiderHero } from "@/components/SpiderHero";
-import { ProjectStack } from "@/components/ProjectStack";
+import { ProjectDeck } from "@/components/ProjectDeck";
 import { MotionCard } from "@/components/MotionCard";
 import { MOTION } from "@/lib/motion";
 
@@ -53,7 +53,7 @@ function Index() {
             <h2 className="display max-w-[17ch]">most people talk about what they'll build. i ship it.</h2>
             <Link to="/work" className="text-link shrink-0">all projects</Link>
           </div>
-          <ProjectStack />
+          <ProjectDeck />
         </section>
 
         <section className="px-5 pt-28 sm:px-8 lg:px-12 lg:pt-44">

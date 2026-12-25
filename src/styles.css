@@ -67,10 +67,25 @@
       print-color-adjust: exact;
     }
 
-    header,
+    .site-header,
     nav,
-    footer {
+    footer,
+    .no-print,
+    #page-content ~ * {
       display: none !important;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 0 !important;
+      padding: 13mm 15mm !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
     }
 
     .scroll-fade-in,
@@ -91,6 +106,16 @@
     height: 100svh;
     min-height: 34rem;
   }
+
+  .hero, .hero h1, .hero p, .hero span, .site-header, .site-header a, .site-header button {
+    transition: background-color 0.9s ease, color 0.9s ease;
+  }
+  .lights-on .hero { background-color: #f1f1ef; color: #000; }
+  .lights-on .hero p, .lights-on .hero p span { color: #000; }
+  .lights-on .hero .btn-solid { background: #000; color: #fff; }
+  .lights-on .hero .btn-line { background: #f1f1ef; border-color: #000; }
+  .lights-on .site-header:not(.is-scrolled) a,
+  .lights-on .site-header:not(.is-scrolled) button { color: #000; }
 
   .display {
     font-size: clamp(2.5rem, 6vw, 6rem);
@@ -130,27 +155,59 @@
     outline-offset: 4px;
   }
 
-  /* Each card sticks a little lower than the one before, so the edges show like a deck. */
-  .project-stack > li {
-    height: 40rem;
-    margin-bottom: 1.25rem;
+  /* Selected work: rows with a panel each. Phones show the open panel under its row. */
+  .deck {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid hsl(0 0% 100% / 0.13);
+    border-radius: 1.5rem;
+    background: #0a0a0a;
   }
-  @media (min-height: 560px) {
-    .project-stack > li {
-      position: sticky;
-      top: calc(1rem + var(--i) * 0.6rem);
-      height: calc(100svh - 9.5rem);
-      max-height: 46rem;
-      min-height: 32rem;
-      margin-bottom: 14vh;
-    }
-    .project-stack > li:last-child { margin-bottom: 0; }
+  .deck-item + .deck-item { border-top: 1px solid hsl(0 0% 100% / 0.13); }
+  .deck-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 1.25rem;
+    text-align: left;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
-  @media (min-height: 560px) and (min-width: 1024px) {
-    .project-stack > li {
-      top: calc(5.75rem + var(--i) * 0.75rem);
-      height: calc(100svh - 11rem);
+  .deck-row:focus-visible { outline-offset: -4px; }
+  .deck-line { color: hsl(0 0% 66%); transition: color 0.35s ease; }
+  [data-open="true"] .deck-row { background: var(--paper); color: var(--ink); }
+  [data-open="true"] .deck-line { color: inherit; }
+  .deck-panel { display: none; }
+  [data-open="true"] .deck-panel { display: block; animation: deck-in 0.45s ease; }
+  .deck-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 13; }
+  .deck-info { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem 1.25rem 1.6rem; }
+  .deck-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; white-space: nowrap; }
+  .deck-link:hover { opacity: 0.65; }
+  .deck-thread { display: none; }
+  @keyframes deck-in { from { opacity: 0; } }
+
+  /* Wide screens: the open panel fills the left side, the rows share the right. */
+  @media (min-width: 1024px) {
+    .deck { height: clamp(36rem, calc(100svh - 9rem), 50rem); display: flex; flex-direction: column; border-radius: 1.75rem; }
+    .deck-item { flex: 1; min-height: 0; margin-left: 64%; border-left: 1px solid hsl(0 0% 100% / 0.13); }
+    .deck-item h3, .deck-row { height: 100%; }
+    .deck-row { padding: 0 4.75rem 0 1.75rem; }
+    .deck-panel, [data-open="true"] .deck-panel {
+      position: absolute;
+      inset: 0 36% 0 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      visibility: hidden;
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.4s ease, visibility 0s 0.4s;
     }
+    [data-open="true"] .deck-panel { visibility: visible; opacity: 1; transition: opacity 0.4s ease; }
+    .deck-stage { aspect-ratio: auto; }
+    .deck-info { flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; padding: 1.75rem 2rem; background: #0a0a0a; }
+    .deck-thread { display: block; position: absolute; top: 0; right: 2.25rem; width: 1px; height: calc((var(--open) + 0.5) / var(--n) * 100%); background: hsl(0 0% 100% / 0.45); transition: height 0.6s cubic-bezier(0.3, 1.25, 0.5, 1); pointer-events: none; }
+    .deck-thread img { position: absolute; bottom: -1.75rem; left: 50%; width: auto; height: 3.4rem; max-width: none; transform: translateX(-50%); filter: brightness(0); }
   }
 }
 

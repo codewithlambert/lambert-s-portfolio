@@ -36,7 +36,7 @@ export function Navigation() {
   return (
     <>
       {/* Desktop bar: clear over the page's first screen, solid once you scroll */}
-      <header className={`fixed inset-x-0 top-0 z-40 hidden transition-colors duration-300 lg:block ${scrolled ? "bg-black/85 backdrop-blur-md" : ""}`}>
+      <header className={`site-header fixed inset-x-0 top-0 z-40 hidden lg:block ${scrolled ? "is-scrolled bg-black/85 backdrop-blur-md" : ""}`}>
         <nav className="flex items-center justify-between px-12 py-5">
           <Link to="/" aria-label="lambert home" className="flex items-center gap-3 text-lg font-bold tracking-tight">
             <SpiderMark className="h-8 w-8 object-contain" />
@@ -57,7 +57,7 @@ export function Navigation() {
       </header>
 
       {/* Mobile Header */}
-      <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-5 sm:px-8 lg:hidden">
+      <header className="site-header absolute inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-5 sm:px-8 lg:hidden">
         <Link to="/" aria-label="lambert home" className="flex items-center gap-2.5 text-lg font-bold tracking-tight">
           <SpiderMark className="h-8 w-8 object-contain" />
           lambert.
