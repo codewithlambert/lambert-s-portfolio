@@ -1,182 +1,32 @@
-# lambert. portfolio
+# lambert.
 
-A premium minimalist portfolio website built with modern web technologies.
+The portfolio of Dorborobari Samuel Lambert, AI engineer and full-stack developer: https://lambert-s-portfolio.vercel.app
 
-## 🎨 Design Philosophy
+The home page is a spider lit by your cursor. Click, and it shoots a web. The metal is shaded in a small WebGL shader with Lambert's cosine law (`src/components/SpiderHero.tsx`), and the web is a spring simulation on a canvas.
 
-- **Pure Black Background** (#000000) - No gradients, no bright colors
-- **Minimal UI** - Clean, quiet, and controlled design
-- **Spider-Themed Identity** - Subtle spider elements for visual depth
-- **Typography** - Space Grotesk for headings, Inter for body text
-- **Lowercase Aesthetic** - Selectively applied for modern feel
-
-## 🚀 Tech Stack
-
-- **Framework**: React 18
-- **Build Tool**: Vite
-- **Routing**: TanStack Router
-- **Styling**: TailwindCSS
-- **State Management**: TanStack Query
-- **Animations**: Framer Motion + Custom CSS
-- **Icons**: Hugeicons React
-- **Language**: TypeScript
-
-## ✨ Features
-
-- 🕷️ Spider loading animation
-- 📱 Fully responsive (mobile & desktop)
-- 🎭 Smooth page transitions
-- 🎯 Floating pill navbar (desktop)
-- 📊 Tech stack marquee
-- 🎨 Custom scrollbar
-- ⌨️ Typewriter effect on headings
-- 🔄 Swinging spider animation
-- 🎪 Bottom navigation (mobile)
-- 🌓 Dark theme optimized
-
-## 🔬 Research
-
-- **[naija-pidgin-lm](https://github.com/codewithlambert/naija-pidgin-lm)**: teaching small language models Nigerian Pidgin. LoRA fine-tunes of Gemma 3 1B and Qwen3 1.7B, a tiny GPT built from scratch, and an open English-Pidgin dataset.
-
-## 📁 Project Structure
-
-```
-lambert-portfolio/
-├── public/              # Static assets
-│   ├── favicon.png
-│   ├── spider-*.png/jpg
-│   └── shot-*.png/jpg   # Project screenshots
-├── src/
-│   ├── components/      # React components
-│   │   ├── Navigation.tsx
-│   │   ├── SpiderLoader.tsx
-│   │   ├── TechStackMarquee.tsx
-│   │   ├── SpiderMark.tsx
-│   │   └── SpiderWeb.tsx
-│   ├── routes/          # Page routes
-│   │   ├── __root.tsx
-│   │   ├── index.tsx    # Home page
-│   │   ├── work.tsx     # Projects listing
-│   │   ├── work.$projectId.tsx  # Project details
-│   │   ├── about.tsx
-│   │   └── contact.tsx
-│   ├── lib/             # Utilities and config
-│   ├── styles.css       # Global styles
-│   ├── main.tsx         # App entry point
-│   └── router.tsx       # Router configuration
-├── index.html
-├── vite.config.ts
-└── tailwind.config.js
-```
-
-## 🛠️ Development
-
-### Prerequisites
-
-- Node.js 18 or higher
-- npm or yarn
-
-### Installation
+## Run it
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # builds, then writes a readable HTML copy of every page
 ```
 
-Visit `http://localhost:3000` to see your portfolio.
+## Where things are
 
-### Available Scripts
+| Path | What |
+|---|---|
+| `src/lib/projects.ts` | every project and case study |
+| `src/lib/motion.ts` | the films |
+| `src/components/` | the hero, the project panel, the GitHub graph |
+| `src/routes/` | one file per page |
+| `scripts/prerender.mjs` | writes each page's text for readers without JavaScript |
+| `api/chat.ts` | the chat assistant (needs `GEMINI_API_KEY`, `GROQ_API_KEY` or `MISTRAL_API_KEY`) |
 
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build
-npm run lint     # Run ESLint
-npm run test     # Run tests
-```
+The contact form needs `VITE_WEB3FORMS_ACCESS_KEY`.
 
-## 📦 Building for Production
+Built with React, TypeScript, Vite, TanStack Router and Tailwind CSS.
 
-```bash
-npm run build
-```
+## Research
 
-This creates an optimized build in the `dist/` directory ready for deployment.
-
-## 🚢 Deployment
-
-See [DEPLOY.md](./DEPLOY.md) for detailed deployment instructions for:
-- Vercel (Recommended)
-- Netlify
-- Cloudflare Pages
-- GitHub Pages
-
-Quick deploy to Vercel:
-```bash
-npm install -g vercel
-vercel
-```
-
-## 🎯 Routes
-
-- `/` - Home page with hero, featured work, and about section
-- `/work` - All projects grid
-- `/work/:projectId` - Individual project details
-- `/about` - About page
-- `/contact` - Contact information and form
-
-## 🔧 Configuration
-
-### Adding New Projects
-
-Edit `src/routes/index.tsx` and `src/routes/work.tsx`:
-
-```typescript
-const PROJECTS = [
-  {
-    title: "project name",
-    desc: "project description",
-    img: "/shot-project.png",
-    projectId: "project-id",
-  },
-];
-```
-
-### Customizing Colors
-
-Edit `src/styles.css`:
-
-```css
-:root {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 5%;
-  --border: 0 0% 10%;
-  --muted-foreground: 0 0% 62%;
-}
-```
-
-### Tech Stack Marquee
-
-Edit `src/components/TechStackMarquee.tsx`:
-
-```typescript
-const stacks = ["React", "TypeScript", "..."];
-```
-
-## 📄 License
-
-© 2026 lambert. All rights reserved.
-
-## 🤝 Contact
-
-- Email: igweajurijosph@gmail.com
-- Twitter: [@dev_nextdoor](https://x.com/dev_nextdoor)
-- GitHub: [codewithlambert](https://github.com/codewithlambert)
-
----
-
-**Built with ❤️ and silence.**
+[naija-pidgin-lm](https://github.com/codewithlambert/naija-pidgin-lm): teaching small language models Nigerian Pidgin.

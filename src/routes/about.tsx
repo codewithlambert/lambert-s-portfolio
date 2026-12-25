@@ -4,6 +4,7 @@ import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 import { GithubGraph } from "@/components/GithubGraph";
+import { PROJECTS } from "@/lib/projects";
 
 const skills = [
   { label: "ai", items: ["pytorch", "lora fine-tuning", "scikit-learn", "pgvector", "ocr + llm pipelines", "prompt engineering", "gemini api", "groq api", "mistral ai", "openai api"] },
@@ -13,7 +14,7 @@ const skills = [
   { label: "tools", items: ["git", "github", "vercel", "cloudflare workers", "postman"] },
 ];
 const experience = [
-  ["founder & engineer", "lynktern", "2025 to present"],
+  ["founder & engineer", "lynktern", "june 2026 to present"],
   ["full-stack developer (contract)", "ada atelier", "2026"],
   ["motion designer", "lynktern motion studio", "2026 to present"],
   ["motion designer (client films)", "cha chow · aesthura", "2026"],
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({ 
     meta: [
       { title: "about · lambert." }, 
-      { name: "description", content: "About lambert, a full-stack developer building systems in silence" }
+      { name: "description", content: "About Lambert, an AI engineer and full-stack developer in Port Harcourt, Nigeria" }
     ] 
   }), 
   component: AboutPage 
@@ -57,7 +58,7 @@ function AboutPage() {
                 <p>Nobody handed me a roadmap. I wanted to know how things worked, then I wanted to build my own, and I never found a good reason to stop.</p>
                 <p>I study computer science at Rivers State University. The degree gives me the theory. Everything else came from building: freelance projects since 2024, training at NIIT Port Harcourt, client work like the Ada Atelier back office, and more nights than I can count watching my own code fail in front of real users until it didn't.</p>
                 <p>Then I watched SIWES happen to everyone around me. Logbooks written by hand. Reports nobody was ever taught to write. Placements found through whoever you happen to know. I didn't complain about it. I built <span className="text-foreground font-medium">lynktern</span>.</p>
-                <p>It started with SIWES. It's a full student companion now: the timetable and the deadlines, every course broken down topic by topic, an AI tutor that answers from your own notes and shows you the page, flashcards you can duel your classmates with, a revision plan for exam week, the internship, the report, the final-year project. 429 students run on it.</p>
+                <p>It started with SIWES. It's a full student companion now: the timetable and the deadlines, every course broken down topic by topic, an AI tutor that answers from your own notes and shows you the page, flashcards you can duel your classmates with, a revision plan for exam week, the internship, the report, the final-year project. 429 students have signed up.</p>
                 <p>I don't hand things off. I design it, I build it, I ship it, and then I make the film that tells people why it matters. Doing all three isn't a flex. Each one keeps the others honest. The interface shows the code where it's wrong, the code shows the interface what it forgot, and the film shows both of them what the person on the other side actually cares about.</p>
               </div>
               <Link
@@ -97,9 +98,9 @@ function AboutPage() {
           <p className="text-eyebrow mb-6">stats</p>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <StatCounter end={2} suffix="+" label="years building" delay={0} />
-            <StatCounter end={5} suffix="+" label="projects shipped" delay={0.1} />
-            <StatCounter end={4} label="live products" delay={0.2} />
-            <StatCounter end={429} suffix="+" label="users onboarded" delay={0.3} />
+            <StatCounter end={PROJECTS.length} label="projects built" delay={0.1} />
+            <StatCounter end={PROJECTS.filter((p) => p.live).length} label="live right now" delay={0.2} />
+            <StatCounter end={429} label="students signed up" delay={0.3} />
           </div>
         </section>
 

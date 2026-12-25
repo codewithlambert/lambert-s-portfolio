@@ -13,12 +13,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Dorborobari Samuel Lambert, a full-stack developer and founder of Lynktern, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
+          "Portfolio of Dorborobari Samuel Lambert, an AI engineer and full-stack developer in Port Harcourt, Nigeria, and the founder of Lynktern.",
       },
       { property: "og:title", content: "Dorborobari Samuel Lambert · AI Engineer & Full-Stack Developer" },
       {
         property: "og:description",
-        content: "Portfolio of Dorborobari Samuel Lambert, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria.",
+        content: "AI engineering, full-stack products and motion design from Port Harcourt, Nigeria.",
       },
     ],
   }),
@@ -80,7 +80,7 @@ function Index() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-transparent via-25% to-black to-60% lg:bg-[linear-gradient(to_bottom,#000,transparent_22%,transparent_78%,#000)]" />
           <h2 className="display max-w-[13ch]">i don't wait for permission.</h2>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-foreground/85 lg:text-xl">
-            i saw a problem, built the answer, and 429 students run on it now. the rest is just the next one.
+            i saw a problem, built the answer, and 429 students have signed up for it. the rest is just the next one.
           </p>
           <div className="mt-9 flex gap-3">
             <Link to="/contact" className="btn btn-solid">hire me</Link>

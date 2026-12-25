@@ -3,12 +3,12 @@ import { ArrowUpRight } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 
 const services = [
-  { title: "backend development", description: "server-side systems built to be reliable, scalable, and clean.", detail: "apis, authentication, background jobs, data handling: everything that runs beneath the surface.", tools: "node.js • php • rest apis • auth systems" },
-  { title: "api design & integration", description: "apis that make sense.", detail: "clear structure, predictable responses, and integrations that don’t break when things get real. payments, messaging, third-party services, all wired properly.", tools: "rest • webhooks • oauth • integrations" },
-  { title: "database architecture", description: "data is where most systems fail.", detail: "i design schemas that scale, write queries that stay fast, and structure things so they don’t fall apart later.", tools: "postgres • mysql • data modeling • performance" },
-  { title: "product development", description: "from idea to working system.", detail: "not just building screens, but flows, logic, and systems people can actually use.", tools: "full-stack • saas • system design" },
-  { title: "technical thinking", description: "sometimes you don’t need code. you need clarity.", detail: "i help break down systems, fix bad decisions early, and structure things before they become expensive mistakes.", tools: "architecture • reviews • system planning" },
-  { title: "creative work", description: "design, visuals, and motion when needed.", detail: "not my primary focus, but enough to make sure what i build doesn’t feel incomplete.", tools: "design • visuals • motion" },
+  { title: "ai features", description: "ai that answers from your own data and shows where it got the answer.", detail: "search over documents, assistants, reading photos and scans, and backup providers so it keeps working when one goes down.", tools: "python, fastapi, pgvector, gemini, groq, mistral" },
+  { title: "model fine-tuning and testing", description: "a small model taught your task, with proof that it got better.", detail: "i build the data, train with lora, compare against a baseline and tell you what still fails.", tools: "pytorch, lora, hugging face, scikit-learn" },
+  { title: "full products", description: "from idea to something people can sign up for.", detail: "design, frontend, backend, accounts, payments and deployment, done by one person who knows how the parts fit.", tools: "next.js, react, typescript, supabase" },
+  { title: "dashboards and back offices", description: "one place to run the business.", detail: "orders, stock, customers, staff roles and reports, with access rules enforced in the database.", tools: "react, supabase, postgresql" },
+  { title: "websites", description: "a site that looks like your business, not a template.", detail: "fast, easy to read on a phone, and with nothing on it you can't stand behind.", tools: "next.js, react, tailwind css" },
+  { title: "launch films", description: "the short film that explains what you made.", detail: "script, motion, real product screens, sound and voiceover.", tools: "remotion, blender, three.js, ffmpeg" },
 ];
 
 const process = [
@@ -18,7 +18,7 @@ const process = [
   { number: "04", title: "ship", text: "deployment, cleanup, and handoff. the system works, and you understand it." },
 ];
 
-export const Route = createFileRoute("/services")({ head: () => ({ meta: [{ title: "services · lambert." }, { name: "description", content: "Backend, product, API, and technical development services by lambert" }] }), component: ServicesPage });
+export const Route = createFileRoute("/services")({ head: () => ({ meta: [{ title: "services · lambert." }, { name: "description", content: "AI features, model fine-tuning, full products, back offices, websites and launch films by Lambert" }] }), component: ServicesPage });
 
 function ServicesPage() {
   return <div className="min-h-screen bg-background pb-28 lg:pb-0"><Navigation /><main className="mx-auto max-w-4xl px-5 py-24 sm:px-8">
