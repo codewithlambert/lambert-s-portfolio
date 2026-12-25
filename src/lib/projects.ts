@@ -86,6 +86,7 @@ export const PROJECTS: Project[] = [
     features: [
       "lora fine-tunes of gemma 3 1b and qwen3 1.7b, trained in under an hour each on a free t4",
       "every score compared with a copy baseline, so a model can't look good by doing nothing",
+      "a check that counts pidgin words left in the english output, which the score misses",
       "paired bootstrap on the comparison between the two models, to tell a real gap from luck",
       "an open dataset: 13,669 english-pidgin pairs, a 4,001-word list and cleaned naija wikipedia text",
       "a tokenizer study: bbc-style pidgin costs about the same as english, phonetic spelling costs 1.24 to 1.32 times more",
@@ -105,7 +106,6 @@ export const PROJECTS: Project[] = [
     ],
     future: [
       "retrain on the open dataset in both directions, so the weights can be released",
-      "a check that counts untranslated pidgin next to the score",
       "ratings from more native speakers: so far one person has rated ten sentences",
     ],
     img: "/shot-pidgin.png",

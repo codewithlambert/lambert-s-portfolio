@@ -5,7 +5,13 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 import { GithubGraph } from "@/components/GithubGraph";
 
-const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "pytorch", "lora fine-tuning", "scikit-learn", "fastapi", "postgresql", "pgvector", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
+const skills = [
+  { label: "ai", items: ["pytorch", "lora fine-tuning", "scikit-learn", "pgvector", "ocr + llm pipelines", "prompt engineering", "gemini api", "groq api", "mistral ai", "openai api"] },
+  { label: "backend", items: ["python", "fastapi", "node.js", "postgresql", "supabase", "mysql", "firebase", "firestore", "rest apis", "auth & rbac", "multi-tenant architecture"] },
+  { label: "frontend", items: ["typescript", "javascript", "react", "next.js", "vite", "tailwind css"] },
+  { label: "motion", items: ["remotion", "blender", "three.js", "motion design", "kinetic typography"] },
+  { label: "tools", items: ["git", "github", "vercel", "cloudflare workers", "postman"] },
+];
 const experience = [
   ["founder & engineer", "lynktern", "2025 to present"],
   ["full-stack developer (contract)", "ada atelier", "2026"],
@@ -102,16 +108,20 @@ function AboutPage() {
         {/* Skills */}
         <section className="mb-16 scroll-fade-in">
           <p className="text-eyebrow mb-6">skills</p>
-          <div className="flex flex-wrap gap-3">
-            {skills.map((skill) => (
-              <span 
-                key={skill} 
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-muted-foreground transition-all hover:border-white/20 hover:bg-white/10 hover:text-foreground"
-              >
-                {skill}
-              </span>
+          <dl className="border-t border-white/10">
+            {skills.map((group) => (
+              <div key={group.label} className="grid gap-3 border-b border-white/10 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <dt className="text-base font-semibold sm:pt-1">{group.label}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span key={skill} className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm text-foreground/85">
+                      {skill}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         {/* Experience Table */}
