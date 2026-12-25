@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
+import { GithubGraph } from "@/components/GithubGraph";
 
 const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "pytorch", "lora fine-tuning", "scikit-learn", "fastapi", "postgresql", "pgvector", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
 const experience = [
@@ -95,6 +96,8 @@ function AboutPage() {
             <StatCounter end={429} suffix="+" label="users onboarded" delay={0.3} />
           </div>
         </section>
+
+        <GithubGraph />
 
         {/* Skills */}
         <section className="mb-16 scroll-fade-in">
