@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     problem:
       "nigerian students run their degree on paper and luck. logbooks written by hand. reports assembled the night before, in a format nobody explained. placements found through whoever you know. and between all that, studying from blurry photos of a friend's notes, pdfs buried in whatsapp groups and a timetable that changes without warning. every tool they had solved one corner of the problem, if it solved anything at all.",
     overview:
-      "so i built one system for all of it. lynktern started as a siwes tool: logbooks, reports, placements. then it became the companion students open every day. the timetable that knows your next class. every course broken down topic by topic. an ai tutor that answers from your own notes and shows you the page. flashcards, mock tests and a revision plan for exam week. and when siwes comes, it's already waiting: the logbook, the supervisor, the report in your school's format, the internship that actually fits what you did.",
+      "so I built one system for all of it. lynktern started as a siwes tool: logbooks, reports, placements. then it became the companion students open every day. the timetable that knows your next class. every course broken down topic by topic. an ai tutor that answers from your own notes and shows you the page. flashcards, mock tests and a revision plan for exam week. and when siwes comes, it's already waiting: the logbook, the supervisor, the report in your school's format, the internship that actually fits what you did.",
     features: [
       "companion home with a today card, streaks, habits and a weekly check-in",
       "timetable, next class and deadline countdowns, read straight from a photo of the school's timetable",
@@ -79,13 +79,13 @@ export const PROJECTS: Project[] = [
     slug: "naija-pidgin-lm",
     status: "open source",
     title: "naija-pidgin-lm",
-    desc: "i taught two small ai models pidgin.",
-    tagline: "i measured how badly small ai models handle nigerian pidgin, then fine-tuned two of them to do better, on free gpus.",
+    desc: "I taught two small ai models pidgin.",
+    tagline: "I measured how badly small ai models handle nigerian pidgin, then fine-tuned two of them to do better, on free gpus.",
     tags: ["research", "ai", "llm"],
     problem:
-      "tens of millions of nigerians speak pidgin, but small open models either copy the english back or write something that isn't real pidgin. the usual translation score hides it: before training, copying the english word for word beat every small model i tested at english to pidgin.",
+      "tens of millions of nigerians speak pidgin, but small open models either copy the english back or write something that isn't real pidgin. the usual translation score hides it: before training, copying the english word for word beat every small model I tested at english to pidgin.",
     overview:
-      "so i built the whole loop: a study of what pidgin costs in tokens, a baseline test, two lora fine-tunes, a tiny gpt written from scratch, and an open dataset with every row's licence kept. everything runs on a laptop or a free kaggle or colab gpu.",
+      "so I built the whole loop: a study of what pidgin costs in tokens, a baseline test, two lora fine-tunes, a tiny gpt written from scratch, and an open dataset with every row's licence kept. everything runs on a laptop or a free kaggle or colab gpu.",
     features: [
       "lora fine-tunes of gemma 3 1b and qwen3 1.7b, trained in under an hour each on a free t4",
       "every score compared with a copy baseline, so a model can't look good by doing nothing",
@@ -105,7 +105,7 @@ export const PROJECTS: Project[] = [
       "still broken: going from pidgin to english, both models often leave pidgin words untranslated, and the score hides it",
       "a metric that rewards copying, so every number needs a baseline and a human reading the output",
       "pidgin has no single spelling, so each model is tested on two",
-      "keeping text i can train on apart from text i can legally share",
+      "keeping text I can train on apart from text I can legally share",
     ],
     future: [
       "retrain on the open dataset in both directions, so the weights can be released",
@@ -123,9 +123,9 @@ export const PROJECTS: Project[] = [
     tagline: "a personal ai with a mouth on it. it remembers what matters, reads the tone of what you said, and shows up as a hologram that reacts.",
     tags: ["side-project", "ai", "ml"],
     problem:
-      "every assistant i used forgot me between chats and answered a joke and a breakdown in the same polite voice. i wanted one that knew my projects, could tell banter from a bad day, and had an actual personality: sharp, sarcastic, but on my side.",
+      "every assistant I used forgot me between chats and answered a joke and a breakdown in the same polite voice. I wanted one that knew my projects, could tell banter from a bad day, and had an actual personality: sharp, sarcastic, but on my side.",
     overview:
-      "haise started as a flask chatbot with a long personality prompt. it turned into a small ml project: semantic long-term memory in postgres, a tone classifier i trained and measured, a test suite for its behaviour, and a holographic avatar that changes with its mood. built for fun, mostly late at night.",
+      "haise started as a flask chatbot with a long personality prompt. it turned into a small ml project: semantic long-term memory in postgres, a tone classifier I trained and measured, a test suite for its behaviour, and a holographic avatar that changes with its mood. built for fun, mostly late at night.",
     features: [
       "long-term memory searched by meaning, not keywords: ask 'can my laptop train models?' and it finds the fact about 8gb of ram",
       "haise saves facts on its own through a remember tool, and skips jokes and banter",
@@ -197,7 +197,7 @@ export const PROJECTS: Project[] = [
     problem:
       "a growing fashion and bag brand was running orders, stock, discounts and in-person sales across chats, spreadsheets and memory. nobody had one view of what sold, what shipped or what was running low.",
     overview:
-      "i was brought on to build the admin for the ada atelier store: one back office where staff manage orders, products, customers, campaigns, discounts, the online storefront and in-store sales, with sign-in and staff roles on supabase.",
+      "I was brought on to build the admin for the ada atelier store: one back office where staff manage orders, products, customers, campaigns, discounts, the online storefront and in-store sales, with sign-in and staff roles on supabase.",
     features: [
       "overview with sales report, latest transactions and best sellers",
       "orders with status tabs, search, channel filter, bulk actions, csv export and a status-step detail panel",
@@ -235,7 +235,7 @@ export const PROJECTS: Project[] = [
     problem:
       "bahdel's old site was a generic template: placeholder projects, a mock team, a contact form that couldn't actually send, an admin that wasn't safe to keep, and a quote tool showing prices in dollars nobody had agreed to.",
     overview:
-      "i rebuilt it from a video reference of an industrial editorial site, then made it bahdel's own: the crane from their shield logo became a lattice divider, drawings-style dimension lines run under the headlines, a hazard-stripe band carries the six trades, and every section is numbered like a sheet in a drawing set. every figure on the page is one the company confirmed.",
+      "I rebuilt it from a video reference of an industrial editorial site, then made it bahdel's own: the crane from their shield logo became a lattice divider, drawings-style dimension lines run under the headlines, a hazard-stripe band carries the six trades, and every section is numbered like a sheet in a drawing set. every figure on the page is one the company confirmed.",
     features: [
       "intro where the shield logo draws itself, then twelve columns lift away to reveal the page (once per visit, skipped for reduced motion)",
       "fixed three-part nav whose section index updates as you scroll: site, capacity, trades, sectors, method, portfolio, enquire",

@@ -52,7 +52,7 @@ function AboutPage() {
           <div className="mt-6 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start">
             <div>
               <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-                nobody asked.<br />i built it anyway.
+                nobody asked.<br />I built it anyway.
               </h1>
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
                 <p>Nobody handed me a roadmap. I wanted to know how things worked, then I wanted to build my own, and I never found a good reason to stop.</p>
@@ -166,7 +166,7 @@ function AboutPage() {
 
         {/* What I Bring */}
         <section className="mb-16 scroll-fade-in">
-          <p className="text-eyebrow mb-6">what i bring</p>
+          <p className="text-eyebrow mb-6">what I bring</p>
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">more than just code.</h2>
           <p className="mb-10 max-w-2xl text-lg text-muted-foreground">
             Features are easy to count. I care about what happens between them: where the data goes, where the user gets lost, where the system breaks first.
@@ -184,7 +184,7 @@ function AboutPage() {
         {/* Final Statement */}
         <div className="scroll-fade-in text-center">
           <p className="text-xl font-medium text-muted-foreground sm:text-2xl">
-            still early. still building. and i'm not slowing down.
+            still early. still building. and I'm not slowing down.
           </p>
         </div>
       </main>

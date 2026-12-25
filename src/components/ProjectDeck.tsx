@@ -80,9 +80,9 @@ const CARDS: Card[] = [
   {
     slug: "naija-pidgin-lm",
     name: "naija-pidgin-lm",
-    line: "i taught two small ai models pidgin.",
+    line: "I taught two small ai models pidgin.",
     story:
-      "they started out worse than someone just copying the english. an hour on a free gpu later, both beat it. they still leave some words untranslated going back to english, so i published that too.",
+      "they started out worse than someone just copying the english. an hour on a free gpu later, both beat it. they still leave some words untranslated going back to english, so I published that too.",
     paper: "#fafafa",
     ink: "#000",
     stage: "#101010",
@@ -93,7 +93,7 @@ const CARDS: Card[] = [
     name: "haise",
     line: "an ai that remembers me.",
     story:
-      "ask if my laptop can train models and it remembers i only have 8gb of ram. it can tell banter from a bad day, and it only roasts me during the banter.",
+      "ask if my laptop can train models and it remembers I only have 8gb of ram. it can tell banter from a bad day, and it only roasts me during the banter.",
     paper: "#ff7a2f",
     ink: "#1d0800",
     stage: "#2a0d04",
@@ -104,7 +104,7 @@ const CARDS: Card[] = [
     name: "cha chow",
     line: "jollof from the kitchen to your gate.",
     story:
-      "you order, the kitchen sees it, the rider gets the trip, and you watch it come on a 3d map of port harcourt built from real streets. no more \"i'm almost there\".",
+      "you order, the kitchen sees it, the rider gets the trip, and you watch it come on a 3d map of port harcourt built from real streets. no more \"I'm almost there\".",
     paper: "#ffcf8f",
     ink: "#3a0d04",
     art: () => <Shot slug="cha-chow" alt="cha chow home page with a dish of party jollof" className="object-left" />,
@@ -124,7 +124,7 @@ const CARDS: Card[] = [
     name: "bahdel",
     line: "a contractor's site with nothing made up.",
     story:
-      "the old one had a fake team, placeholder projects and prices nobody agreed to. i rebuilt it for a port harcourt company, and every figure on it is one they confirmed.",
+      "the old one had a fake team, placeholder projects and prices nobody agreed to. I rebuilt it for a port harcourt company, and every figure on it is one they confirmed.",
     paper: "#f0581a",
     ink: "#160800",
     art: () => <Shot slug="bahdel" alt="bahdel contracting services home page" />,

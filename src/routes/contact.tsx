@@ -129,7 +129,7 @@ function CalendarBooking() {
           <div className="card-surface p-8 text-center">
             <h2 className="text-2xl font-semibold mb-2">call booked.</h2>
             <p className="text-sm text-muted-foreground">
-              thanks, i'll get back to you to confirm the details.
+              thanks, I'll get back to you to confirm the details.
             </p>
           </div>
         </div>
@@ -341,7 +341,7 @@ function ContactPage() {
             contact.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            you have something that needs to exist. i make things exist. tell me what it is, and i'll tell you how it gets built.
+            you have something that needs to exist. I make things exist. tell me what it is, and I'll tell you how it gets built.
           </p>
         </div>
 
@@ -407,7 +407,7 @@ function ContactPage() {
                 <div className="text-center py-8">
                   <p className="text-lg font-medium">message sent.</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    thanks for reaching out. i'll get back to you as soon as possible.
+                    thanks for reaching out. I'll get back to you as soon as possible.
                   </p>
                 </div>
               ) : (

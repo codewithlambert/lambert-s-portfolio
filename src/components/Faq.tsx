@@ -6,7 +6,7 @@ const link = "underline decoration-2 underline-offset-4 hover:opacity-60";
 const QUESTIONS: { q: string; a: ReactNode }[] = [
   {
     q: "what do you actually do?",
-    a: "i build products with ai in them and take them all the way: design, database, backend, launch. i also train small language models and make the launch films. it's one person from the first sketch to the live site, so you always know who to call.",
+    a: "I build products with ai in them and take them all the way: design, database, backend, launch. I also train small language models and make the launch films. it's one person from the first sketch to the live site, so you always know who to call.",
   },
   {
     q: "is any of this real, or just screenshots?",
@@ -19,24 +19,24 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     ),
   },
   {
-    q: "can you add ai to something i already have?",
+    q: "can you add ai to something I already have?",
     a: "yes. search over your documents, an assistant that answers from your own data, reading photos and scans. it shows where each answer came from.",
   },
   {
     q: "how long does it take?",
-    a: "about four days, depending on the scope. a bigger build takes longer, and i'll tell you how long before we start.",
+    a: "about four days, depending on the scope. a bigger build takes longer, and I'll tell you how long before we start.",
   },
   {
     q: "are you open to a job?",
     a: (
       <>
-        yes, i'm open. <Link to="/resume" className={link}>my resume is here</Link>. tell me about the role and the team.
+        yes, I'm open. <Link to="/resume" className={link}>my resume is here</Link>. tell me about the role and the team.
       </>
     ),
   },
   {
     q: "do you work with people outside nigeria?",
-    a: "yes. i'm in port harcourt, and calls, messages and a live link you can open any time work from anywhere.",
+    a: "yes. I'm in port harcourt, and calls, messages and a live link you can open any time work from anywhere.",
   },
   {
     q: "aren't you still in school?",
@@ -47,7 +47,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     a: (
       <>
         <Link to="/contact" className={link}>send a message</Link> or book a 30-minute call on a weekday. tell me what needs to exist and
-        i'll tell you how it gets built.
+        I'll tell you how it gets built.
       </>
     ),
   },

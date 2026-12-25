@@ -38,7 +38,7 @@ function MotionPage() {
               motion.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              brand films and launch videos. i design the product, then i make it move. same hands, same
+              brand films and launch videos. I design the product, then I make it move. same hands, same
               standard. every frame earns its place, or it doesn't make the cut.
             </p>
           </div>

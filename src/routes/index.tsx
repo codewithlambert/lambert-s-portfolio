@@ -40,7 +40,7 @@ function Index() {
           </h1>
           <div className="relative z-30 mt-7 flex flex-col gap-6 lg:mt-9 lg:flex-row lg:items-end lg:justify-between lg:pr-24">
             <p className="max-w-[36ch] text-xl leading-snug text-foreground/90 lg:text-2xl">
-              i build in the dark. you see it when it works.
+              I build in the dark. you see it when it works.
               <span className="block text-muted-foreground">ai engineer, developer and motion designer.</span>
             </p>
             <div className="flex gap-3">
@@ -52,7 +52,7 @@ function Index() {
 
         <section id="work" className="scroll-mt-10 px-3 pt-24 sm:px-6 lg:px-8 lg:pt-36">
           <div className="mb-10 flex flex-col gap-5 px-2 sm:px-3 lg:mb-16 lg:flex-row lg:items-end lg:justify-between lg:px-4">
-            <h2 className="display max-w-[17ch]">most people talk about what they'll build. i ship it.</h2>
+            <h2 className="display max-w-[17ch]">most people talk about what they'll build. I ship it.</h2>
             <Link to="/work" className="text-link shrink-0">all projects</Link>
           </div>
           <ProjectDeck />
@@ -60,7 +60,7 @@ function Index() {
 
         <section className="px-5 pt-28 sm:px-8 lg:px-12 lg:pt-44">
           <div className="mb-10 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="display max-w-[16ch]">then i make the film that explains it.</h2>
+            <h2 className="display max-w-[16ch]">then I make the film that explains it.</h2>
             <Link to="/motion" className="text-link shrink-0">watch the reel</Link>
           </div>
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
@@ -75,10 +75,10 @@ function Index() {
         <section className="grid items-center gap-12 px-5 pt-28 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:gap-20 lg:px-12 lg:pt-44">
           <div>
             <p className="max-w-[34ch] text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.03em] text-[#a3a3a3] lg:text-[min(3vw,3rem)]">
-              <span className="text-foreground">i'm lambert. i train small ai models and build the products around them.</span>{" "}
-              i design the interface, write the backend and cut the launch film too, because i don't like handing things off. i study
-              computer science in port harcourt, i run lynktern, and i learned most of this by building it.{" "}
-              <span className="text-foreground">backed by God.</span>
+              <span className="text-foreground">I'm lambert. I train small ai models and build the products around them.</span>{" "}
+              I design the interface, write the backend and cut the launch film too, because I don't like handing things off. I study
+              computer science in port harcourt, I run lynktern, and I learned most of this by building it.{" "}
+              <span className="text-foreground">if it breaks, that's on me.</span>
             </p>
             <Link to="/about" className="text-link mt-8 inline-block">more about me</Link>
           </div>
@@ -95,9 +95,9 @@ function Index() {
             className="absolute inset-x-0 top-0 -z-10 h-[75vw] w-full object-cover object-[78%_50%] lg:inset-0 lg:h-full lg:object-right"
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-transparent via-25% to-black to-60% lg:bg-[linear-gradient(to_bottom,#000,transparent_22%,transparent_78%,#000)]" />
-          <h2 className="display max-w-[13ch]">i don't wait for permission.</h2>
+          <h2 className="display max-w-[13ch]">I don't wait for permission.</h2>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-foreground/85 lg:text-xl">
-            i saw a problem, built the answer, and 429 students have signed up for it. the rest is just the next one.
+            I saw a problem, built the answer, and 429 students have signed up for it. the rest is just the next one.
           </p>
           <div className="mt-9 flex gap-3">
             <Link to="/contact" className="btn btn-solid">hire me</Link>

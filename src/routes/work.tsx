@@ -36,7 +36,7 @@ function WorkPage() {
             projects.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            every one of these started as a problem somebody had learned to live with. i didn't. this is what i built instead.
+            every one of these started as a problem somebody had learned to live with. I didn't. this is what I built instead.
           </p>
         </div>
 
