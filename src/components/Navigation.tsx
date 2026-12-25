@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SpiderMark } from "./SpiderMark";
-import { Menu, Home, LayoutGrid, User, Mail, Sparkles, Clapperboard } from "lucide-react";
-import { useState } from "react";
+import { Menu, Home, LayoutGrid, User, Mail, Clapperboard } from "lucide-react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const NAV_LINKS = [
@@ -16,6 +16,15 @@ const NAV_LINKS = [
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 40);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
 
@@ -26,45 +35,33 @@ export function Navigation() {
 
   return (
     <>
-      {/* Desktop Floating Pill Navbar */}
-      <header className="fixed top-6 left-1/2 z-40 hidden -translate-x-1/2 lg:block">
-        <nav className="flex items-center gap-8 rounded-full border border-border bg-card/95 px-8 py-4 backdrop-blur-md shadow-lg">
-          <Link to="/" aria-label="lambert home" className="shrink-0">
-            <SpiderMark className="h-8 w-8 object-contain opacity-90" />
+      {/* Desktop bar: clear over the page's first screen, solid once you scroll */}
+      <header className={`fixed inset-x-0 top-0 z-40 hidden transition-colors duration-300 lg:block ${scrolled ? "bg-black/85 backdrop-blur-md" : ""}`}>
+        <nav className="flex items-center justify-between px-12 py-5">
+          <Link to="/" aria-label="lambert home" className="flex items-center gap-3 text-lg font-bold tracking-tight">
+            <SpiderMark className="h-8 w-8 object-contain" />
+            lambert.
           </Link>
-
           <div className="flex items-center gap-8">
-            {NAV_LINKS.map((item) => (
+            {NAV_LINKS.filter((item) => item.to !== "/").map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="relative text-[0.95rem] text-muted-foreground transition-colors hover:text-foreground [&.active]:text-foreground"
+                className="text-[0.98rem] text-foreground/75 transition-colors hover:text-foreground [&.active]:text-foreground [&.active]:underline [&.active]:underline-offset-8"
               >
                 {item.label}
               </Link>
             ))}
           </div>
-
-          <button
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            className="p-1 text-foreground"
-          >
-            <Menu className="h-5 w-5" strokeWidth={1.75} />
-          </button>
         </nav>
       </header>
 
       {/* Mobile Header */}
-      <header className="mx-auto grid max-w-[1400px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-6 sm:px-8 lg:hidden">
-        <Link to="/" aria-label="lambert home" className="shrink-0">
-          <SpiderMark className="h-9 w-9 object-contain opacity-90" />
+      <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-5 sm:px-8 lg:hidden">
+        <Link to="/" aria-label="lambert home" className="flex items-center gap-2.5 text-lg font-bold tracking-tight">
+          <SpiderMark className="h-8 w-8 object-contain" />
+          lambert.
         </Link>
-
-        <div className="col-start-2 flex items-center justify-center gap-2">
-          <span className="text-[0.95rem] text-muted-foreground">menu</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
-        </div>
 
         <div className="col-start-3 flex items-center justify-end gap-5">
           <button
@@ -170,20 +167,6 @@ export function Navigation() {
               </Link>
             );
           })}
-          {/* tiny spider decoration */}
-          <motion.div
-            animate={{
-              y: [0, 3, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute -top-8 right-6 text-white/20"
-          >
-            <Sparkles size={12} />
-          </motion.div>
         </div>
       </nav>
     </>

@@ -10,6 +10,8 @@ export type Project = {
   howItWorks: string;
   stack: string[];
   live?: string;
+  /** Where it stands, for projects without a live link. */
+  status?: string;
   github?: string;
   impact: string;
   challenges?: string[];
@@ -31,7 +33,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "lynktern",
     title: "lynktern",
-    desc: "the student companion: siwes, study and career in one place.",
+    desc: "your whole degree, in one app.",
     tagline: "it started with siwes. now it runs a nigerian student's whole degree: timetable, courses, notes, exams, internship, report and final-year project.",
     tags: ["ai", "saas", "education"],
     problem:
@@ -68,15 +70,16 @@ export const PROJECTS: Project[] = [
       "an evaluation set for the logbook generator and the ocr readers",
       "calibrating match and topic thresholds from real student behaviour",
     ],
-    img: "/shot-lynktern.png",
+    img: "/shot-lynktern.webp",
     video: "/motion/lynktern-whole-degree.mp4",
     videoLoop: "/motion/reel-loop.mp4",
     featured: true,
   },
   {
     slug: "naija-pidgin-lm",
+    status: "open source",
     title: "naija-pidgin-lm",
-    desc: "teaching small language models nigerian pidgin, on free gpus.",
+    desc: "i taught two small ai models pidgin.",
     tagline: "i measured how badly small ai models handle nigerian pidgin, then fine-tuned two of them to do better, on free gpus.",
     tags: ["research", "ai", "llm"],
     problem:
@@ -108,14 +111,15 @@ export const PROJECTS: Project[] = [
       "retrain on the open dataset in both directions, so the weights can be released",
       "ratings from more native speakers: so far one person has rated ten sentences",
     ],
-    img: "/shot-pidgin.png",
+    img: "/shot-pidgin.webp",
     imgClass: "object-contain bg-[#0d0d0d]",
     imgFilterClass: "brightness-100",
   },
   {
     slug: "haise",
+    status: "not public yet",
     title: "haise",
-    desc: "a side project for fun: my own personal ai, with memory, moods and a holographic body.",
+    desc: "an ai that remembers me.",
     tagline: "a personal ai with a mouth on it. it remembers what matters, reads the tone of what you said, and shows up as a hologram that reacts.",
     tags: ["side-project", "ai", "ml"],
     problem:
@@ -147,14 +151,14 @@ export const PROJECTS: Project[] = [
       "retrain the tone model on my own labelled messages",
       "gesture video loops, then a live 3d version of the avatar",
     ],
-    img: "/shot-haise.png",
+    img: "/shot-haise.webp",
     imgClass: "object-cover object-top",
   },
   {
     slug: "ada-atelier",
     title: "ada atelier",
     client: "ada atelier",
-    desc: "store back office for a fashion & bag brand.",
+    desc: "a fashion brand, run from one screen.",
     tagline: "the back office behind the ada atelier store: orders, stock, customers, marketing and point of sale",
     tags: ["client-work", "e-commerce", "dashboard"],
     problem:
@@ -185,14 +189,14 @@ export const PROJECTS: Project[] = [
       "one data model shared by online orders and in-store point of sale",
     ],
     future: ["move remaining sections from sample data to live tables", "inventory alerts by sms", "multi-location stock"],
-    img: "/shot-adaatelier.png",
+    img: "/shot-adaatelier.webp",
     imgClass: "object-cover object-top",
   },
   {
     slug: "bahdel",
     title: "bahdel",
     client: "bahdel contracting services",
-    desc: "website for a port harcourt contracting company.",
+    desc: "a contractor's site with nothing made up.",
     tagline: "a full rebuild of the website for bahdel contracting services: civil works, fabrication, painting, supplies, maintenance and manpower supply",
     tags: ["client-work", "website", "design"],
     problem:
@@ -221,13 +225,14 @@ export const PROJECTS: Project[] = [
       "recomposing an asymmetric desktop layout for phones rather than just stacking it",
     ],
     future: ["real site photography from bahdel's jobs", "the full list of completed projects", "people section once roles are confirmed"],
-    img: "/shot-bahdel.png",
+    img: "/shot-bahdel.webp",
     imgClass: "object-cover object-top",
   },
   {
     slug: "ai-siwes-logbook-generator",
+    status: "running inside lynktern",
     title: "ai siwes logbook generator",
-    desc: "the fallback ai service behind lynktern's logbook writer.",
+    desc: "keeps the logbook writing when every main ai is down.",
     tagline: "a python/fastapi microservice that keeps logbook writing working when the main ai providers fail",
     tags: ["ai", "python", "llm"],
     problem:
@@ -250,14 +255,14 @@ export const PROJECTS: Project[] = [
       "retry with a second model before giving up",
       "tests for the response checks",
     ],
-    img: "/shot-logbookai.png",
+    img: "/shot-logbookai.webp",
     imgClass: "object-contain bg-white p-3",
     imgFilterClass: "brightness-100",
   },
   {
     slug: "aesthura",
     title: "aesthura",
-    desc: "interior design portfolio and booking platform.",
+    desc: "see the rooms, then book the designer.",
     tagline: "interior design portfolio and booking platform",
     tags: ["portfolio", "client-work", "design-system"],
     problem:
@@ -287,13 +292,14 @@ export const PROJECTS: Project[] = [
       "admin dashboard for managing clients",
       "client communication integration",
     ],
-    img: "/shot-aesthura.png",
+    img: "/shot-aesthura.webp",
     imgClass: "object-cover object-left-top",
   },
   {
     slug: "shipixa",
+    status: "paused",
     title: "shipixa",
-    desc: "shipment tracking platform.",
+    desc: "where's my parcel, answered without a call.",
     tagline: "shipment tracking for customers, with an admin dashboard behind it",
     tags: ["side-project", "logistics", "tracking"],
     problem:
@@ -316,13 +322,13 @@ export const PROJECTS: Project[] = [
       "making a shipment's history readable at a glance",
     ],
     future: ["automatic updates from carriers", "delivery exception alerts"],
-    img: "/shot-shipixa.jpg",
+    img: "/shot-shipixa.webp",
     imgClass: "object-cover",
   },
   {
     slug: "classiq-store",
     title: "classiq store",
-    desc: "e-commerce store experience.",
+    desc: "a fashion store that stays out of the way.",
     tagline: "a considered e-commerce experience for timeless fashion",
     tags: ["e-commerce", "retail", "web"],
     problem:
@@ -342,13 +348,14 @@ export const PROJECTS: Project[] = [
     live: "https://classiqstore.pxxl.click",
     impact: "a complete foundation for a fashion store that keeps the shopping journey simple.",
     future: ["inventory alerts", "personalised discovery", "post-purchase communication"],
-    img: "/shot-classiq.png",
+    img: "/shot-classiq.webp",
     imgClass: "object-cover object-top",
   },
   {
     slug: "nxlstchz",
+    status: "not public yet",
     title: "nxlstchz",
-    desc: "crocheted streetwear brand platform.",
+    desc: "a crochet streetwear brand, with a home outside social media.",
     tagline: "digital brand platform for crocheted fashion",
     tags: ["brand", "fashion", "frontend"],
     problem:
@@ -372,7 +379,7 @@ export const PROJECTS: Project[] = [
       "ensuring the brand feels premium and cohesive",
     ],
     future: ["full e-commerce functionality", "product ordering system", "inventory and catalog management"],
-    img: "/shot-nxlstchz.png",
+    img: "/shot-nxlstchz.webp",
     imgClass: "object-cover",
   },
 ];

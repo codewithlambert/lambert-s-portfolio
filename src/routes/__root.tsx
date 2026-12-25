@@ -7,8 +7,6 @@ import {
 } from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
-import { CursorTrail } from "@/components/CursorTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ChatWidget } from "@/components/ChatWidget";
 
@@ -109,8 +107,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CustomCursor />
-      <CursorTrail />
       <SmoothScroll />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div id="page-content">

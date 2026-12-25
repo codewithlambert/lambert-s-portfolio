@@ -43,7 +43,7 @@ function ResumePage() {
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
       <Navigation />
 
-      <main className="mx-auto max-w-4xl px-5 py-16 sm:py-24 sm:px-8">
+      <main className="mx-auto max-w-4xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 print:hidden">
           <p className="text-eyebrow">resume</p>
           <button

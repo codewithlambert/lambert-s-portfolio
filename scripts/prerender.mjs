@@ -44,7 +44,7 @@ try {
       .replace(/ autoplay=""/gi, "")
       .replace(/<video /g, '<video preload="none" ')
       .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ');
-    page = swap(page, /<\/head>/, `<script>document.documentElement.classList.add("js")</script><style>.js #static{display:none}#static .scroll-fade-in{opacity:1;transform:none}</style></head>`);
+    page = swap(page, /<\/head>/, `<script>document.documentElement.classList.add("js")</script><style>.js #static{display:none}#static .scroll-fade-in{opacity:1;transform:none}#static .spider-still{display:block}</style></head>`);
     page = swap(page, /<div id="root"><\/div>/, `<div id="root"></div><div id="static">${still}</div>`);
 
     const file = path.join(dist, route === "/" ? "index.html" : `${route.slice(1)}/index.html`);

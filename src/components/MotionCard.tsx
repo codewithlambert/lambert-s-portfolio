@@ -23,9 +23,9 @@ export function MotionCard({ piece, large = false }: { piece: MotionPiece; large
         onFocus={play}
         onBlur={stop}
         aria-label={`play ${piece.title}`}
-        className="card-surface group relative block w-full overflow-hidden text-left scroll-fade-in"
+        className="group block w-full text-left"
       >
-        <div className={`relative overflow-hidden bg-black ${large ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]"}`}>
+        <div className={`relative overflow-hidden rounded-[1.25rem] bg-black ${large ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]"}`}>
           <video
             ref={ref}
             src={piece.video}
@@ -36,23 +36,13 @@ export function MotionCard({ piece, large = false }: { piece: MotionPiece; large
             preload="metadata"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-          <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-xs text-white/80 backdrop-blur">
-            {piece.duration}
+          <span className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:scale-110 sm:h-14 sm:w-14">
+            <Play className="ml-0.5 h-5 w-5 fill-current" />
           </span>
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
-            <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.2em] text-white/60">
-                {piece.client} · {piece.year}
-              </p>
-              <h3 className={`mt-2 font-semibold tracking-tight text-white ${large ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>
-                {piece.title}
-              </h3>
-            </div>
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:scale-110">
-              <Play className="ml-0.5 h-5 w-5 fill-current" />
-            </span>
-          </div>
+        </div>
+        <div className="mt-4 flex items-baseline justify-between gap-6">
+          <h3 className={`font-semibold tracking-tight ${large ? "text-2xl lg:text-3xl" : "text-xl lg:text-2xl"}`}>{piece.title}</h3>
+          <p className="shrink-0 text-muted-foreground">{piece.client}, {piece.duration}</p>
         </div>
       </button>
       {open && <MotionPlayer piece={piece} onClose={() => setOpen(false)} />}
