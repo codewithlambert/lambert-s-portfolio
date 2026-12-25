@@ -4,7 +4,7 @@ import { Navigation } from "@/components/Navigation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { StatCounter } from "@/components/StatCounter";
 
-const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "fastapi", "postgresql", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
+const skills = ["javascript", "typescript", "react", "next.js", "vite", "tailwind css", "node.js", "python", "pytorch", "lora fine-tuning", "scikit-learn", "fastapi", "postgresql", "pgvector", "mysql", "supabase", "firebase", "firestore", "rest apis", "openai api", "gemini api", "groq api", "mistral ai", "ocr + llm pipelines", "prompt engineering", "git", "github", "vercel", "cloudflare workers", "postman", "auth & rbac", "multi-tenant architecture", "motion design", "remotion", "blender", "three.js", "kinetic typography"];
 const experience = [
   ["founder & engineer", "lynktern", "2025 to present"],
   ["full-stack developer (contract)", "ada atelier", "2026"],
@@ -50,7 +50,7 @@ function AboutPage() {
                 <p>Nobody handed me a roadmap. I wanted to know how things worked, then I wanted to build my own, and I never found a good reason to stop.</p>
                 <p>I study computer science at Rivers State University. The degree gives me the theory. Everything else came from building: freelance projects since 2024, training at NIIT Port Harcourt, client work like the Ada Atelier back office, and more nights than I can count watching my own code fail in front of real users until it didn't.</p>
                 <p>Then I watched SIWES happen to everyone around me. Logbooks written by hand. Reports nobody was ever taught to write. Placements found through whoever you happen to know. I didn't complain about it. I built <span className="text-foreground font-medium">lynktern</span>.</p>
-                <p>It started with SIWES. It's a full student companion now: the timetable and the deadlines, every course broken down topic by topic, an AI tutor that answers from your own notes and shows you the page, flashcards you can duel your classmates with, a revision plan for exam week, the internship, the report, the final-year project. 413 students run on it.</p>
+                <p>It started with SIWES. It's a full student companion now: the timetable and the deadlines, every course broken down topic by topic, an AI tutor that answers from your own notes and shows you the page, flashcards you can duel your classmates with, a revision plan for exam week, the internship, the report, the final-year project. 429 students run on it.</p>
                 <p>I don't hand things off. I design it, I build it, I ship it, and then I make the film that tells people why it matters. Doing all three isn't a flex. Each one keeps the others honest. The interface shows the code where it's wrong, the code shows the interface what it forgot, and the film shows both of them what the person on the other side actually cares about.</p>
               </div>
               <Link
@@ -92,7 +92,7 @@ function AboutPage() {
             <StatCounter end={2} suffix="+" label="years building" delay={0} />
             <StatCounter end={5} suffix="+" label="projects shipped" delay={0.1} />
             <StatCounter end={4} label="live products" delay={0.2} />
-            <StatCounter end={413} suffix="+" label="users onboarded" delay={0.3} />
+            <StatCounter end={429} suffix="+" label="users onboarded" delay={0.3} />
           </div>
         </section>
 
@@ -164,17 +164,6 @@ function AboutPage() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="mb-16 scroll-fade-in">
-          <p className="text-eyebrow mb-6">testimonials</p>
-          <div className="text-center">
-            <p className="text-lg font-medium">Real feedback, when it is ready to share.</p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Testimonials will be published here with permission from the people and teams involved.
-            </p>
           </div>
         </section>
 

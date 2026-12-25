@@ -255,7 +255,7 @@ function Index() {
               <div className="relative">
                 <p className="text-eyebrow">about</p>
                 <p className="mt-5 max-w-[34ch] text-[1.05rem] leading-relaxed text-foreground/90">
-                  i don't wait for permission. i saw a problem, built the answer, and 413 students
+                  i don't wait for permission. i saw a problem, built the answer, and 429 students
                   run on it now. the rest is just the next one.
                 </p>
               </div>

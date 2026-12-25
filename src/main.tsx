@@ -26,6 +26,9 @@ function App() {
   return <RouterProvider router={router} />;
 }
 
+// The build-time copy for readers without JavaScript (scripts/prerender.mjs) has done its job.
+document.getElementById('static')?.remove();
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

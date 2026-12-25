@@ -92,7 +92,7 @@ function WorkPage() {
               to={`/work/${project.slug}`}
               className="card-surface group grid grid-cols-[minmax(0,1fr)_42%] items-stretch overflow-hidden transition-colors hover:border-foreground/25 sm:grid-cols-1 scroll-fade-in"
             >
-              <div className="relative aspect-[4/3] overflow-hidden sm:order-1">
+              <div className="relative min-h-[9rem] overflow-hidden sm:order-1 sm:aspect-[4/3] sm:min-h-0">
                 <img
                   src={project.img}
                   alt={`${project.title} preview`}

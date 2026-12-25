@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
       "next.js on vercel with supabase (postgres, auth, storage, row-level security). text generation goes through a provider chain (mistral, groq, openrouter and others) with timeouts and fallbacks, and a separate python/fastapi service as the last resort. slow ai work (photo ocr, report drafts, document reading) runs as background jobs in a supabase edge function with its own time budget, and the app polls for results. embeddings (gemini, 768 dimensions) live in pgvector: similarity for matching, topic tagging and retrieval runs in sql, behind the same access checks as everything else. an ai health job, per-feature quotas and cost tracking keep it running on a student budget.",
     stack: ["next.js", "typescript", "react", "tailwind css", "supabase", "postgresql", "pgvector", "supabase edge functions", "deno", "python", "fastapi", "mistral ai", "gemini api", "groq api", "openrouter", "vercel"],
     live: "https://lynktern.pro",
-    impact: "live, with 413+ students running their degree on it. what used to be a notebook, a whatsapp group, a printed timetable and a prayer is one app that knows their courses, their notes and their next deadline.",
+    impact: "live, with 429+ students running their degree on it. what used to be a notebook, a whatsapp group, a printed timetable and a prayer is one app that knows their courses, their notes and their next deadline.",
     challenges: [
       "never inventing work: prompts that keep a vague input vague, and ocr that marks [illegible] instead of guessing",
       "staying fast on vercel's short function limits by moving long ai work into background jobs",
@@ -72,6 +72,83 @@ export const PROJECTS: Project[] = [
     video: "/motion/lynktern-whole-degree.mp4",
     videoLoop: "/motion/reel-loop.mp4",
     featured: true,
+  },
+  {
+    slug: "naija-pidgin-lm",
+    title: "naija-pidgin-lm",
+    desc: "teaching small language models nigerian pidgin, on free gpus.",
+    tagline: "i measured how badly small ai models handle nigerian pidgin, then fine-tuned two of them to do better, on free gpus.",
+    tags: ["research", "ai", "llm"],
+    problem:
+      "tens of millions of nigerians speak pidgin, but small open models either copy the english back or write something that isn't real pidgin. the usual translation score hides it: before training, copying the english word for word beat every small model i tested at english to pidgin.",
+    overview:
+      "so i built the whole loop: a study of what pidgin costs in tokens, a baseline test, two lora fine-tunes, a tiny gpt written from scratch, and an open dataset with every row's licence kept. everything runs on a laptop or a free kaggle or colab gpu.",
+    features: [
+      "lora fine-tunes of gemma 3 1b and qwen3 1.7b, trained in under an hour each on a free t4",
+      "every score compared with a copy baseline, so a model can't look good by doing nothing",
+      "paired bootstrap on the comparison between the two models, to tell a real gap from luck",
+      "an open dataset: 13,669 english-pidgin pairs, a 4,001-word list and cleaned naija wikipedia text",
+      "a tokenizer study: bbc-style pidgin costs about the same as english, phonetic spelling costs 1.24 to 1.32 times more",
+      "a character-level gpt written from scratch in pytorch and trained on pidgin text alone",
+    ],
+    howItWorks:
+      "training rows that share any 8-word run with the 500-sentence warri test set are dropped before training. each model gets a rank-16 lora adapter on the same 8,000 examples, then retakes the test in both directions and in two pidgin spellings. the saved outputs are scored on a laptop with chrf++ and checked for copying.",
+    stack: ["python", "pytorch", "lora", "hugging face", "qwen3", "gemma 3", "sacrebleu", "kaggle", "colab"],
+    github: "https://github.com/codewithlambert/naija-pidgin-lm",
+    impact:
+      "both trained models beat the copy baseline on all four tests. on bbc-style english to pidgin, qwen3 1.7b went from 65.8 to 83.4 chrf++ and gemma 3 1b from 47.2 to 83.1, against 71.4 for copying. the code, dataset, scores and model outputs are public. the trained weights are not, because part of the training text has no stated licence.",
+    challenges: [
+      "still broken: going from pidgin to english, both models often leave pidgin words untranslated, and the score hides it",
+      "a metric that rewards copying, so every number needs a baseline and a human reading the output",
+      "pidgin has no single spelling, so each model is tested on two",
+      "keeping text i can train on apart from text i can legally share",
+    ],
+    future: [
+      "retrain on the open dataset in both directions, so the weights can be released",
+      "a check that counts untranslated pidgin next to the score",
+      "ratings from more native speakers: so far one person has rated ten sentences",
+    ],
+    img: "/shot-pidgin.png",
+    imgClass: "object-contain bg-[#0d0d0d]",
+    imgFilterClass: "brightness-100",
+  },
+  {
+    slug: "haise",
+    title: "haise",
+    desc: "a side project for fun: my own personal ai, with memory, moods and a holographic body.",
+    tagline: "a personal ai with a mouth on it. it remembers what matters, reads the tone of what you said, and shows up as a hologram that reacts.",
+    tags: ["side-project", "ai", "ml"],
+    problem:
+      "every assistant i used forgot me between chats and answered a joke and a breakdown in the same polite voice. i wanted one that knew my projects, could tell banter from a bad day, and had an actual personality: sharp, sarcastic, but on my side.",
+    overview:
+      "haise started as a flask chatbot with a long personality prompt. it turned into a small ml project: semantic long-term memory in postgres, a tone classifier i trained and measured, a test suite for its behaviour, and a holographic avatar that changes with its mood. built for fun, mostly late at night.",
+    features: [
+      "long-term memory searched by meaning, not keywords: ask 'can my laptop train models?' and it finds the fact about 8gb of ram",
+      "haise saves facts on its own through a remember tool, and skips jokes and banter",
+      "a tone classifier with six moods (playful, frustrated, serious, excited, curious, vulnerable) that changes how it answers",
+      "web search as a tool, with groq as the main model and gemini as the fallback",
+      "a holographic avatar that tints and gestures by tone, glows with its voice, leans in while you type and mutters when you go quiet",
+      "a retrieval benchmark and a behaviour eval harness with an llm judge",
+      "a lora fine-tune notebook that runs on a free kaggle gpu, since my laptop can't train",
+    ],
+    howItWorks:
+      "every message is embedded once with gemini (768 dimensions). that one vector does two jobs: a cosine search over memories in supabase pgvector (hnsw index), and the input to the tone classifier. the persona, the detected tone and the retrieved memories go into the system prompt, then groq answers with tools for web search and saving facts, falling back to gemini if it fails. the browser plays the avatar: tone sets its colour and gesture, speech drives its glow.",
+    stack: ["python", "flask", "supabase", "postgresql", "pgvector", "scikit-learn", "gemini api", "groq api", "numpy", "javascript", "vercel"],
+    impact:
+      "a measured upgrade, not a vibe. on a 60-question benchmark the old keyword memory found the right fact in its top 3 only 35% of the time, and 23% when the question was reworded. the tone classifier scores 0.60 macro-f1 across six moods on cross-validation, against 0.17 for guessing, before any of my real messages are labelled.",
+    challenges: [
+      "one embedding call per message shared by memory and tone, so the ml adds no extra api round trips",
+      "teaching it what not to remember: jokes, insults and hypotheticals stay out",
+      "a personality that roasts you during banter but drops it when you're actually struggling",
+      "no gpu: everything heavy runs through apis or a free cloud notebook",
+    ],
+    future: [
+      "gemini-embedding results on the benchmark next to the keyword baseline",
+      "retrain the tone model on my own labelled messages",
+      "gesture video loops, then a live 3d version of the avatar",
+    ],
+    img: "/shot-haise.png",
+    imgClass: "object-cover object-top",
   },
   {
     slug: "ada-atelier",
@@ -176,44 +253,6 @@ export const PROJECTS: Project[] = [
     img: "/shot-logbookai.png",
     imgClass: "object-contain bg-white p-3",
     imgFilterClass: "brightness-100",
-  },
-  {
-    slug: "haise",
-    title: "haise",
-    desc: "a side project for fun: my own personal ai, with memory, moods and a holographic body.",
-    tagline: "a personal ai with a mouth on it. it remembers what matters, reads the tone of what you said, and shows up as a hologram that reacts.",
-    tags: ["side-project", "ai", "ml"],
-    problem:
-      "every assistant i used forgot me between chats and answered a joke and a breakdown in the same polite voice. i wanted one that knew my projects, could tell banter from a bad day, and had an actual personality: sharp, sarcastic, but on my side.",
-    overview:
-      "haise started as a flask chatbot with a long personality prompt. it turned into a small ml project: semantic long-term memory in postgres, a tone classifier i trained and measured, a test suite for its behaviour, and a holographic avatar that changes with its mood. built for fun, mostly late at night.",
-    features: [
-      "long-term memory searched by meaning, not keywords: ask 'can my laptop train models?' and it finds the fact about 8gb of ram",
-      "haise saves facts on its own through a remember tool, and skips jokes and banter",
-      "a tone classifier with six moods (playful, frustrated, serious, excited, curious, vulnerable) that changes how it answers",
-      "web search as a tool, with groq as the main model and gemini as the fallback",
-      "a holographic avatar that tints and gestures by tone, glows with its voice, leans in while you type and mutters when you go quiet",
-      "a retrieval benchmark and a behaviour eval harness with an llm judge",
-      "a lora fine-tune notebook that runs on a free kaggle gpu, since my laptop can't train",
-    ],
-    howItWorks:
-      "every message is embedded once with gemini (768 dimensions). that one vector does two jobs: a cosine search over memories in supabase pgvector (hnsw index), and the input to the tone classifier. the persona, the detected tone and the retrieved memories go into the system prompt, then groq answers with tools for web search and saving facts, falling back to gemini if it fails. the browser plays the avatar: tone sets its colour and gesture, speech drives its glow.",
-    stack: ["python", "flask", "supabase", "postgresql", "pgvector", "scikit-learn", "gemini api", "groq api", "numpy", "javascript", "vercel"],
-    impact:
-      "a measured upgrade, not a vibe. on a 60-question benchmark the old keyword memory found the right fact in its top 3 only 35% of the time, and 23% when the question was reworded. the tone classifier scores 0.60 macro-f1 across six moods on cross-validation, against 0.17 for guessing, before any of my real messages are labelled.",
-    challenges: [
-      "one embedding call per message shared by memory and tone, so the ml adds no extra api round trips",
-      "teaching it what not to remember: jokes, insults and hypotheticals stay out",
-      "a personality that roasts you during banter but drops it when you're actually struggling",
-      "no gpu: everything heavy runs through apis or a free cloud notebook",
-    ],
-    future: [
-      "gemini-embedding results on the benchmark next to the keyword baseline",
-      "retrain the tone model on my own labelled messages",
-      "gesture video loops, then a live 3d version of the avatar",
-    ],
-    img: "/shot-haise.png",
-    imgClass: "object-cover object-top",
   },
   {
     slug: "aesthura",

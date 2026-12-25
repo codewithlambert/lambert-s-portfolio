@@ -22,7 +22,7 @@ const CONTACTS = [
 const skillGroups = [
   { label: "frontend engineering", items: ["react", "next.js", "vite", "tailwind css", "typescript"] },
   { label: "backend engineering", items: ["node.js", "python", "fastapi", "supabase (postgresql)", "firebase"] },
-  { label: "ai systems", items: ["openai api", "gemini api", "groq llms", "mistral ai", "ocr + llm pipelines", "prompt engineering"] },
+  { label: "ai systems", items: ["openai api", "gemini api", "groq llms", "mistral ai", "pytorch", "lora fine-tuning", "embeddings + pgvector", "model evaluation", "ocr + llm pipelines", "prompt engineering"] },
   { label: "database design", items: ["postgresql schema design", "relational modeling", "firestore"] },
   { label: "devops / tools", items: ["git", "github", "vercel", "cloudflare workers", "postman"] },
   { label: "motion design", items: ["remotion", "blender", "three.js", "kinetic typography", "product ui animation", "ffmpeg"] },
@@ -150,9 +150,42 @@ function ResumePage() {
 
               <p className="mt-6 text-sm font-semibold text-foreground">product impact</p>
               <ul className="list-disc pl-5 marker:text-muted-foreground mt-2 space-y-1.5 text-sm text-foreground/90">
-                <li>live platform actively supporting student workflows (413+ users onboarded)</li>
+                <li>live platform actively supporting student workflows (429+ users onboarded)</li>
                 <li>replaces manual siwes logbook writing with ai-assisted generation</li>
                 <li>reduces time required for academic reporting and documentation</li>
+              </ul>
+            </div>
+
+            {/* naija-pidgin-lm */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-xl font-semibold">naija-pidgin-lm: small language models for nigerian pidgin</h3>
+                <a
+                  href="https://github.com/codewithlambert/naija-pidgin-lm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  github <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">independent research · 2026</p>
+              <ul className="list-disc pl-5 marker:text-muted-foreground mt-4 space-y-1.5 text-sm text-foreground/90">
+                <li>fine-tuned gemma 3 1b and qwen3 1.7b with lora on free gpus; both beat a copy-the-input baseline on all four translation tests</li>
+                <li>raised qwen3 1.7b from 65.8 to 83.4 chrf++ on bbc-style english to pidgin (copying the input scores 71.4)</li>
+                <li>published an open dataset of 13,669 english-pidgin pairs with each row's licence kept</li>
+                <li>filtered training rows that overlap the test set, and used a paired bootstrap to compare the two models</li>
+              </ul>
+            </div>
+
+            {/* Haise */}
+            <div>
+              <h3 className="text-xl font-semibold">haise: a personal ai with long-term memory</h3>
+              <p className="mt-1 text-sm text-muted-foreground">side project</p>
+              <ul className="list-disc pl-5 marker:text-muted-foreground mt-4 space-y-1.5 text-sm text-foreground/90">
+                <li>semantic memory on supabase pgvector, with web search and memory saving as tools</li>
+                <li>trained a six-mood tone classifier: 0.60 macro-f1 on cross-validation, against 0.17 for guessing</li>
+                <li>built a 60-question retrieval benchmark and a behaviour eval harness with an llm judge</li>
               </ul>
             </div>
 
@@ -251,7 +284,7 @@ function ResumePage() {
 
         <Section title="achievements">
           <ul className="list-disc pl-5 marker:text-muted-foreground space-y-2 text-foreground/90">
-            <li>built and launched a live ai-powered edtech saas platform (lynktern), onboarding 413+ users</li>
+            <li>built and launched a live ai-powered edtech saas platform (lynktern), onboarding 429+ users</li>
             <li>designed and deployed ai-assisted document generation systems</li>
             <li>integrated multiple llm apis into real production workflows</li>
             <li>developed multi-role saas architecture with rbac and authentication systems</li>
