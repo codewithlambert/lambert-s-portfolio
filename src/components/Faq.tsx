@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { FlatSpider } from "@/components/FlatSpider";
 
 const link = "underline decoration-2 underline-offset-4 hover:opacity-60";
 
@@ -53,7 +54,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
 ];
 
-/** Questions on a white page. On wide screens the spider hangs beside them and drops to the open one. */
+/** Questions on a white page. The spider hangs beside them on wide screens and drops to the open one; on phones it hangs by the heading. */
 export function Faq() {
   const [open, setOpen] = useState(0);
   const [drop, setDrop] = useState(0);
@@ -77,8 +78,9 @@ export function Faq() {
     <section id="faq" className="faq mt-28 scroll-mt-0 px-5 py-20 sm:px-8 lg:mt-44 lg:px-12 lg:py-32">
       <h2 className="display lg:pl-[38%]">go on, ask.</h2>
       <div className="relative mt-10 lg:mt-16 lg:pl-[38%]">
-        <div aria-hidden="true" className="faq-spider" style={{ transform: `translate3d(0, ${drop}px, 0)` }}>
-          <img src="/spider-hanging.webp" alt="" loading="lazy" width={912} height={1200} />
+        <div aria-hidden="true" className="faq-spider" style={{ "--drop": `${drop}px` } as CSSProperties}>
+          {/* The key restarts the swing each time another question opens. */}
+          <div key={open} className="faq-swing"><FlatSpider /></div>
         </div>
         <div ref={list} className="relative">
           {QUESTIONS.map(({ q, a }, i) => (
