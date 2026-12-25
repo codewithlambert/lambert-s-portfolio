@@ -155,22 +155,6 @@
     outline-offset: 4px;
   }
 
-  /* Chalk spider: draws itself once, then shimmers while it is on screen. */
-  .chalk path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; transition: stroke-dashoffset 0.45s ease-out; }
-  .chalk[data-seen="true"] path { stroke-dashoffset: 0; }
-  .chalk circle { opacity: 0; transition: opacity 0.3s 1.9s; }
-  .chalk[data-seen="true"] circle { opacity: 1; }
-  .chalk-take { visibility: hidden; }
-  .chalk-take-0 { visibility: visible; }
-  .chalk.is-near .chalk-take { animation: chalk 0.66s step-end infinite; }
-  .chalk.is-near .chalk-take-1 { animation-delay: -0.44s; }
-  .chalk.is-near .chalk-take-2 { animation-delay: -0.22s; }
-  @keyframes chalk { 0% { visibility: visible; } 33.4% { visibility: hidden; } 100% { visibility: hidden; } }
-  @media (prefers-reduced-motion: reduce) {
-    .chalk path, .chalk circle { transition: none; stroke-dashoffset: 0; opacity: 1; }
-    .chalk.is-near .chalk-take { animation: none; }
-  }
-
   /* Home page questions, spider on its thread. */
   .faq { position: relative; overflow: hidden; }
   .faq-item { border-top: 1px solid hsl(0 0% 100% / 0.22); }

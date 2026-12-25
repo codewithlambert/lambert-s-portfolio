@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { SpiderHero } from "@/components/SpiderHero";
 import { ProjectDeck } from "@/components/ProjectDeck";
-import { ChalkSpider } from "@/components/ChalkSpider";
 import { Faq } from "@/components/Faq";
 import { MotionCard } from "@/components/MotionCard";
 import { MOTION } from "@/lib/motion";
@@ -82,7 +81,14 @@ function Index() {
             </p>
             <Link to="/about" className="text-link mt-8 inline-block">more about me</Link>
           </div>
-          <ChalkSpider className="mx-auto w-full max-w-[21rem] lg:max-w-none" />
+          <img
+            src="/lambert-mirror.webp"
+            alt="lambert dressed in black, reflected in a tall mirror leaning on a wall"
+            width={1024}
+            height={1600}
+            loading="lazy"
+            className="h-auto w-full rounded-[1.75rem] object-cover lg:max-h-[46rem]"
+          />
         </section>
 
         <Faq />
