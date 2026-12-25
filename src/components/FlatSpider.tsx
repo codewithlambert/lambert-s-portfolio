@@ -31,8 +31,8 @@ const THREAD = Array.from({ length: 190 }, (_, i) => `${i ? "L" : "M"}${(150 + M
 
 export function FlatSpider() {
   return (
-    <svg viewBox="0 0 300 310" className="block w-full overflow-visible" fill="#000">
-      <path d={THREAD} fill="none" stroke="#000" strokeWidth={3.4} strokeLinejoin="round" />
+    <svg viewBox="0 0 300 310" className="block w-full overflow-visible" fill="#fff">
+      <path d={THREAD} fill="none" stroke="#fff" strokeWidth={3.4} strokeLinejoin="round" />
       <path d="M150 54C181 54 194 86 192 114C190 143 170 164 150 164C130 164 110 143 108 114C106 86 119 54 150 54Z" />
       <ellipse cx="150" cy="182" rx="24" ry="25" />
       <path d="M140 200C134 212 137 221 145 225C142 216 145 210 149 205ZM160 200C166 212 163 221 155 225C158 216 155 210 151 205Z" />

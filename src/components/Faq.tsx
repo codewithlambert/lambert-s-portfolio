@@ -54,7 +54,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
 ];
 
-/** Questions on a white page. The spider hangs beside them on wide screens and drops to the open one; on phones it hangs by the heading. */
+/** Questions. The spider hangs beside them on wide screens and drops to the open one; on phones it hangs by the heading. */
 export function Faq() {
   const [open, setOpen] = useState(0);
   const [drop, setDrop] = useState(0);
