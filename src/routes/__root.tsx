@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Portfolio of Dorborobari Samuel Lambert, building AI-powered EdTech systems and scalable SaaS platforms in Nigeria." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@_yk_lambert" },
+      { name: "twitter:site", content: "@dev_nextdoor" },
     ],
     links: [
       {

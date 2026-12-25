@@ -174,7 +174,7 @@ const stacks = ["React", "TypeScript", "..."];
 ## 🤝 Contact
 
 - Email: igweajurijosph@gmail.com
-- Twitter: [@_yk_lambert](https://twitter.com/_yk_lambert)
+- Twitter: [@dev_nextdoor](https://x.com/dev_nextdoor)
 - GitHub: [codewithlambert](https://github.com/codewithlambert)
 
 ---

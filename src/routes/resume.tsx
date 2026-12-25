@@ -16,7 +16,7 @@ export const Route = createFileRoute("/resume")({
 const CONTACTS = [
   { label: "email", value: "igweajurijosph@gmail.com", href: "mailto:igweajurijosph@gmail.com", icon: Mail },
   { label: "github", value: "codewithlambert", href: "https://github.com/codewithlambert", icon: GithubIcon },
-  { label: "x", value: "@_yk_lambert", href: "https://twitter.com/_yk_lambert", icon: TwitterIcon },
+  { label: "x", value: "@dev_nextdoor", href: "https://x.com/dev_nextdoor", icon: TwitterIcon },
 ];
 
 const skillGroups = [
