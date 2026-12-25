@@ -157,6 +157,7 @@
 
   /* Home page questions, spider on its thread. */
   .faq { position: relative; overflow: hidden; }
+  .faq::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 6rem; background: linear-gradient(#000, transparent); pointer-events: none; }
   .faq-item { border-top: 1px solid hsl(0 0% 100% / 0.22); }
   .faq-item:last-child { border-bottom: 1px solid hsl(0 0% 100% / 0.22); }
   .faq-row {

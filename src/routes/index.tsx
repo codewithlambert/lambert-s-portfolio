@@ -71,9 +71,9 @@ function Index() {
           </div>
         </section>
 
-        <section className="grid items-center gap-12 px-5 pt-28 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:gap-20 lg:px-12 lg:pt-44">
+        <section className="grid items-center gap-12 px-5 pt-28 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-8 lg:px-12 lg:pt-44">
           <div>
-            <p className="max-w-[34ch] text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.03em] text-[#a3a3a3] lg:text-[min(3vw,3rem)]">
+            <p className="max-w-[34ch] text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.03em] text-[#a3a3a3] lg:text-[min(2.35vw,2.5rem)]">
               <span className="text-foreground">I'm lambert. I train small ai models and build the products around them.</span>{" "}
               I design the interface, write the backend and cut the launch film too, because I don't like handing things off. I study
               computer science in port harcourt, I run lynktern, and I learned most of this by building it.{" "}
@@ -82,12 +82,12 @@ function Index() {
             <Link to="/about" className="text-link mt-8 inline-block">more about me</Link>
           </div>
           <img
-            src="/lambert-mirror.webp"
-            alt="lambert dressed in black, reflected in a tall mirror leaning on a wall"
-            width={1024}
-            height={1600}
+            src="/spider-stalk.webp"
+            alt="a black spider walking out of the dark, light catching its eyes"
+            width={1500}
+            height={850}
             loading="lazy"
-            className="h-auto w-full rounded-[1.75rem] object-cover lg:max-h-[46rem]"
+            className="-mx-5 h-auto w-screen max-w-none sm:-mx-8 lg:-mr-12 lg:ml-0 lg:w-[calc(100%+3rem)]"
           />
         </section>
 
