@@ -155,6 +155,33 @@
     outline-offset: 4px;
   }
 
+  /* Home page questions: white page, spider on its thread. */
+  .faq { position: relative; overflow: hidden; background: #fff; color: #000; }
+  .faq :focus-visible { outline-color: #000; }
+  .faq-item { border-top: 2px solid #000; }
+  .faq-item:last-child { border-bottom: 2px solid #000; }
+  .faq-row {
+    display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: 1.4rem 0; text-align: left; font-size: clamp(1.3rem, 2.1vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+  }
+  .faq-sign { position: relative; flex: none; width: 1.25rem; height: 1.25rem; }
+  .faq-sign::before, .faq-sign::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 3px; margin-top: -1.5px; background: #000; transition: transform 0.35s ease; }
+  .faq-sign::after { transform: rotate(90deg); }
+  [data-open="true"] .faq-sign::after { transform: rotate(0deg); }
+  .faq-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s; }
+  [data-open="true"] > .faq-answer, #static .faq-answer { grid-template-rows: 1fr; visibility: visible; }
+  .faq-answer > div { min-height: 0; overflow: hidden; }
+  .faq-answer p { max-width: 54ch; padding: 0 2.5rem 1.8rem 0; font-size: 1.125rem; line-height: 1.6; color: #333; }
+  .faq-spider { display: none; }
+  @media (min-width: 1024px) {
+    .faq-spider { display: block; position: absolute; left: 0; top: 0; width: 26%; max-width: 21rem; transition: transform 0.9s cubic-bezier(0.3, 1.25, 0.5, 1); pointer-events: none; }
+    .faq-spider img { width: 100%; height: auto; margin-top: -62%; }
+    .faq-spider::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 60%); width: 1px; height: 120rem; background: #999; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-spider, .faq-answer, .faq-sign::before, .faq-sign::after { transition: none; }
+  }
+
   /* Selected work: rows with a panel each. Phones show the open panel under its row. */
   .deck {
     position: relative;

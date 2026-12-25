@@ -14,6 +14,7 @@ Projects:
 - Aesthura — interior design portfolio & booking platform.
 - Shipixa — shipment tracking site with an admin dashboard (Next.js, Supabase). Side project, currently paused.
 - Classiq Store — women's shoes and bags store with an AI shopping assistant and WhatsApp checkout.
+- Cha Chow (chachow.vercel.app) — food delivery web app for Port Harcourt with a kitchen board, rider app and live 3D map tracking.
 - Ada Atelier — back office for a fashion and bag brand (orders, stock, customers, point of sale).
 - Bahdel — website for a Port Harcourt contracting company.
 - Nxlstchz — brand platform for a crocheted streetwear label.

@@ -100,6 +100,16 @@ const CARDS: Card[] = [
     art: () => <Shot slug="haise" alt="haise's glowing holographic avatar" className="object-top" />,
   },
   {
+    slug: "cha-chow",
+    name: "cha chow",
+    line: "jollof from the kitchen to your gate.",
+    story:
+      "you order, the kitchen sees it, the rider gets the trip, and you watch it come on a 3d map of port harcourt built from real streets. no more \"i'm almost there\".",
+    paper: "#ffcf8f",
+    ink: "#3a0d04",
+    art: () => <Shot slug="cha-chow" alt="cha chow home page with a dish of party jollof" className="object-left" />,
+  },
+  {
     slug: "ada-atelier",
     name: "ada atelier",
     line: "a fashion brand, run from one screen.",
@@ -118,16 +128,6 @@ const CARDS: Card[] = [
     paper: "#f0581a",
     ink: "#160800",
     art: () => <Shot slug="bahdel" alt="bahdel contracting services home page" />,
-  },
-  {
-    slug: "aesthura",
-    name: "aesthura",
-    line: "see the rooms, then book the designer.",
-    story:
-      "interior designers show their work on instagram and lose the booking in the dms. here a client looks through finished rooms, picks a service and books it in the same place.",
-    paper: "#c9a27c",
-    ink: "#1b1006",
-    art: () => <Shot slug="aesthura" alt="aesthura interior design home page" className="object-left-top" />,
   },
 ];
 

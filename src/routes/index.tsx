@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { SpiderHero } from "@/components/SpiderHero";
 import { ProjectDeck } from "@/components/ProjectDeck";
+import { Faq } from "@/components/Faq";
 import { MotionCard } from "@/components/MotionCard";
 import { MOTION } from "@/lib/motion";
 
@@ -70,7 +71,9 @@ function Index() {
           </div>
         </section>
 
-        <section className="relative isolate mt-28 flex min-h-[80svh] flex-col justify-end overflow-hidden px-5 pb-20 pt-[56vw] sm:px-8 lg:mt-44 lg:justify-center lg:px-12 lg:py-32">
+        <Faq />
+
+        <section className="relative isolate flex min-h-[80svh] flex-col justify-end overflow-hidden px-5 pb-20 pt-[56vw] sm:px-8 lg:justify-center lg:px-12 lg:py-32">
           <img
             src="/spider-macro.jpg"
             alt=""

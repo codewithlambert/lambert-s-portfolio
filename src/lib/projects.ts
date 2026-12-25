@@ -155,6 +155,39 @@ export const PROJECTS: Project[] = [
     imgClass: "object-cover object-top",
   },
   {
+    slug: "cha-chow",
+    title: "cha chow",
+    client: "cha chow",
+    desc: "jollof from the kitchen to your gate.",
+    tagline: "a food delivery web app for port harcourt, with its own kitchen board, rider app and live 3d map",
+    tags: ["client-work", "food delivery", "maps"],
+    problem:
+      "ordering food in port harcourt usually means calls, screenshots of a menu and a rider who is \"almost there\" for an hour. students also had no simple way to sell food or earn by delivering it.",
+    overview:
+      "cha chow puts the customer, the kitchen and the rider on one order. the customer picks a dish and follows it to the gate, the kitchen works from its own board, and the rider has an app for the trip. it speaks a little pidgin, because the people using it do.",
+    features: [
+      "menu by craving, dish pages, a shared bag and guest-friendly browsing",
+      "live tracking on a 3d map of the town, built from real street data",
+      "a kitchen board and a rider app that share one order with the customer",
+      "a spinner that picks a main, a side and a drink when you can't decide",
+      "ordering for someone else, with a slip you can share",
+      "students can apply to sell food or ride, and only get in once approved",
+    ],
+    howItWorks:
+      "react and vite on supabase. nobody writes to a table directly: every change goes through a database function that checks who is asking, and prices are worked out there too. the map reads open street data in the browser, finds the way along the roads and builds the streets in three.js. if that can't load, a flat map takes over.",
+    stack: ["react", "vite", "supabase", "postgresql", "three.js", "maplibre", "vercel"],
+    live: "https://chachow.vercel.app",
+    impact: "the site, kitchen board and rider app are live. kitchens keep 90% of their food sales.",
+    challenges: [
+      "drawing a town in 3d on a phone without a paid map service",
+      "keeping three people in step on the same order",
+      "making prices and permissions impossible to change from the browser",
+    ],
+    future: ["card payments", "more kitchens and riders"],
+    img: "/shot-chachow.webp",
+    imgClass: "object-cover object-left-top",
+  },
+  {
     slug: "ada-atelier",
     title: "ada atelier",
     client: "ada atelier",

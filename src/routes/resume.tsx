@@ -101,6 +101,10 @@ function ResumePage() {
               ]}
             />
             <Entry
+              name="Cha Chow" role="full-stack developer" when="2026" href="https://chachow.vercel.app"
+              points={["Built a food delivery web app with a kitchen board, a rider app and order tracking on a 3D map drawn from open street data."]}
+            />
+            <Entry
               name="Film and motion" role="Lynktern, Cha Chow and Aesthura" when="2026" href="https://lambert-s-portfolio.vercel.app/motion"
               points={["Directed and animated three launch films in code, from script to sound, using Remotion, Blender, Three.js and FFmpeg."]}
             />
