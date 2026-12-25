@@ -71,7 +71,7 @@ const CARDS: Card[] = [
     name: "lynktern",
     line: "your whole degree, in one app.",
     story:
-      "it knows your next class, teaches from your own notes and shows you the page the answer came from. when siwes comes, the logbook is already waiting. 429 students have signed up.",
+      "it knows your next class, teaches from your own notes and shows you the page the answer came from. when siwes comes, the logbook is already waiting. 429 students signed up to run their degree on it.",
     paper: "#12c98f",
     ink: "#00231a",
     stage: "#fefef6",

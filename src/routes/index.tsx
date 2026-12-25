@@ -97,7 +97,7 @@ function Index() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-transparent via-25% to-black to-60% lg:bg-[linear-gradient(to_bottom,#000,transparent_22%,transparent_78%,#000)]" />
           <h2 className="display max-w-[13ch]">I don't wait for permission.</h2>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-foreground/85 lg:text-xl">
-            I saw a problem, built the answer, and 429 students have signed up for it. the rest is just the next one.
+            I saw a problem, built the answer, and 429 students signed up to run their degree on it. the rest is just the next one.
           </p>
           <div className="mt-9 flex gap-3">
             <Link to="/contact" className="btn btn-solid">hire me</Link>
