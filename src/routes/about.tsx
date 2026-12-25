@@ -16,6 +16,7 @@ const skills = [
 const experience = [
   ["founder & engineer", "lynktern", "june 2026 to present"],
   ["full-stack developer (contract)", "ada atelier", "2026"],
+  ["full-stack developer", "cha chow", "2026"],
   ["motion designer", "lynktern motion studio", "2026 to present"],
   ["motion designer (client films)", "cha chow · aesthura", "2026"],
   ["intern", "niit port harcourt", "2025"],
