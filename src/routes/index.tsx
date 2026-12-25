@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { SpiderHero } from "@/components/SpiderHero";
 import { ProjectDeck } from "@/components/ProjectDeck";
+import { ChalkSpider } from "@/components/ChalkSpider";
 import { Faq } from "@/components/Faq";
 import { MotionCard } from "@/components/MotionCard";
 import { MOTION } from "@/lib/motion";
@@ -69,6 +70,19 @@ function Index() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="grid items-center gap-12 px-5 pt-28 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:gap-20 lg:px-12 lg:pt-44">
+          <div>
+            <p className="max-w-[34ch] text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.03em] text-[#a3a3a3] lg:text-[min(3vw,3rem)]">
+              <span className="text-foreground">i'm lambert. i train small ai models and build the products around them.</span>{" "}
+              i design the interface, write the backend and cut the launch film too, because i don't like handing things off. i study
+              computer science in port harcourt, i run lynktern, and i learned most of this by building it.{" "}
+              <span className="text-foreground">backed by God.</span>
+            </p>
+            <Link to="/about" className="text-link mt-8 inline-block">more about me</Link>
+          </div>
+          <ChalkSpider className="mx-auto w-full max-w-[21rem] lg:max-w-none" />
         </section>
 
         <Faq />
