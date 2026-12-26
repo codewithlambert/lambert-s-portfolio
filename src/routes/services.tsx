@@ -30,6 +30,13 @@ const STEPS = [
   { title: "ship", text: "I launch it, clean up and hand it over. it works, and you understand it." },
 ];
 
+/** The last line follows the calendar: near year end it looks to the next one. */
+function closing() {
+  const today = new Date();
+  const year = today.getFullYear();
+  return today.getMonth() >= 9 ? `${year} was a carryover. pass ${year + 1}.` : `don't carry ${year} over.`;
+}
+
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
@@ -188,7 +195,7 @@ function ServicesPage() {
           </section>
 
           <section className="sect">
-            <h2 className="page-title max-w-[11ch]">so, what do you need?</h2>
+            <h2 className="page-title max-w-[13ch]">{closing()}</h2>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/contact" className="btn btn-solid">tell me</Link>
               <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="btn btn-line">whatsapp me</a>

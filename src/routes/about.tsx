@@ -66,7 +66,7 @@ function AboutPage() {
               <video src="/lambert-portrait.mp4" poster="/lambert-portrait.webp" autoPlay loop muted playsInline aria-label="lambert, hand on his chin, looking at the camera" className="block aspect-[3/4] w-full object-cover" />
             </OpenSlip>
             <figcaption className="mt-6">
-              <p className="text-[1.9rem] font-bold leading-[0.98] tracking-[-0.05em]">with great business comes great website.</p>
+              <p className="text-[1.9rem] font-bold leading-[0.98] tracking-[-0.05em]">nobody cares who you are until they can see you.</p>
               <p className="mt-3 flex items-baseline gap-2.5 text-lg leading-snug"><span aria-hidden="true" className="open-dot" /><span>I'm open for jobs and client work. <Link to="/contact" className="deck-link !whitespace-normal font-semibold">fix my grade</Link></span></p>
               <p className="mt-4 text-muted-foreground">Dorborobari Samuel Lambert, port harcourt. backed by God.</p>
             </figcaption>
