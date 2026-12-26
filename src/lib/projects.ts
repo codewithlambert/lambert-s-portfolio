@@ -262,6 +262,32 @@ export const PROJECTS: Project[] = [
     imgClass: "object-cover object-top",
   },
   {
+    slug: "tug",
+    status: "building",
+    title: "tug",
+    desc: "a web that feels it when one of my sites goes down.",
+    tagline: "an uptime checker that looks like a spider's web. every live site I've built is a thread, and a dead one snaps.",
+    tags: ["side-project", "monitoring", "tools"],
+    problem:
+      "a website never tells you it's down. the customer finds out first, then the owner, and the person who built it hears last.",
+    overview:
+      "tug ties every live site I've built to one web. each check asks the real site for its home page. a quick site keeps its thread tight, a slow one hangs slack, and one that doesn't answer snaps while the spider goes to look.",
+    features: [
+      "real checks on every live project, at most once a minute however many people are watching",
+      "a site only counts as down after two misses, so one bad moment isn't an outage",
+      "slack in the thread shows how slow the answer was",
+      "cut a thread yourself to see what an outage looks like",
+    ],
+    howItWorks:
+      "one serverless function asks a fixed list of sites for their home page and times the answer. the result is cached for a minute. the page draws the web in svg and shakes the threads whenever a new check comes in. if the checker itself can't be reached, it says so and shows no result.",
+    stack: ["react", "typescript", "svg", "vercel functions"],
+    impact: "it runs on this site right now. today it only checks when somebody has it open.",
+    challenges: ["telling a slow site from a dead one", "never showing a green light it hasn't earned"],
+    future: ["checks that run on their own, day and night", "a message to my phone when a thread snaps", "certificate and domain expiry dates"],
+    img: "/shot-tug.webp",
+    imgClass: "object-cover",
+  },
+  {
     slug: "ai-siwes-logbook-generator",
     status: "running inside lynktern",
     title: "ai siwes logbook generator",

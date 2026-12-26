@@ -139,7 +139,7 @@ function AboutPage() {
             </article>
             <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-3 lg:p-8" style={panel("#1c1c1c", "#fff")}>
               <h3 className="text-3xl font-bold leading-none tracking-[-0.04em]">one name on it.</h3>
-              <p className="mt-4 text-lg leading-relaxed text-white/80">I build alone and I answer for everything that ships, good or bad.</p>
+              <p className="mt-4 text-lg leading-relaxed text-white/80">I write the code, so I answer for everything that ships, good or bad.</p>
             </article>
             <article className="grid overflow-hidden rounded-[1.75rem] lg:col-span-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" style={panel("#d6b48c", "#1c1206")}>
               <div className="flex flex-col justify-end p-6 lg:p-10">

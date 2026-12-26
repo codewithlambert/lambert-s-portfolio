@@ -6,6 +6,7 @@ import { CARDS, Film } from "@/components/ProjectDeck";
 import { Silk, strum, type SilkHandle } from "@/components/Silk";
 import { HaiseStage } from "@/components/work/HaiseStage";
 import { PidginStage } from "@/components/work/PidginStage";
+import { TugStage } from "@/components/work/TugStage";
 import { SpinStage } from "@/components/work/SpinStage";
 import { MOTION } from "@/lib/motion";
 import { PROJECTS, PROJECTS_BY_SLUG, type Project } from "@/lib/projects";
@@ -37,6 +38,7 @@ const STAGES: Record<string, ReactNode> = {
   "naija-pidgin-lm": <PidginStage />,
   haise: <HaiseStage />,
   "cha-chow": <SpinStage />,
+  tug: <TugStage />,
 };
 
 function Case({ card }: { card: (typeof CARDS)[number] }) {

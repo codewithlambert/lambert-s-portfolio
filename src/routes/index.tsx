@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { SpiderHero } from "@/components/SpiderHero";
 import { ProjectDeck } from "@/components/ProjectDeck";
+import { Voices } from "@/components/Voices";
 import { Faq } from "@/components/Faq";
 import { MotionCard } from "@/components/MotionCard";
 import { MOTION } from "@/lib/motion";
@@ -90,6 +91,8 @@ function Index() {
             className="-mx-5 h-auto w-screen max-w-none sm:-mx-8 lg:-mr-12 lg:ml-0 lg:w-[calc(100%+3rem)]"
           />
         </section>
+
+        <Voices />
 
         <Faq />
 

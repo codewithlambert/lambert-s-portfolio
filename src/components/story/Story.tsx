@@ -112,7 +112,7 @@ export function StoryPlayer({ story, onPage }: { story: StoryData; onPage: () =>
             <span className="sr-only">close </span>{name}
           </Link>
           <div className="flex items-center gap-5">
-            <button type="button" className="py-2 font-semibold underline decoration-2 underline-offset-4" onClick={onPage}>read as a page</button>
+            <button type="button" className="whitespace-nowrap py-2 font-semibold underline decoration-2 underline-offset-4" onClick={onPage}>read as a page</button>
             <button type="button" className="p-2" aria-label={paused ? "play" : "pause"} onClick={() => setPaused((p) => !p)}>
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor">{paused ? <path d="M3 1.500L14 8L3 14.500Z" /> : <path d="M3 1.500H6.500V14.500H3ZM9.500 1.500H13V14.500H9.500Z" />}</svg>
             </button>
