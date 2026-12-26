@@ -8,27 +8,16 @@ import { useEffect, useRef, useState } from "react";
  * so only what the lamp reaches is visible. The web is a small spring simulation: the pointer pushes strands,
  * and a click makes the spider shoot silk at that spot.
  *
- * Every few seconds the lamp goes out and comes back on a different scene: the web, the face, the drop, and
+ * Every few seconds the lamp goes out and comes back on a different scene: the web, the face and
  * "lights on", where the page itself turns white. The knots on the right pick a scene or pause it.
  *
  * Renders two layers into the nearest positioned parent: the web (behind the text) and the spider (in front).
  */
 const MAP = { src: "/spider-light.webp", w: 644, h: 1170, hubX: 0.499, hubY: 0.43, abdomenTop: 0.222 };
 
-const SCENES = ["on its web", "up close", "coming down", "with the lights on"];
-const [WEB, FACE, DROP, LIT] = [0, 1, 2, 3];
+const SCENES = ["on its web", "up close", "with the lights on"];
+const [WEB, FACE, LIT] = [0, 1, 2];
 const HOLD = 8; // seconds each scene stays lit
-
-// The drop: across, how far down, size (all as a share of the stage) and how deep in the dark each one hangs.
-const GROUP = [
-  { x: 0.92, y: 0.17, s: 0.2, fog: 0.4 },
-  { x: 0.33, y: 0.13, s: 0.21, fog: 0.42 },
-  { x: 0.07, y: 0.3, s: 0.27, fog: 0.55 },
-  { x: 0.45, y: 0.3, s: 0.34, fog: 0.7 },
-  { x: 0.8, y: 0.36, s: 0.5, fog: 0.85 },
-  { x: 0.6, y: 0.45, s: 0.8, fog: 1 },
-  { x: 0.21, y: 0.4, s: 0.52, fog: 0.95 },
-];
 
 const VERT = `
 attribute vec2 a;
@@ -359,19 +348,6 @@ export function SpiderHero() {
       } else if (now === FACE) {
         drawFace(ease, lift);
         from.x = W * (W >= 1024 ? 0.625 : 0.5); from.y = H * (W >= 1024 ? 0.43 : 0.335) - lift;
-      } else if (now === DROP) {
-        const wide = W >= 1024;
-        GROUP.forEach((g, i) => {
-          if (!wide && (i === 0 || i === 4)) return;
-          const size = g.s * (wide ? H : Math.min(H * 0.8, W * 1.5));
-          const main = i === 5 ? 1 : 0;
-          const x = W * (wide ? g.x : 0.5 + (g.x - 0.5) * 0.95) + Math.sin(time * 0.5 + i * 2.1) * 5 + kick.x * main;
-          const y = H * g.y * (wide ? 1 : 0.86) * settle(age - 0.15 - (GROUP.length - i) * 0.13) - (1 - Math.min(1, settle(age - (GROUP.length - i) * 0.13))) * size * 0.7
-            + Math.sin(time * 0.8 + i) * 6 - lift * (0.6 + g.s) + kick.y * main;
-          if (main) aim(x, y, size, 0);
-          thread(x, 0, y - (MAP.hubY - MAP.abdomenTop) * size + 3, (0.1 + 0.35 * ease) * g.fog);
-          if (loaded) spider({ x, y, size, fog: g.fog, rot: Math.sin(time * 0.6 + i * 1.7) * 0.05 + turn * 0.6, gait: 0.022 }, time + i * 3, ease);
-        });
       } else {
         const wide = W >= 1024;
         const size = wide ? Math.min(H * 1.3, W * 0.72) : Math.min(H * 0.68, W * 1.5);

@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SpiderMark } from "./SpiderMark";
 import { Menu, Home, LayoutGrid, User, Mail, Clapperboard } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const NAV_LINKS = [
@@ -18,11 +18,22 @@ export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const bar = useRef<HTMLElement>(null);
+
+  // Past the first few pixels the bar draws in to a pill, and the logo's spider climbs down its thread as you read.
   useEffect(() => {
-    const check = () => setScrolled(window.scrollY > 40);
+    const check = () => {
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 40);
+      bar.current?.style.setProperty("--read", String(room > 0 ? Math.min(1, window.scrollY / room) : 0));
+    };
     check();
     window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, []);
 
   const routerState = useRouterState();
@@ -35,24 +46,23 @@ export function Navigation() {
 
   return (
     <>
-      {/* Desktop bar: clear over the page's first screen, solid once you scroll */}
-      <header className={`site-header fixed inset-x-0 top-0 z-40 hidden lg:block ${scrolled ? "is-scrolled bg-black/85 backdrop-blur-md" : ""}`}>
-        <nav className="flex items-center justify-between px-12 py-5">
-          <Link to="/" aria-label="lambert home" className="flex items-center gap-3 text-lg font-bold tracking-tight">
-            <SpiderMark className="h-8 w-8 object-contain" />
+      {/* Desktop: an open bar at the top of the page, a floating pill once you scroll */}
+      <header ref={bar} className={`site-header site-bar hidden lg:block ${scrolled ? "is-scrolled" : ""}`}>
+        <nav aria-label="main" className="site-pill">
+          <Link to="/" aria-label="lambert home" className="flex items-center gap-3 text-xl font-bold tracking-[-0.04em]">
+            <span aria-hidden="true" className="site-spider">
+              <span className="site-spider-drop"><SpiderMark className="h-9 w-auto max-w-none" /></span>
+            </span>
             lambert.
           </Link>
-          <div className="flex items-center gap-8">
-            {NAV_LINKS.filter((item) => item.to !== "/").map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="text-[0.98rem] text-foreground/75 transition-colors hover:text-foreground [&.active]:text-foreground [&.active]:underline [&.active]:underline-offset-8"
-              >
+          <div className="flex items-center gap-1">
+            {NAV_LINKS.filter((item) => item.to !== "/" && item.to !== "/contact").map((item) => (
+              <Link key={item.to} to={item.to} className="site-link">
                 {item.label}
               </Link>
             ))}
           </div>
+          <Link to="/contact" className="site-cta">contact</Link>
         </nav>
       </header>
 

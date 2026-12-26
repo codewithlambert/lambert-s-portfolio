@@ -30,16 +30,12 @@ function MotionPage() {
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
       <Navigation />
 
-      <main className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:px-10">
+      <main className="page">
         <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="text-eyebrow">motion design</p>
-            <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-foreground lg:text-6xl">
-              motion.
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              brand films and launch videos. I design the product, then I make it move. same hands, same
-              standard. every frame earns its place, or it doesn't make the cut.
+            <h1 className="page-title">motion.</h1>
+            <p className="page-lead mt-6 !max-w-[46ch] lg:mt-8">
+              brand films and launch videos. I design the product, then I make it move. every frame earns its place, or it doesn't make the cut.
             </p>
           </div>
           <Link

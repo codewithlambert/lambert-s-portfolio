@@ -28,14 +28,11 @@ function WorkPage() {
     <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
       <Navigation />
       
-      <main className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:px-10">
+      <main className="page">
         {/* Header */}
         <div className="mb-16">
-          <p className="text-eyebrow">selected work</p>
-          <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-foreground lg:text-6xl">
-            projects.
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
+          <h1 className="page-title">projects.</h1>
+          <p className="page-lead mt-6 !max-w-[46ch] lg:mt-8">
             every one of these started as a problem somebody had learned to live with. I didn't. this is what I built instead.
           </p>
         </div>
