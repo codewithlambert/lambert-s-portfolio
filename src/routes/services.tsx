@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
+import { Newspaper } from "@/components/Newspaper";
 import { AskDemo } from "@/components/services/AskDemo";
 import { GuessDemo } from "@/components/services/GuessDemo";
 import { OrderDemo } from "@/components/services/OrderDemo";
@@ -103,16 +104,17 @@ function ServicesPage() {
     <div className="bg-background pb-28 lg:pb-0">
       <Navigation />
       <main>
-        <header className="page lg:!pb-24">
-          <div className="grid gap-x-10 gap-y-3 lg:grid-cols-[auto_minmax(0,1fr)]">
-            <h1 className="text-[clamp(1.9rem,5vw,5.25rem)] font-bold leading-[1.06] tracking-[-0.055em]">I need</h1>
+        <header className="page services-top">
+          <div>
+            <h1 className="need !text-white">I need</h1>
             <nav aria-label="services" className="needs">
               {NEEDS.map((n) => (
                 <a key={n.to} href={`#${n.to}`} className="need" style={{ "--on": n.on } as CSSProperties}>{n.text}</a>
               ))}
             </nav>
+            <p className="page-lead mt-8 lg:mt-12">pick one. every section has something to press, so you can see how I work before you message me.</p>
           </div>
-          <p className="page-lead mt-10 lg:mt-16">pick one. every section has something to press, so you can see how I work before you message me.</p>
+          <Newspaper />
         </header>
 
         <div className="px-2 sm:px-4">

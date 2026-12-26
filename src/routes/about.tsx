@@ -2,7 +2,6 @@ import { useRef, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { GithubGraph } from "@/components/GithubGraph";
-import { OpenSlip } from "@/components/OpenSlip";
 import { NoteDemo } from "@/components/NoteDemo";
 import { Silk, strum, type SilkHandle } from "@/components/Silk";
 import { PROJECTS } from "@/lib/projects";
@@ -62,13 +61,10 @@ function AboutPage() {
         {/* Story, skills and jobs on the left; the video stays beside them. */}
         <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-[8vw]">
           <figure className="lg:sticky lg:top-28 lg:order-2 lg:self-start">
-            <OpenSlip>
-              <video src="/lambert-portrait.mp4" poster="/lambert-portrait.webp" autoPlay loop muted playsInline aria-label="lambert, hand on his chin, looking at the camera" className="block aspect-[3/4] w-full object-cover" />
-            </OpenSlip>
-            <figcaption className="mt-6">
-              <p className="text-[1.9rem] font-bold leading-[0.98] tracking-[-0.05em]">nobody cares who you are until they can see you.</p>
-              <p className="mt-3 flex items-baseline gap-2.5 text-lg leading-snug"><span aria-hidden="true" className="open-dot" /><span>I'm open for jobs and client work. <Link to="/contact" className="deck-link !whitespace-normal font-semibold">fix my grade</Link></span></p>
-              <p className="mt-4 text-muted-foreground">Dorborobari Samuel Lambert, port harcourt. backed by God.</p>
+            <video src="/lambert-portrait.mp4" poster="/lambert-portrait.webp" autoPlay loop muted playsInline aria-label="lambert, hand on his chin, looking at the camera" className="aspect-[3/4] w-full rounded-[1.75rem] bg-white/5 object-cover" />
+            <figcaption className="mt-4 text-lg leading-snug">
+              Dorborobari Samuel Lambert
+              <span className="block text-muted-foreground">port harcourt, nigeria. backed by God.</span>
             </figcaption>
           </figure>
 
