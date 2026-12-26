@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { TugStage } from "@/components/work/TugStage";
 import { PROJECTS_BY_SLUG } from "@/lib/projects";
 
 type Card = { slug: string; name: string; line: string; story: string; tools: string; paper: string; ink: string; stage?: string; art: (open: boolean) => ReactNode };
@@ -135,18 +134,6 @@ export const CARDS: Card[] = [
     paper: "#f0581a",
     ink: "#160800",
     art: () => <Shot slug="bahdel" alt="bahdel contracting services home page" />,
-  },
-  {
-    slug: "tug",
-    name: "tug",
-    line: "a web that feels it when a site goes down.",
-    story:
-      "I was bored, so I tied every live site I've built to one spider. a slow one hangs slack. a dead one snaps, and the spider goes to look.",
-    tools: "react, one serverless function, a spider",
-    paper: "#e6ff3f",
-    ink: "#141a00",
-    stage: "#0a0a0a",
-    art: (open) => open && <TugStage />,
   },
 ];
 

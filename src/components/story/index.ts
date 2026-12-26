@@ -6,7 +6,6 @@ import { haise } from "./haise";
 import { lynktern } from "./lynktern";
 import { pidgin } from "./pidgin";
 import { aesthura, classiq, logbook, nxlstchz, shipixa } from "./small";
-import { tug } from "./tug";
 
 /** By project slug. */
 export const STORIES: Record<string, StoryData> = {
@@ -16,7 +15,6 @@ export const STORIES: Record<string, StoryData> = {
   "cha-chow": chachow,
   "ada-atelier": ada,
   bahdel,
-  tug,
   "ai-siwes-logbook-generator": logbook,
   aesthura,
   shipixa,
