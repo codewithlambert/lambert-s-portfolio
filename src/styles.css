@@ -364,24 +364,22 @@
   .knit { fill: none; stroke-width: 8; stroke-linecap: round; }
   .knit path { animation: appear 0.01s linear both; }
 
-  /* What people say, pegged to a silk line (components/Voices.tsx). */
-  .voices { position: relative; display: flex; align-items: stretch; margin-top: 1rem; overflow-x: auto; overflow-y: hidden; padding: 3.5rem 0.75rem 3rem; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; }
-  .voices::-webkit-scrollbar { display: none; }
-  .voices[data-drag] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-  .voice { position: relative; display: flex; flex: none; width: min(88vw, 29rem); padding: 3.6rem 0.75rem 0; scroll-snap-align: center; }
-  .voice > svg { position: absolute; left: 0; top: 0; width: 100%; height: 2.5rem; fill: none; stroke: #fff; stroke-width: 1.5; overflow: visible; }
-  .voice > svg path { vector-effect: non-scaling-stroke; }
-  .voice-paper { position: relative; display: flex; width: 100%; flex-direction: column; justify-content: space-between; gap: 2.5rem; border: 1.5px solid rgb(255 255 255 / 0.38); border-radius: 1.75rem; background: #000; padding: 1.75rem; transform-origin: 50% -1.5rem; }
-  .voice-paper::before { content: ""; position: absolute; left: 50%; top: -1.5rem; height: 2.3rem; width: 1.5px; background: #fff; }
-  .voice-paper::after { content: ""; position: absolute; left: 50%; top: 0.65rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 99px; background: #fff; }
-  .voice blockquote { padding-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; font-weight: 500; }
-  .voice figcaption b { display: block; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.045em; }
-  .voice figcaption span { display: block; margin-top: 0.3rem; font-size: 1.05rem; color: hsl(0 0% 68%); }
-  .voice-spider { position: absolute; top: 2.1rem; z-index: 1; width: 1.7rem; height: auto; max-width: none; margin-left: -0.85rem; filter: brightness(1.6); transform: rotate(90deg); pointer-events: none; }
-  .voice-go { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 99px; border: 1.5px solid rgb(255 255 255 / 0.4); transition: background 0.2s, color 0.2s; }
-  .voice-go:hover { background: #fff; color: #000; }
-  .voice-go svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  @media (min-width: 1024px) { .voices { padding-inline: 2.25rem; } .voice { width: 30rem; } .voice-paper { padding: 2.25rem; } }
+  /* What people say: everybody on one web (components/Voices.tsx). */
+  .voices { position: relative; height: clamp(24rem, 112vw, 30rem); }
+  .voices svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; }
+  .voices svg path { vector-effect: non-scaling-stroke; stroke-width: 1.4; transition: stroke-width 0.3s; }
+  .voices svg [data-on="true"] { stroke-width: 3.5; }
+  .voices svg .voices-ring { stroke-width: 1; opacity: 0.42; }
+  .voices-spider { position: absolute; z-index: 1; width: clamp(2.2rem, 8%, 3.4rem); height: auto; max-width: none; filter: brightness(1.7); pointer-events: none; }
+  .voices-name { position: absolute; z-index: 2; width: max-content; max-width: 10rem; border: 1.5px solid #fff; border-radius: 1.4rem; background: #000; padding: 0.6rem 1rem; font-size: 1.05rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-align: center; text-wrap: balance; will-change: transform; transition: background 0.25s, color 0.25s; }
+  .voices-name:hover, .voices-name[aria-pressed="true"] { background: #fff; color: #000; }
+  .voices-words { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.35s ease, visibility 0.35s; }
+  .voices-words[data-on="true"] { visibility: visible; opacity: 1; transition-delay: 0.12s; }
+  .voices-words blockquote { max-width: 40ch; font-size: clamp(1.2rem, 1.75vw, 1.7rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.015em; }
+  .voices-words figcaption { margin-top: 1.75rem; }
+  .voices-words b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.05em; }
+  .voices-words figcaption span { display: block; margin-top: 0.4rem; font-size: 1.1rem; color: hsl(0 0% 68%); }
+  @media (min-width: 1024px) { .voices { height: 41rem; } .voices-name { max-width: 13rem; padding: 0.8rem 1.35rem; font-size: 1.4rem; } }
 
   .scene-still :is(.dish, .grow-cut) { width: min(100%, 30rem); }
   @media (min-width: 1024px) { .kwe { inset: 7rem 3rem auto; } }

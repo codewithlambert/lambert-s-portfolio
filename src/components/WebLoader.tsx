@@ -19,12 +19,12 @@ export function WebLoader() {
     const after = (ms: number) => new Promise<void>((r) => { timers.push(window.setTimeout(r, ms)); });
     const loaded = new Promise<void>((r) => (document.readyState === "complete" ? r() : window.addEventListener("load", () => r(), { once: true })));
     // Wait for the web itself, however slowly this device draws it.
-    const spun = Promise.allSettled(boot.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => after(260));
+    const spun = Promise.allSettled(boot.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => after(120));
     Promise.all([spun, Promise.race([Promise.all([loaded, document.fonts.ready]), after(4000)])]).then(async () => {
       if (gone) return;
       boot.classList.add("boot-open");
       setReady();
-      await after(650);
+      await after(900);
       boot.remove();
     });
     return () => { gone = true; timers.forEach(clearTimeout); };

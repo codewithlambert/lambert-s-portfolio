@@ -130,7 +130,7 @@ function AboutPage() {
                 <img src="/lynktern-logo.svg" alt="lynktern logo, a smiling green backpack" width={480} height={480} loading="lazy" />
               </div>
               <h3 className="mt-auto pt-10 text-3xl font-bold leading-none tracking-[-0.04em] lg:text-5xl">{STUDENTS} students. one of me.</h3>
-              <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">that's how many signed up to lynktern, my startup. when it breaks the night before an exam, nobody else is coming to fix it. I'll look after yours the same way.</p>
+              <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">that's how many signed up to lynktern, my startup. when it breaks the night before an exam, my phone is the one that rings. I'll look after yours the same way.</p>
               <a href="https://lynktern.pro" target="_blank" rel="noopener noreferrer" className="deck-link mt-5 self-start text-lg font-semibold">see lynktern</a>
             </article>
             <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-4 lg:col-start-6 lg:p-8" style={panel("#00231a", "#fff")}>
