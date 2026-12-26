@@ -254,7 +254,7 @@ function ContactPage() {
           <section className="sect split lg:pb-16">
             <div>
               <h2 className="block-title">take my card.</h2>
-              <p className="page-lead mt-5">one tap puts me in your phone.</p>
+              <p className="page-lead mt-5">keep me in your phone for when you need me.</p>
             </div>
             <BusinessCard />
           </section>
