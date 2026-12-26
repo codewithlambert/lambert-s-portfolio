@@ -14,7 +14,7 @@ export function PidginStage() {
   return (
     <div className="flex h-full flex-col gap-6 p-5 text-white lg:p-9">
       <p className="text-lg leading-snug text-white/70 lg:text-xl">"{now.en}"</p>
-      <p aria-live="polite" className="max-h-[11.5rem] overflow-hidden text-[1.7rem] font-bold leading-[1.08] tracking-[-0.04em] lg:max-h-none lg:text-[clamp(1.9rem,3vw,3.1rem)]">{trained ? now.after : now.before}</p>
+      <p aria-live="polite" className="max-h-[11.5rem] overflow-hidden text-[1.7rem] font-bold leading-[1.08] tracking-[-0.04em] lg:max-h-none lg:text-[clamp(1.9rem,3vw,3.1rem)]">{trained || line ? (trained ? now.after : now.before) : <><span className="sr-only">Ndey e kwe kwe kwe, and it keeps repeating kwe.</span><span aria-hidden="true" data-text={now.before} className="drawn" /></>}</p>
       <div className="mt-auto">
         <p className="mb-4 text-white/70">{trained ? "after under an hour of training on a free gpu." : now.note}</p>
         <div className="flex flex-wrap gap-2 [--ink:#fff] [--paper:#101010]">

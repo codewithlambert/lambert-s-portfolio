@@ -211,6 +211,8 @@
     .case { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); min-height: clamp(33rem, 76vh, 44rem); border-radius: 2.25rem; }
     .case-body { padding: 2.25rem; }
   }
+  /* Words that are only a picture (repeats, spinning reels): drawn, so they are not read out, copied or indexed. */
+  .drawn::before { content: attr(data-text); }
   .spin-window { height: 1.15em; overflow: hidden; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
   .spin-strip span { display: block; height: 1.15em; white-space: nowrap; }
 

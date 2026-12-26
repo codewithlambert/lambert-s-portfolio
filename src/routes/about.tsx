@@ -14,14 +14,16 @@ const skills = [
   ["motion", "remotion, blender, three.js, motion design, kinetic typography"],
   ["tools", "git, github, vercel, cloudflare workers, postman"],
 ];
-const experience = [
-  ["founder & ceo", "lynktern", "june 2026 to present"],
-  ["full-stack developer (contract)", "ada atelier", "2026"],
-  ["full-stack developer", "cha chow", "2026"],
-  ["motion designer", "lynktern motion studio", "2026 to present"],
-  ["motion designer (client films)", "cha chow, aesthura", "2026"],
-  ["intern", "niit port harcourt", "2025"],
-  ["freelance developer", "independent", "2024 to present"],
+/** [what I did, who for, when], kept apart so a company of my own, paid work and training don't read as the same thing. */
+const experience: [string, string[][]][] = [
+  ["my company", [["founder & ceo. I run the product, the code and the launch films", "lynktern", "june 2026 to present"]]],
+  ["client work, freelance since 2024", [
+    ["the whole back office, on contract", "ada atelier", "2026"],
+    ["the web app and its launch film", "cha chow", "2026"],
+    ["the website and its launch film", "aesthura", "2026"],
+  ]],
+  ["my own projects", [["open research: teaching small ai models pidgin", "naija-pidgin-lm", "2026"], ["a personal ai with a memory", "haise", ""]]],
+  ["training", [["software development intern", "niit port harcourt", "2025"]]],
 ];
 
 const STUDENTS = 445;
@@ -94,7 +96,12 @@ function AboutPage() {
 
             <section className="pt-20 lg:pt-28">
               <h2 className="block-title">where I've worked.</h2>
-              <ul className="mt-4">{experience.map((job) => <Job key={job[0]} job={job} />)}</ul>
+              {experience.map(([kind, jobs]) => (
+                <div key={kind} className="mt-10 first-of-type:mt-6">
+                  <h3 className="text-lg text-muted-foreground">{kind}</h3>
+                  <ul>{jobs.map((job) => <Job key={job[1]} job={job} />)}</ul>
+                </div>
+              ))}
             </section>
           </div>
         </div>

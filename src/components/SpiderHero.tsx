@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BACK, EYES, HEAD, LEGS, NAME } from "@/lib/hideout";
 
 /**
  * A spider on its web in the dark, lit by the pointer.
@@ -8,20 +9,23 @@ import { useEffect, useRef, useState } from "react";
  * so only what the lamp reaches is visible. The web is a small spring simulation: the pointer pushes strands,
  * and a click makes the spider shoot silk at that spot.
  *
- * Every few seconds the lamp goes out and comes back on a different scene: the web, the face and
- * "lights on", where the page itself turns white. The knots on the right pick a scene or pause it.
+ * Every few seconds the lamp goes out and comes back on a different scene: on its web, hiding behind the name
+ * (lib/hideout.ts), catching the name in silk, and "lights on", where the page turns white and only the shadow is
+ * left. One spider at a time. The knots on the right pick a scene or pause it.
  *
  * Renders two layers into the nearest positioned parent: the web (behind the text) and the spider (in front).
  */
 const MAP = { src: "/spider-light.webp", w: 644, h: 1170, hubX: 0.499, hubY: 0.43, abdomenTop: 0.222 };
 
-const SCENES = ["on its web", "up close", "with the lights on"];
-const [WEB, FACE, LIT] = [0, 1, 2];
+const SCENES = ["on its web", "hiding behind the name", "catching the name", "as a shadow"];
+const [WEB, HIDE, CAUGHT, LIT] = [0, 1, 2, 3];
+/** Where silk pins the name, on the same 1440 x 900 page as lib/hideout.ts, and the angle it comes in from. */
+const PINS = [[84, 424, -128], [1258, 442, -38], [690, 426, -100], [72, 672, 172], [1342, 668, 18]];
 const HOLD = 8; // seconds each scene stays lit
 
 const VERT = `
 attribute vec2 a;
-uniform vec2 res, hub, size, anchor; uniform float rot;
+uniform highp vec2 res, hub, size, anchor; uniform highp float rot;
 varying vec2 p, px;
 void main(){
   p = (a - anchor) * size;
@@ -33,7 +37,7 @@ void main(){
 const FRAG = `
 precision highp float;
 varying vec2 p, px;
-uniform sampler2D map; uniform vec2 size, anchor; uniform vec3 lamp;
+uniform sampler2D map; uniform vec2 size, anchor, res; uniform vec3 lamp;
 uniform float time, shiver, power, rot, gait, fog, mode, alpha;
 float tile(vec2 uv, float i){ return texture2D(map, vec2((clamp(uv.x,.002,.998)+i)*.25, uv.y)).r; }
 void main(){
@@ -42,6 +46,18 @@ void main(){
     gait*(sin(a*3.+time*.8)*.6 + sin(a*5.-time*1.15)*.4) + shiver*.03*sin(time*34.+a*6.));
   float c = cos(flex), s = sin(flex);
   vec2 uv = anchor + vec2(p.x*c - p.y*s, p.x*s + p.y*c)/size;
+  if(mode>2.5){
+    // Only a shadow: soft, and softer the further it falls.
+    float soft = mix(.005,.02,clamp(px.x/res.x*.6+px.y/res.y*.6,0.,1.)), sum = 0.;
+    float grain = fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))*6.2832;
+    for(int i=0;i<40;i++){
+      float k = float(i)+.5, th = k*2.39996+grain, q = sqrt(k/40.)*soft;
+      vec2 at = uv + vec2(cos(th)*q*size.y/size.x, sin(th)*q);
+      sum += smoothstep(.1,.9,tile(at,1.))*step(0.,at.x)*step(at.x,1.)*step(.2,at.y)*step(at.y,1.);
+    }
+    float words = 1.-.45*smoothstep(.74,.84,px.y/res.y);
+    gl_FragColor = vec4(0.,0.,0.,sum/40.*alpha*words); return;
+  }
   if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) discard;
   float mask = smoothstep(.32,.68,tile(uv,1.));
   if(mask<.004) discard;
@@ -111,12 +127,16 @@ export function SpiderHero() {
     let nodes: Node[] = [];
     let loaded = false, visible = true, frame = 0, last = 0;
     let now = WEB, next = -1, power = 0, held = 0, since = 0, first = true;
-    let face: HTMLImageElement | null = null;
+    let sheet: HTMLImageElement | null = null;
     let shiver = 0, turn = 0, warned = false;
     // Silk in the air or stuck to the page. `from` is where the spider's spinnerets were in the last frame.
     let shots: { x: number; y: number; at: number; seed: number; landed: boolean }[] = [];
     const from = { x: 0, y: 0 }, kick = { x: 0, y: 0 };
     const FLY = 0.17, STICK = 2.8, FADE = 0.9;
+    const title = stage.querySelector("h1");
+    const name = { x: 0, y: 0, k: 1 }, jolt = { x: 0, y: 0 };
+    const raise = LEGS.map(() => 0);
+    let peek = 0, pinned = 0;
     const lamp = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0, dx: 0, dy: 0, on: false };
 
@@ -142,6 +162,11 @@ export function SpiderHero() {
           const r = far * Math.pow((j + 1.3 + jitter(i, j + 1) * 0.28) / (RINGS + 0.3), 1.25);
           nodes.push({ x: hub.x + Math.cos(angle) * r, y: hub.y + Math.sin(angle) * r, ox: 0, oy: 0, vx: 0, vy: 0 });
         }
+      }
+      if (title) {
+        const at = title.getBoundingClientRect();
+        name.k = parseFloat(getComputedStyle(title).fontSize) / NAME.size;
+        name.x = at.left - box.left - jolt.x; name.y = at.top - box.top - jolt.y;
       }
       if (!lamp.x) { lamp.x = hub.x + S * 0.16; lamp.y = hub.y - S * 0.1; }
       if (still) draw(0);
@@ -218,9 +243,28 @@ export function SpiderHero() {
       }
     };
 
+    // A patch of silk where a shot lands: uneven spokes, joined by sagging rings. Leaves the path ready to stroke.
+    const splat = (x: number, y: number, wide: number, seed: number, stuck: number) => {
+      const pop = 1 - Math.exp(-13 * stuck) * Math.cos(stuck * 20);
+      const size = wide * pop, spokes = 11;
+      const tips = Array.from({ length: spokes }, (_, i) => {
+        const a = ((i + jitter(i, seed) * 0.7) / spokes) * Math.PI * 2;
+        const r = size * (0.95 + jitter(i + 20, seed) * 0.6);
+        return { c: Math.cos(a) * r, s: Math.sin(a) * r };
+      });
+      fx.lineWidth = Math.max(1, Math.min(1.5, wide / 34));
+      fx.beginPath();
+      for (const t of tips) { fx.moveTo(x, y); fx.lineTo(x + t.c, y + t.s); }
+      for (const ring of [0.3, 0.55, 0.8]) {
+        tips.forEach((t, i) => {
+          const n = tips[(i + 1) % spokes];
+          fx.moveTo(x + t.c * ring, y + t.s * ring);
+          fx.quadraticCurveTo(x + ((t.c + n.c) / 2) * ring * 0.72, y + ((t.s + n.s) / 2) * ring * 0.72, x + n.c * ring, y + n.s * ring);
+        });
+      }
+    };
+
     const drawSilk = (time: number) => {
-      fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      fx.clearRect(0, 0, W, H);
       shots = shots.filter((s) => time - s.at < FLY + STICK + FADE);
       const dark = now === LIT;
       fx.lineCap = "round";
@@ -244,62 +288,109 @@ export function SpiderHero() {
         fx.stroke();
         if (go < 1) continue;
 
-        // The splat: uneven spokes, joined by sagging rings.
-        const pop = 1 - Math.exp(-13 * stuck) * Math.cos(stuck * 20);
-        const size = Math.min(76, Math.max(46, W * 0.05)) * pop, spokes = 11;
-        const tips = Array.from({ length: spokes }, (_, i) => {
-          const a = ((i + jitter(i, s.seed) * 0.7) / spokes) * Math.PI * 2;
-          const r = size * (0.95 + jitter(i + 20, s.seed) * 0.6);
-          return { c: Math.cos(a) * r, s: Math.sin(a) * r };
-        });
-        fx.lineWidth = 1.5;
-        fx.beginPath();
-        for (const t of tips) { fx.moveTo(s.x, s.y); fx.lineTo(s.x + t.c, s.y + t.s); }
-        for (const ring of [0.3, 0.55, 0.8]) {
-          tips.forEach((t, i) => {
-            const n = tips[(i + 1) % spokes];
-            fx.moveTo(s.x + t.c * ring, s.y + t.s * ring);
-            fx.quadraticCurveTo(s.x + ((t.c + n.c) / 2) * ring * 0.72, s.y + ((t.s + n.s) / 2) * ring * 0.72, s.x + n.c * ring, s.y + n.s * ring);
-          });
-        }
+        splat(s.x, s.y, Math.min(76, Math.max(46, W * 0.05)), s.seed, stuck);
         fx.strokeStyle = tone(0.85);
         fx.stroke();
       }
       fx.shadowBlur = 0;
     };
 
-    const drawFace = (ease: number, lift: number) => {
-      if (!face?.complete || !face.naturalWidth) return;
-      const wide = W >= 1024;
-      const fx = W * (wide ? 0.64 : 0.52), fy = H * (wide ? 0.35 : 0.3) - lift;
-      const h = wide ? Math.max(H * 1.3, (W * 0.38) / 0.275 / 1.705) : H * 0.82, w = h * 1.705;
-      const dx = (lamp.x - W / 2) * -0.018, dy = (lamp.y - H / 2) * -0.018;
-      const x = fx - w * 0.725 + dx, y = fy - h * 0.54 + dy;
-      ctx.drawImage(face, x, y, w, h);
-      ctx.globalCompositeOperation = "multiply";
-      const lit = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, Math.max(H * 0.85, W * 0.45));
-      const g = (v: number) => { const c = Math.round(255 * v); return `rgb(${c},${c},${c})`; };
-      lit.addColorStop(0, g(ease));
-      lit.addColorStop(0.35, g(0.72 * ease));
-      lit.addColorStop(1, g(0.16 * ease));
-      ctx.fillStyle = lit;
-      ctx.fillRect(0, 0, W, H);
-      // A second, brighter pass right under the lamp, so the metal flares where you point.
-      ctx.globalCompositeOperation = "color-dodge";
-      const flare = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, H * 0.42);
-      flare.addColorStop(0, `rgba(150,150,150,${ease})`);
-      flare.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = flare;
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "source-over";
-      // Melt the photo's lower edge into the page.
-      const end = Math.min(H, y + h);
-      const melt = ctx.createLinearGradient(0, end - H * 0.3, 0, end);
-      melt.addColorStop(0, "rgba(0,0,0,0)");
-      melt.addColorStop(1, "#000");
-      ctx.fillStyle = melt;
-      ctx.fillRect(0, end - H * 0.3, W, H);
+    // From the 1440 x 900 page the pieces were drawn on to wherever the name is now.
+    const px = (x: number) => name.x + (x - NAME.x) * name.k, py = (y: number) => name.y + (y - NAME.y) * name.k;
+    const piece = (c: CanvasRenderingContext2D, at: number[], dx = 0, dy = 0) => {
+      const [x, y, w, h, X, Y, WW, HH] = at;
+      c.drawImage(sheet!, x, y, w, h, dx + X * name.k, dy + Y * name.k, WW * name.k, HH * name.k);
     };
+
+    /** Hiding behind the name: head and thighs behind the letters, the rest of each leg over the top of them. */
+    const drawHide = (ease: number, time: number, age: number) => {
+      if (!sheet?.complete || !sheet.naturalWidth) return;
+      const k = name.k, ox = name.x - NAME.x * k, oy = name.y - NAME.y * k;
+      const cx = px(790), cy = py(470);
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 620 * k);
+      glow.addColorStop(0, `rgba(255,255,255,${0.12 * ease})`);
+      glow.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // A phone has a lot of dark above the name, so it gets a faint web there.
+      if (W < 1024) drawWeb(hub, 0, ease, "255,255,255", 0.55);
+
+      const arrive = (i: number) => Math.max(0, Math.min(1, (age - 0.5 - i * 0.11) / 0.45));
+      ctx.globalAlpha = ease * arrive(4);
+      piece(ctx, BACK, ox, oy);
+      // The head comes up last, and ducks when the pointer gets close.
+      const down = 48 * k * (1 - peek);
+      ctx.globalAlpha = ease * Math.min(1, peek * 2);
+      piece(ctx, HEAD, ox, oy + down);
+      const look = Math.atan2(lamp.y - cy, lamp.x - cx), far = Math.min(1, Math.hypot(lamp.x - cx, lamp.y - cy) / (200 * k));
+      ctx.fillStyle = "#fff";
+      for (const [x, y, r] of EYES) {
+        ctx.beginPath();
+        ctx.arc(px(x) + Math.cos(look) * far * r * 0.5 * k, py(y) + down + Math.sin(look) * far * r * 0.5 * k, r * 0.24 * k, 0, 7);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      LEGS.forEach((leg, i) => {
+        const p = arrive(Math.abs(i - 3.5) * 1.6), grip = p * p * (3 - 2 * p);
+        // Now and then it drums its legs on the letters, left to right.
+        const beat = still ? 0 : ((time - i * 0.085) % 5.5) / 0.26;
+        const tap = beat > 0 && beat < 1 && age > 3 ? Math.sin(beat * Math.PI) * 0.075 : 0;
+        const kx = px(leg.knee[0]), ky = py(leg.knee[1]);
+        fx.save();
+        fx.globalAlpha = ease * grip;
+        fx.translate(kx, ky);
+        fx.rotate(-leg.side * ((1 - grip) * 0.55 + tap + raise[i] * 0.16));
+        piece(fx, leg.at, ox - kx, oy - ky);
+        fx.restore();
+      });
+    };
+
+    /** Silk flies in from the edges and pins the letters, one patch at a time. */
+    const drawPins = (ease: number, age: number, at: { x: number; y: number }) => {
+      // The web's shadow. On black it can't be seen, so it only marks the letters.
+      fx.save();
+      fx.translate(at.x - hub.x + 5, at.y - hub.y + 7);
+      fx.strokeStyle = `rgba(0,0,0,${0.12 * ease})`;
+      fx.lineWidth = Math.max(1.5, 3.2 * name.k);
+      fx.beginPath();
+      for (let i = 0; i < SPOKES; i++) {
+        for (let j = 0; j < RINGS; j++) {
+          const n = nodes[i * RINGS + j], b = nodes[((i + 1) % SPOKES) * RINGS + j], a = j ? nodes[i * RINGS + j - 1] : hub;
+          fx.moveTo(a.x, a.y);
+          fx.lineTo(n.x + n.ox, n.y + n.oy);
+          fx.lineTo(b.x + b.ox, b.y + b.oy);
+        }
+      }
+      fx.stroke();
+      fx.restore();
+      fx.lineCap = "round";
+      PINS.forEach(([x, y, deg], i) => {
+        const t = age - pinAt(i);
+        if (t <= 0) return;
+        const go = Math.min(1, t / FLY), stuck = Math.max(0, t - FLY), X = px(x) + jolt.x, Y = py(y) + jolt.y;
+        fx.shadowColor = `rgba(0,0,0,${0.9 * ease})`;
+        fx.shadowBlur = 4 * dpr;
+        fx.strokeStyle = `rgba(255,255,255,${0.92 * ease})`;
+        for (let s = 0; s < 4; s++) {
+          const a = ((deg + (s - 1.5) * 6) * Math.PI) / 180, reach = Math.max(W, H) * 1.2;
+          const shake = Math.exp(-5 * stuck) * Math.sin(stuck * 46 + s) * 10 * (go < 1 ? 0 : 1);
+          const fxx = X + Math.cos(a) * reach, fy = Y + Math.sin(a) * reach;
+          fx.lineWidth = Math.max(0.9, (1.3 + jitter(s, i + 40)) * Math.min(1, name.k * 1.4));
+          fx.beginPath();
+          fx.moveTo(fxx, fy);
+          const hx = fxx + (X - fxx) * go, hy = fy + (Y - fy) * go;
+          fx.quadraticCurveTo((fxx + hx) / 2 - Math.sin(a) * shake, (fy + hy) / 2 + Math.cos(a) * shake, hx, hy);
+          fx.stroke();
+        }
+        if (go < 1) return;
+        splat(X, Y, Math.max(24, 62 * name.k), i * 7 + 3, stuck);
+        fx.stroke();
+      });
+      fx.shadowBlur = 0;
+    };
+    const pinAt = (i: number) => (still ? -9 : 1 + i * 0.42);
 
     // The spinnerets sit at the tip of the abdomen.
     const aim = (x: number, y: number, size: number, rot: number) => {
@@ -323,7 +414,7 @@ export function SpiderHero() {
       gl.uniform2f(U.res, W, H);
       gl.uniform2f(U.anchor, MAP.hubX, MAP.hubY);
 
-      if (now !== LIT && now !== FACE) {
+      if (now === WEB || now === CAUGHT) {
         const glow = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, S * 0.62);
         glow.addColorStop(0, `rgba(255,255,255,${0.1 * ease})`);
         glow.addColorStop(0.45, `rgba(255,255,255,${0.03 * ease})`);
@@ -331,6 +422,9 @@ export function SpiderHero() {
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, W, H);
       }
+
+      fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fx.clearRect(0, 0, W, H);
 
       let sx = 0, sy = 0;
       for (let i = 0; i < SPOKES; i++) { sx += nodes[i * RINGS].ox; sy += nodes[i * RINGS].oy; }
@@ -345,45 +439,47 @@ export function SpiderHero() {
         drawWeb({ x: hub.x + sx, y: hub.y + sy }, 0, ease, "255,255,255", 1);
         thread(hub.x, 0, at.y - (MAP.hubY - MAP.abdomenTop) * S + 4, 0.25 * Math.min(1, ease * 3) + 0.4 * ease);
         if (loaded) spider({ x: at.x, y: at.y, size: S, rot: turn + sway }, time, ease);
-      } else if (now === FACE) {
-        drawFace(ease, lift);
-        from.x = W * (W >= 1024 ? 0.625 : 0.5); from.y = H * (W >= 1024 ? 0.43 : 0.335) - lift;
+      } else if (now === HIDE) {
+        drawHide(ease, time, age);
+        from.x = px(790); from.y = py(450);
+      } else if (now === CAUGHT) {
+        const size = Math.max(400 * name.k, Math.min(S * 0.36, 230));
+        const at = { x: px(1010) + sx + kick.x, y: py(478) - size * 0.36 + sy + kick.y };
+        aim(at.x, at.y, size, turn + sway);
+        ctx.save();
+        ctx.translate(at.x - hub.x, at.y - hub.y);
+        drawWeb(hub, 0, ease, "255,255,255", W < 1024 ? 0.6 : 1.15);
+        ctx.restore();
+        drawPins(ease, age, at);
+        if (loaded) spider({ x: at.x, y: at.y, size, rot: turn + sway }, time, ease);
       } else {
         const wide = W >= 1024;
-        const size = wide ? Math.min(H * 1.3, W * 0.72) : Math.min(H * 0.68, W * 1.5);
-        const creep = still ? 1 : Math.min(1, age / (HOLD + 2));
-        const x = Math.min(W * 0.49, W - 720 > 0 && wide ? W - 720 : W) + (creep - 1) * size * 0.1, y = H * (wide ? 0.27 : 0.21) + creep * size * 0.09 - lift;
-        const pose = { x: x + sx + kick.x, y: y + sy + kick.y, size, rot: -0.72 + turn * 0.5, gait: 0.034 };
+        const size = wide ? Math.min(H * 1.5, W * 0.98) : Math.min(H * 0.86, W * 1.95);
+        // Creeps down across the page, the way it is facing.
+        const creep = still ? 1 : Math.min(1, age / (HOLD + 2)), back = (1 - creep) * size * 0.14;
+        const pose = { x: W * (wide ? 0.575 : 0.56) + back * 0.6 + sx + kick.x, y: H * (wide ? 0.41 : 0.3) - back * 0.8 - lift + sy + kick.y, size, rot: 0.66 + turn * 0.4, gait: 0.034 };
         aim(pose.x, pose.y, size, pose.rot);
-        drawWeb({ x: hub.x, y: hub.y }, 0, ease, "0,0,0", 0.42);
-        if (loaded) {
-          // The shadow falls away from the lamp, softened by drawing it a few times slightly apart.
-          const ox = (pose.x - lamp.x) * 0.09, oy = (pose.y - lamp.y) * 0.09 + size * 0.03;
-          for (let k = 0; k < 11; k++) {
-            const f = 0.9 + k * 0.02;
-            spider({ ...pose, x: pose.x + ox * f, y: pose.y + oy * f, size: size * (1 + k * 0.0012), mode: 2, alpha: 0.03 * ease }, time, ease);
-          }
-          gl.uniform1f(U.alpha, 1);
-          spider({ ...pose, mode: 1 }, time, ease);
-        }
+        if (loaded) spider({ ...pose, mode: 3, alpha: 0.78 * ease }, time, ease);
       }
       if (!still) drawSilk(time);
     };
 
     const show = (n: number, time: number) => {
       first = false;
-      now = n; next = -1; held = 0; since = time;
+      now = n; next = -1; held = 0; since = time; pinned = 0; peek = still ? 1 : 0;
+      if (title) title.style.transform = "";
+      jolt.x = jolt.y = 0;
       shots = [];
       setScene(n);
     };
     const go = (n: number) => {
-      if ((n === FACE || n === LIT) && !face) load();
-      if (n === FACE && !face?.complete) return; // not here yet: stay lit and try again
+      if (n === HIDE && !sheet) load();
+      if (n === HIDE && !sheet?.complete) return; // not here yet: stay lit and try again
       next = n;
     };
-    const load = () => { face = new Image(); face.decoding = "async"; face.src = "/spider-face.webp"; if (still) face.onload = () => draw(0); };
+    const load = () => { sheet = new Image(); sheet.decoding = "async"; sheet.src = "/spider-hide.webp"; if (still) sheet.onload = () => draw(0); };
     control.current.pick = (n) => {
-      if (!face) load();
+      if (!sheet) load();
       if (still) { show(n, 0); draw(0); } else if (n !== now) next = n;
     };
 
@@ -400,8 +496,14 @@ export function SpiderHero() {
         // Out fast, back on slowly.
         if (loaded) power = next >= 0 ? Math.max(0, power - 1 / 26) : Math.min(1, power + 1 / 75);
         if (next < 0 && power === 1 && !control.current.paused && (held += 1 / 60) > HOLD) go((now + 1) % SCENES.length);
-        const x = pointer.on ? pointer.x : hub.x + Math.sin(time * 0.45) * S * 0.24;
-        const y = pointer.on ? pointer.y : hub.y - S * 0.06 + Math.sin(time * 0.31 + 1) * S * 0.2;
+        const caught = now === CAUGHT;
+        let x = pointer.on ? pointer.x : (caught ? px(1040) : hub.x) + Math.sin(time * 0.45) * S * (caught ? 0.1 : 0.24);
+        let y = pointer.on ? pointer.y : (caught ? py(270) : hub.y - S * 0.06) + Math.sin(time * 0.31 + 1) * S * (caught ? 0.06 : 0.2);
+        if (caught) {
+          // The lamp follows the pointer but never leaves the spider in the dark.
+          const cx = px(1010), cy = py(300), far = Math.hypot(x - cx, y - cy) || 1, most = Math.max(90, 190 * name.k);
+          if (far > most) { x = cx + ((x - cx) / far) * most; y = cy + ((y - cy) / far) * most; }
+        }
         const pull = pointer.on ? 0.14 : 0.025;
         lamp.x += (x - lamp.x) * pull;
         lamp.y += (y - lamp.y) * pull;
@@ -410,6 +512,25 @@ export function SpiderHero() {
         for (const s of shots) if (!s.landed && time - s.at >= FLY) { s.landed = true; ripple(s.x, s.y); }
         // Shoots once by itself, so people find out it can.
         if (!warned && now === WEB && held > 2.2) { warned = true; if (!shots.length) shoot(W * 0.83, H * (W >= 1024 ? 0.3 : 0.24)); }
+        if (now === HIDE) {
+          const near = pointer.on && Math.hypot(pointer.x - px(790), pointer.y - py(470)) < Math.max(70, 120 * name.k);
+          if (time - since > 1.7) peek += ((near ? 0 : 1) - peek) * (near ? 0.2 : 0.06);
+          LEGS.forEach((leg, i) => {
+            const touched = pointer.on && Math.hypot(pointer.x - px(leg.tip[0]), pointer.y - py(leg.tip[1] - 30)) < 70 * name.k;
+            raise[i] += ((touched ? 1 : 0) - raise[i]) * 0.18;
+          });
+        }
+        if (now === CAUGHT) {
+          // Each hit knocks the name towards the way the silk was flying.
+          while (pinned < PINS.length && time - since >= pinAt(pinned) + FLY) {
+            const [x, y, deg] = PINS[pinned++], a = (deg * Math.PI) / 180;
+            jolt.x = -Math.cos(a) * 9 * Math.max(0.5, name.k); jolt.y = -Math.sin(a) * 9 * Math.max(0.5, name.k);
+            ripple(px(x) - px(1010) + hub.x, py(y));
+            shiver = 0.6;
+          }
+          jolt.x *= -0.82; jolt.y *= -0.82;
+          if (title) title.style.transform = Math.abs(jolt.x) + Math.abs(jolt.y) > 0.05 ? `translate(${jolt.x}px,${jolt.y}px)` : "";
+        }
         simulate();
       }
       draw(t);
@@ -463,7 +584,7 @@ export function SpiderHero() {
       loaded = true;
       since = performance.now() / 1000;
       if (still) { power = 1; draw(0); }
-      else setTimeout(() => { if (!face) load(); }, 2500);
+      else setTimeout(() => { if (!sheet) load(); }, 2500);
     };
     img.onerror = () => setFailed(true);
     img.src = MAP.src;
@@ -485,6 +606,7 @@ export function SpiderHero() {
     return () => {
       cancelAnimationFrame(frame);
       visible = false;
+      if (title) title.style.transform = "";
       size.disconnect();
       seen.disconnect();
       stage.removeEventListener("pointermove", locate);

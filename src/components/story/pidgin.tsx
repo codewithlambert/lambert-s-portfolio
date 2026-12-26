@@ -8,7 +8,7 @@ const Hello = () => (
   </div>
 );
 
-const Kwe = () => <p aria-hidden="true" className="kwe">{Array.from({ length: 170 }, (_, i) => <span key={i} style={{ animationDelay: `${0.4 + i * 0.022}s` }}>{i ? "kwe " : "Ndey e "}</span>)}</p>;
+const Kwe = () => <><p className="sr-only">Ndey e kwe kwe kwe, repeated until it was cut off.</p><p aria-hidden="true" className="kwe">{Array.from({ length: 170 }, (_, i) => <span key={i} data-text={i ? "kwe " : "Ndey e "} className="drawn" style={{ animationDelay: `${0.4 + i * 0.022}s` }}></span>)}</p></>;
 
 function Bars() {
   return (

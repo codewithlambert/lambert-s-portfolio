@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { STORIES } from "@/components/story";
 import { StoryPage, StoryPlayer } from "@/components/story/Story";
+import { PidginAnswers, PidginLimits, PidginRerun, PidginTest, PidginTraining } from "@/components/work/PidginEvidence";
 import { CARDS } from "@/components/ProjectDeck";
 import { PROJECTS, PROJECTS_BY_SLUG } from "@/lib/projects";
 
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/work/$projectId")({
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="split border-t border-white/20 py-10 lg:py-16">
     <h2 className="block-title !text-[clamp(1.75rem,2.8vw,2.75rem)]">{title}</h2>
-    <div className="max-w-[62ch] text-lg leading-relaxed text-foreground/85 lg:text-xl lg:leading-relaxed">{children}</div>
+    <div className="min-w-0 max-w-[62ch] text-lg leading-relaxed text-foreground/85 lg:text-xl lg:leading-relaxed">{children}</div>
   </section>
 );
 const Points = ({ items }: { items: string[] }) => (
@@ -101,6 +102,15 @@ function Project({ projectId }: { projectId: string }) {
           <Part title="what I built."><p>{p.overview}</p></Part>
           <Part title="what it does."><Points items={p.features} /></Part>
           <Part title="how it works."><p>{p.howItWorks}</p><p className="mt-6 text-muted-foreground">{p.stack.join(", ")}</p></Part>
+          {p.slug === "naija-pidgin-lm" && (
+            <>
+              <Part title="read its answers."><PidginAnswers /></Part>
+              <Part title="how I tested it."><PidginTest /></Part>
+              <Part title="how I trained it."><PidginTraining /></Part>
+              <Part title="where it still fails."><PidginLimits /></Part>
+              <Part title="run it yourself."><PidginRerun /></Part>
+            </>
+          )}
           {p.challenges && <Part title="the hard parts."><Points items={p.challenges} /></Part>}
           <Part title="where it stands."><p>{p.impact}</p></Part>
           <Part title="what's next."><Points items={p.future} /></Part>
