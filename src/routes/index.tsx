@@ -40,7 +40,7 @@ function Index() {
           </h1>
           <div className="relative z-30 mt-7 flex flex-col gap-6 lg:mt-9 lg:flex-row lg:items-end lg:justify-between lg:pr-24">
             <p className="max-w-[44ch] text-balance text-xl leading-snug text-foreground/90 lg:text-2xl">
-              I taught ai pidgin, fit a whole degree in one app and built a 3d map that follows your jollof home. your business is next.
+              I taught ai pidgin, fit a whole degree in one app and built a food delivery site where you watch your rider on a 3d map. your business is next.
               <span className="mt-1 block text-balance text-muted-foreground">ai engineer, full-stack developer, motion designer. all one person.</span>
             </p>
             <div className="flex gap-3">
