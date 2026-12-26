@@ -101,13 +101,13 @@ function Index() {
             className="absolute inset-x-0 top-0 -z-10 h-[75vw] w-full object-cover object-[78%_50%] lg:inset-0 lg:h-full lg:object-right"
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-transparent via-25% to-black to-60% lg:bg-[linear-gradient(to_bottom,#000,transparent_22%,transparent_78%,#000)]" />
-          <h2 className="display max-w-[13ch]">I don't wait for permission.</h2>
+          <h2 className="display max-w-[10ch]">you talk. I'll build.</h2>
           <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-foreground/85 lg:text-xl">
-            I saw a problem, built the answer, and 429 students signed up to run their degree on it. the rest is just the next one.
+            30 minutes, any weekday. say it however it comes out, and I'll tell you what it takes.
           </p>
           <div className="mt-9 flex gap-3">
-            <Link to="/contact" className="btn btn-solid">hire me</Link>
-            <Link to="/about" className="btn btn-line">about me</Link>
+            <Link to="/contact" hash="call" className="btn btn-solid">book a call</Link>
+            <Link to="/contact" className="btn btn-line">write instead</Link>
           </div>
         </section>
       </main>

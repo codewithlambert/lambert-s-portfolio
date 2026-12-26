@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Newspaper } from "@/components/Newspaper";
+import { whenReady } from "@/lib/ready";
 import { curve, HITS, makeSheet, type P } from "@/lib/sheet";
 
 type Shot = { id: number; to: P; from: P; size: number; seed: number };
@@ -156,7 +157,7 @@ export function Newsflash() {
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       seen.disconnect();
-      ready.then(play);
+      Promise.all([ready, whenReady]).then(play);
     }, { threshold: 0.3 });
     seen.observe(el);
     return () => {

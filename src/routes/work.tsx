@@ -52,6 +52,7 @@ function Case({ card }: { card: (typeof CARDS)[number] }) {
           <h2>{card.name}</h2>
           <p className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em]">{card.line}</p>
           <p className="mt-3 text-lg leading-relaxed">{card.story}</p>
+          <p className="mt-4 text-lg opacity-75">{card.tools}</p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-lg font-semibold">
             <Link to="/work/$projectId" params={{ projectId: card.slug }} className="deck-link" aria-label={`read the ${card.name} story`}>read the story</Link>
             {(p.live ?? p.github) && (

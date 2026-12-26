@@ -1,6 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
+import { STORIES } from "@/components/story";
+import { StoryPage, StoryPlayer } from "@/components/story/Story";
 import { CARDS } from "@/components/ProjectDeck";
 import { PROJECTS, PROJECTS_BY_SLUG } from "@/lib/projects";
 
@@ -22,8 +24,24 @@ const Points = ({ items }: { items: string[] }) => (
   <ul className="space-y-4">{items.map((x) => <li key={x} className="border-b border-white/15 pb-4 last:border-0 last:pb-0">{x}</li>)}</ul>
 );
 
+/** Story first, unless they asked for the page before, or their device has motion turned off. */
+const wantsPage = () => {
+  if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  try { return sessionStorage.getItem("read-as") === "page"; } catch { return false; }
+};
+
 function ProjectPage() {
   const { projectId } = Route.useParams();
+  return <Project key={projectId} projectId={projectId} />;
+}
+
+function Project({ projectId }: { projectId: string }) {
+  const [asPage, setAsPage] = useState(wantsPage);
+  const read = (page: boolean) => {
+    setAsPage(page);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    try { sessionStorage.setItem("read-as", page ? "page" : "story"); } catch { /* private window */ }
+  };
   const p = PROJECTS_BY_SLUG[projectId];
   if (!p) {
     return (
@@ -39,11 +57,28 @@ function ProjectPage() {
   const card = CARDS.find((c) => c.slug === p.slug);
   const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
+  const links = (
+    <>
+      {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="scene-go">visit {p.title}</a>}
+      {!p.live && p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="scene-go">see the code</a>}
+      <Link to="/work/$projectId" params={{ projectId: next.slug }} className="scene-go scene-go-line">next: {next.title}</Link>
+    </>
+  );
+  const told = STORIES[p.slug];
+  const story = told && { ...told, scenes: told.scenes.map((s, i) => (i === told.scenes.length - 1 ? { ...s, text: <>{s.text}<span className="mt-7 flex flex-wrap gap-3">{links}</span></> } : s)) };
+  if (story && !asPage) return <StoryPlayer story={story} onPage={() => read(true)} />;
+
   return (
     <div className="bg-background pb-28 lg:pb-0">
       <Navigation />
+      {story && (
+        <div className="pt-24 lg:pt-28">
+          <div className="mb-4 flex justify-end px-5 sm:px-8 lg:px-12"><button type="button" className="btn btn-line" onClick={() => read(false)}>play as a story</button></div>
+          <StoryPage story={story} />
+        </div>
+      )}
       <main className="page">
-        <h1 className="page-title [overflow-wrap:anywhere]">{p.title}.</h1>
+        {story ? <h2 className="page-title">the details.</h2> : <h1 className="page-title [overflow-wrap:anywhere]">{p.title}.</h1>}
         <div className="mt-6 flex flex-col gap-7 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="page-lead !max-w-[46ch]">{p.tagline}</p>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -53,13 +88,13 @@ function ProjectPage() {
           </div>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-[1.75rem] lg:mt-16 lg:rounded-[2.25rem]" style={{ background: card?.stage ?? card?.paper ?? "#161616" } as CSSProperties}>
+        {(!story || p.video) && <div className="mt-10 overflow-hidden rounded-[1.75rem] lg:mt-16 lg:rounded-[2.25rem]" style={{ background: card?.stage ?? card?.paper ?? "#161616" } as CSSProperties}>
           {p.video ? (
             <video src={p.video} poster="/motion/lynktern-whole-degree.jpg" controls playsInline preload="metadata" aria-label={`${p.title} launch film`} className="aspect-video w-full" />
           ) : (
             <img src={p.img} alt={`${p.title} preview`} className="mx-auto max-h-[85vh] w-full object-contain" />
           )}
-        </div>
+        </div>}
 
         <div className="mt-12 lg:mt-24">
           <Part title="the problem."><p>{p.problem}</p></Part>

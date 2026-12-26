@@ -28,6 +28,10 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     a: "about four days, depending on the scope. a bigger build takes longer, and I'll tell you how long before we start.",
   },
   {
+    q: "what do you build with?",
+    a: "react and next.js in front, supabase or postgres behind, python when there's a model to train, three.js when it has to move in 3d. if yours needs something else, I'll use something else.",
+  },
+  {
     q: "are you open to a job?",
     a: (
       <>

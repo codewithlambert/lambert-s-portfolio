@@ -8,6 +8,7 @@ import {
 import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { WebLoader } from "@/components/WebLoader";
 import { ChatWidget } from "@/components/ChatWidget";
 
 import appCss from "../styles.css?url";
@@ -101,6 +102,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {typeof window !== "undefined" && <WebLoader />}
       <SmoothScroll />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div id="page-content">

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { Link } from "@tanstack/react-router";
 import { PROJECTS_BY_SLUG } from "@/lib/projects";
 
-type Card = { slug: string; name: string; line: string; story: string; paper: string; ink: string; stage?: string; art: (open: boolean) => ReactNode };
+type Card = { slug: string; name: string; line: string; story: string; tools: string; paper: string; ink: string; stage?: string; art: (open: boolean) => ReactNode };
 
 const Shot = ({ slug, alt, className = "object-top" }: { slug: string; alt: string; className?: string }) => (
   <img src={PROJECTS_BY_SLUG[slug].img} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${className}`} />
@@ -72,6 +72,7 @@ export const CARDS: Card[] = [
     line: "your whole degree, in one app.",
     story:
       "it knows your next class, teaches from your own notes and shows you the page the answer came from. when siwes comes, the logbook is already waiting. 429 students signed up to run their degree on it.",
+    tools: "next.js, supabase, an ai tutor that shows you the page",
     paper: "#12c98f",
     ink: "#00231a",
     stage: "#fefef6",
@@ -83,6 +84,7 @@ export const CARDS: Card[] = [
     line: "I taught two small ai models pidgin.",
     story:
       "they started out worse than someone just copying the english. an hour on a free gpu later, both beat it. they still leave some words untranslated going back to english, so I published that too.",
+    tools: "pytorch, lora, one free gpu",
     paper: "#fafafa",
     ink: "#000",
     stage: "#101010",
@@ -94,6 +96,7 @@ export const CARDS: Card[] = [
     line: "an ai that remembers me.",
     story:
       "ask if my laptop can train models and it remembers I only have 8gb of ram. it can tell banter from a bad day, and it only roasts me during the banter.",
+    tools: "flask, pgvector, a tone classifier I trained",
     paper: "#ff7a2f",
     ink: "#1d0800",
     stage: "#2a0d04",
@@ -105,6 +108,7 @@ export const CARDS: Card[] = [
     line: "jollof from the kitchen to your gate.",
     story:
       "you order, the kitchen sees it, the rider gets the trip, and you watch it come on a 3d map of port harcourt built from real streets. no more \"I'm almost there\".",
+    tools: "react, supabase, a town drawn in three.js",
     paper: "#ffcf8f",
     ink: "#3a0d04",
     art: () => <Shot slug="cha-chow" alt="cha chow home page with a dish of party jollof" className="object-left" />,
@@ -115,6 +119,7 @@ export const CARDS: Card[] = [
     line: "a fashion brand, run from one screen.",
     story:
       "orders, stock, customers and the shop counter used to live in chats and spreadsheets. now they're in one place. mark an order as shipped and the customer gets the email by itself.",
+    tools: "react, supabase, staff roles locked in the database",
     paper: "#d9d6cf",
     ink: "#161412",
     art: () => <Shot slug="ada-atelier" alt="ada atelier's store with a black leather bag" />,
@@ -125,6 +130,7 @@ export const CARDS: Card[] = [
     line: "a contractor's site with nothing made up.",
     story:
       "the old one had a fake team, placeholder projects and prices nobody agreed to. I rebuilt it for a port harcourt company, and every figure on it is one they confirmed.",
+    tools: "next.js, tailwind, zero made-up facts",
     paper: "#f0581a",
     ink: "#160800",
     art: () => <Shot slug="bahdel" alt="bahdel contracting services home page" />,
