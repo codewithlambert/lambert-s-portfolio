@@ -152,11 +152,22 @@
   .site-cta { border-radius: 999px; padding: 0.7rem 1.4rem; font-weight: 600; background: #fff; color: #000; }
   .site-cta { display: inline-flex; align-items: center; gap: 0.6rem; }
   .open-dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 99px; background: #0ea874; animation: open-dot 2.4s ease-out infinite; }
-  .open-card .open-dot { background: #00231a; --ring: 0 35 26; }
   @keyframes open-dot { from { box-shadow: 0 0 0 0 rgb(var(--ring, 14 168 116) / 0.6); } 70%, to { box-shadow: 0 0 0 0.55rem rgb(var(--ring, 14 168 116) / 0); } }
-  .open-card { display: block; width: 12.5rem; border-radius: 1.1rem; padding: 0.95rem 1.1rem 1.1rem; background: #12c98f; color: #00231a; transform: rotate(-8deg); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); box-shadow: 0 1.5rem 3rem hsl(0 0% 0% / 0.45); }
-  .open-card:hover, .open-card:focus-visible { transform: rotate(-2deg) scale(1.03); }
-  @media (min-width: 1280px) { .open-card { width: 17rem; padding: 1.35rem 1.5rem 1.6rem; } }
+  /* Torn photo with a slip taped over it (components/OpenSlip.tsx). */
+  .slip-scene { position: relative; padding-bottom: 3.75rem; }
+  .slip-photo { background: #f2f2f2; transform: rotate(1.4deg); }
+  .slip {
+    position: absolute; bottom: 0; left: -0.4rem; right: -0.4rem; display: block; padding: 0.55rem 0.55rem 0.55rem; background: #f4f4f4; color: #0a0a0a;
+    transform: rotate(-3.5deg); filter: drop-shadow(0 0.8rem 1rem hsl(0 0% 0% / 0.5)); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .slip:hover, .slip:focus-visible { transform: rotate(-1deg); }
+  .slip-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.42rem 0.75rem; border-top: 1px solid hsl(0 0% 0% / 0.16); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  .slip-yours { margin-top: 0.1rem; border: 0; background: #000; color: #fff; }
+  .slip-hand { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: auto; margin-block: -0.5rem; font-family: "Reenie Beanie", cursive; font-size: 2.1rem; font-weight: 400; letter-spacing: 0; line-height: 1; white-space: nowrap; }
+  .slip-hand svg { width: 2.2rem; }
+  .slip-tape { position: absolute; width: 5rem; height: 1.55rem; background: hsl(0 0% 15% / 0.96); clip-path: polygon(0 0, 100% 0, 97% 12%, 100% 25%, 97% 38%, 100% 50%, 97% 62%, 100% 75%, 97% 88%, 100% 100%, 0 100%, 3% 88%, 0 75%, 3% 62%, 0 50%, 3% 38%, 0 25%, 3% 12%); }
+  @media (min-width: 1280px) { .slip { left: -2.75rem; right: -0.75rem; } .slip-row { font-size: 1.35rem; padding: 0.5rem 1rem; } .slip-hand { font-size: 2.5rem; } }
+
   .site-cta:hover { background: hsl(0 0% 80%); }
   .site-spider { position: relative; display: block; width: 1.25rem; height: 2.25rem; }
   .site-spider-drop { position: absolute; left: 50%; top: 0; width: max-content; transform: translate(-50%, 0); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
