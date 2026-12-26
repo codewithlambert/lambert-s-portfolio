@@ -189,6 +189,18 @@
   .hang[data-gone="true"] .hang-parcel { transform: translateX(-50%) scale(1); }
   @media (min-width: 1024px) { .hang { --start: 2rem; width: min(24vw, 22rem); right: 3rem; } }
 
+  /* The business card on the contact page (components/BusinessCard.tsx). */
+  .bcard-hang { position: relative; max-width: 44rem; padding-top: 4.5rem; perspective: 1400px; }
+  .bcard-hang::before { content: ""; position: absolute; top: 0; left: 69.9%; width: 1px; height: 4.5rem; background: hsl(0 0% 72%); transition: left 0.9s cubic-bezier(0.3, 1.25, 0.45, 1); }
+  .bcard-hang[data-turned="true"]::before { left: 80.5%; }
+  .bcard { display: block; width: 100%; border-radius: 0.6rem; cursor: pointer; touch-action: manipulation; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
+  .bcard:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
+  .bcard-body { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 1.25, 0.45, 1); }
+  .bcard[aria-pressed="true"] .bcard-body { transform: rotateY(180deg); }
+  .bcard img { display: block; width: 100%; height: auto; border-radius: 0.6rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.16); }
+  .bcard img + img { position: absolute; inset: 0; transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: reduce) { .bcard, .bcard-body, .bcard-hang::before { transition: none; } }
+
   /* Work page: one wide panel per project, picture left, words right in the project's own colour. */
   .case { display: grid; overflow: hidden; border-radius: 1.75rem; }
   .case + .case { margin-top: 0.75rem; }
