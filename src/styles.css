@@ -215,6 +215,40 @@
   .drawn::before { content: attr(data-text); }
   .spin-window { height: 1.15em; overflow: hidden; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
   .spin-strip span { display: block; height: 1.15em; white-space: nowrap; }
+  /* The stages on the work page (components/work/MoreStages.tsx). */
+  .room { --lx: 34%; --ly: 38%; background: #0b0c0a; }
+  .room-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
+  .room-shot[data-on="true"] { opacity: 1; }
+  .room-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); }
+  .room-dark { filter: grayscale(1) brightness(0.24); }
+  .room-light { filter: brightness(1.4) saturate(1.1); -webkit-mask-image: radial-gradient(circle clamp(11rem, 24vw, 22rem) at var(--lx) var(--ly), #000 30%, transparent); mask-image: radial-gradient(circle clamp(11rem, 24vw, 22rem) at var(--lx) var(--ly), #000 30%, transparent); }
+  .room[data-lit="true"] .room-light { filter: brightness(1.4) saturate(1.1); -webkit-mask-image: none; mask-image: none; animation: bulb 0.7s; }
+  @keyframes bulb { 0%, 30% { opacity: 0; } 12%, 48% { opacity: 0.8; } 100% { opacity: 1; } }
+  .budget { width: 100%; height: 2.75rem; margin: 0.35rem 0; appearance: none; background: none; cursor: grab; }
+  .budget:focus-visible { border-radius: 99px; }
+  .budget::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #101a2b var(--v), #101a2b2e var(--v)); }
+  .budget::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #101a2b var(--v), #101a2b2e var(--v)); }
+  .budget::-webkit-slider-thumb { width: 1.75rem; height: 1.75rem; margin-top: -11px; appearance: none; border-radius: 99px; background: #101a2b; }
+  .budget::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 99px; background: #101a2b; }
+  .yarn { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 99px; }
+  .yarn::before { content: ""; width: 1.7rem; height: 1.7rem; border-radius: 99px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2); }
+  .yarn[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px #1c2a20; }
+  .mail { align-self: flex-start; max-width: min(30rem, 100%); padding: 1.25rem 1.5rem 1.4rem; border-radius: 1.5rem 1.5rem 1.5rem 0.35rem; background: #fff; color: #0f1f6b; animation: mail-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  @keyframes mail-in { from { opacity: 0; transform: translateY(1.25rem) scale(0.97); } }
+  .route { position: relative; margin: auto 0; padding: 4.5rem 0 1rem; }
+  .route-line { position: absolute; inset: 4.5rem 10% auto; height: 6px; border-radius: 9px; background: linear-gradient(90deg, #fff calc(var(--p) * 100%), rgb(255 255 255 / 0.25) 0); transition: background 0.4s; }
+  .route-box { position: absolute; top: 1.35rem; left: calc(10% + var(--p) * 80% - 2rem); width: 4rem; transition: left 0.9s cubic-bezier(0.5, 0, 0.15, 1); }
+  .route ol { display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 1.6rem; text-align: center; }
+  .route li { padding: 0 0.15rem; line-height: 1.2; opacity: 0.6; }
+  .route li[data-done="true"] { opacity: 1; } .route li[aria-current] { font-weight: 700; }
+  .sent { transform: translateY(115%); opacity: 0; transition: transform 0.55s cubic-bezier(0.2, 1.1, 0.35, 1), opacity 0.25s; }
+  .sent[data-on="true"] { transform: none; opacity: 1; }
+  .struck li { font-size: clamp(1.7rem, 3vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.045em; }
+  .struck span { background: linear-gradient(#ff6a2a, #ff6a2a) 0 56% / 0% 0.09em no-repeat; transition: background-size 0.45s calc(var(--i) * 0.16s) cubic-bezier(0.6, 0, 0.2, 1), opacity 0.45s calc(var(--i) * 0.16s); }
+  .struck[data-clean="true"] span { background-size: 100% 0.09em; opacity: 0.55; }
+  .lamp-stage { color: #e6ebff; }
+  .lamp-stage .scene-go { background: #e6ebff; color: #101a3a; }
+  @media (max-width: 1023px) { .case-stage { min-height: 31rem; } .route ol { font-size: 0.9rem; } }
 
 
   /* The web between pages (components/PageWeb.tsx). It takes clicks while it is up, so nothing underneath does. */

@@ -4,7 +4,7 @@ import type { StoryData } from "./Story";
 
 const Shot = ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} className="m-auto h-auto max-h-full w-full rounded-[1.25rem] object-contain" />;
 
-function Lamps() {
+export function Lamps() {
   const [out, setOut] = useState(0);
   const names = ["first ai", "second ai", "third ai", "this one"];
   return (
@@ -32,7 +32,7 @@ export const aesthura: StoryData = {
   scenes: [
     { bg: "#20261f", ink: "#eef0e8", title: "aesthura", big: true, text: "see the rooms, then book the designer.", art: <Shot src="/shot-aesthura.webp" alt="aesthura home page, a dark living room facing a forest" /> },
     { bg: "#c9cdb8", ink: "#1b2119", title: "the work was on instagram. the booking was in whatsapp.", text: "someone could love a room and still not know how to ask for one.", art: <Chat lines={[">love this room, how much?", "which room?", ">the green one", "please send the picture"]} /> },
-    { bg: "#20261f", ink: "#eef0e8", title: "so the room got a door.", text: "look at the finished work, pick a service, send a booking. next.js and tailwind, and the photos do the talking.", art: <Press go="open it" back="close it">{(open) => <div className="door" data-open={open}><img src="/shot-aesthura.webp" alt="" width={1775} height={843} /><i aria-hidden="true" /></div>}</Press>, hold: 11000 },
+    { bg: "#20261f", ink: "#eef0e8", title: "so the room got a door.", text: "look at the finished work, pick a service, send a booking. next.js and tailwind, and the photos do the talking.", art: <Press go="open it" back="close it">{(open) => <div className="door" data-open={open}><img src="/shot-aesthura.webp" alt="" width={1384} height={868} /><i aria-hidden="true" /></div>}</Press>, hold: 11000 },
   ],
 };
 
