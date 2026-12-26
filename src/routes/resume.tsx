@@ -79,7 +79,7 @@ function ResumePage() {
 
           <p className="mt-5 max-w-[68ch] print:mt-[3.4mm] print:max-w-none">
             Computer science student who fine-tunes small language models and ships AI products people use. Founder of Lynktern,
-            a study and internship platform with 429 registered students. I design, build, deploy and evaluate the whole thing.
+            a study and internship platform with 445 registered students. I design, build, deploy and evaluate the whole thing.
           </p>
 
           <Part title="Experience">

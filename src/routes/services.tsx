@@ -35,7 +35,7 @@ const STEPS = [
 function closing() {
   const today = new Date();
   const year = today.getFullYear();
-  return today.getMonth() >= 9 ? `${year} was a carryover. pass ${year + 1}.` : `don't carry ${year} over.`;
+  return `make ${today.getMonth() >= 9 ? year + 1 : year} the year people find you.`;
 }
 
 export const Route = createFileRoute("/services")({

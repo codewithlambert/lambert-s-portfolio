@@ -71,7 +71,7 @@ export const CARDS: Card[] = [
     name: "lynktern",
     line: "your whole degree, in one app.",
     story:
-      "it knows your next class, teaches from your own notes and shows you the page the answer came from. when siwes comes, the logbook is already waiting. 429 students signed up to run their degree on it.",
+      "it knows your next class, teaches from your own notes and shows you the page the answer came from. when siwes comes, the logbook is already waiting. 445 students signed up to run their degree on it.",
     tools: "next.js, supabase, an ai tutor that shows you the page",
     paper: "#12c98f",
     ink: "#00231a",

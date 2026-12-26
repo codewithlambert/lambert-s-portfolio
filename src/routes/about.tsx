@@ -23,7 +23,7 @@ const experience = [
   ["freelance developer", "independent", "2024 to present"],
 ];
 
-const STUDENTS = 429;
+const STUDENTS = 445;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
