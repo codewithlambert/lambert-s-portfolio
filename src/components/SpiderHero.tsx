@@ -11,14 +11,14 @@ import { BACK, EYES, HEAD, LEGS, NAME } from "@/lib/hideout";
  *
  * Every few seconds the lamp goes out and comes back on a different scene: on its web, hiding behind the name
  * (lib/hideout.ts), catching the name in silk, and "lights on", where the page turns white and only the shadow is
- * left. One spider at a time. The knots on the right pick a scene or pause it.
+ * left. One spider at a time. It changes by itself; a button that only shows for the keyboard stops it.
  *
  * Renders two layers into the nearest positioned parent: the web (behind the text) and the spider (in front).
  */
 const MAP = { src: "/spider-light.webp", w: 644, h: 1170, hubX: 0.499, hubY: 0.43, abdomenTop: 0.222 };
 
-const SCENES = ["on its web", "hiding behind the name", "catching the name", "as a shadow"];
-const [WEB, HIDE, CAUGHT, LIT] = [0, 1, 2, 3];
+/** On its web, hiding behind the name, catching the name in silk, and only a shadow. */
+const SCENES = 4, [WEB, HIDE, CAUGHT, LIT] = [0, 1, 2, 3];
 /** Where silk pins the name, on the same 1440 x 900 page as lib/hideout.ts, and the angle it comes in from. */
 const PINS = [[84, 424, -128], [1258, 442, -38], [690, 426, -100], [72, 672, 172], [1342, 668, 18]];
 const HOLD = 8; // seconds each scene stays lit
@@ -88,7 +88,7 @@ export function SpiderHero() {
   const [failed, setFailed] = useState(false);
   const [scene, setScene] = useState(WEB);
   const [paused, setPaused] = useState(false);
-  const control = useRef({ pick: (_: number) => {}, paused: false });
+  const control = useRef({ paused: false });
   control.current.paused = paused;
 
   useEffect(() => {
@@ -478,10 +478,6 @@ export function SpiderHero() {
       next = n;
     };
     const load = () => { sheet = new Image(); sheet.decoding = "async"; sheet.src = "/spider-hide.webp"; if (still) sheet.onload = () => draw(0); };
-    control.current.pick = (n) => {
-      if (!sheet) load();
-      if (still) { show(n, 0); draw(0); } else if (n !== now) next = n;
-    };
 
     const tick = (t: number) => {
       frame = 0;
@@ -495,7 +491,7 @@ export function SpiderHero() {
         if (next >= 0 && power < 0.02) show(next, time);
         // Out fast, back on slowly.
         if (loaded) power = next >= 0 ? Math.max(0, power - 1 / 26) : Math.min(1, power + 1 / 75);
-        if (next < 0 && power === 1 && !control.current.paused && (held += 1 / 60) > HOLD) go((now + 1) % SCENES.length);
+        if (next < 0 && power === 1 && !control.current.paused && (held += 1 / 60) > HOLD) go((now + 1) % SCENES);
         const caught = now === CAUGHT;
         let x = pointer.on ? pointer.x : (caught ? px(1040) : hub.x) + Math.sin(time * 0.45) * S * (caught ? 0.1 : 0.24);
         let y = pointer.on ? pointer.y : (caught ? py(270) : hub.y - S * 0.06) + Math.sin(time * 0.31 + 1) * S * (caught ? 0.06 : 0.2);
@@ -627,22 +623,13 @@ export function SpiderHero() {
   return (
     <>
       {!failed && (
-        <div className="absolute right-1 top-[36%] z-30 flex -translate-y-1/2 flex-col lg:right-5 lg:top-[45%]" role="group" aria-label="hero scenes">
-          {SCENES.map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={scene === i}
-              aria-label={scene === i ? (paused ? "resume changing scenes" : "pause on this scene") : `show the spider ${name}`}
-              onClick={() => (scene === i ? setPaused((p) => !p) : control.current.pick(i))}
-              className="group/knot flex h-9 w-9 items-center justify-center lg:h-11 lg:w-11"
-            >
-              <span
-                className={`block rounded-full border border-current transition-all duration-300 ${scene === i ? `h-3.5 w-3.5 ${paused ? "" : "bg-current"}` : "h-2 w-2 opacity-60 group-hover/knot:opacity-100"}`}
-              />
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          className="btn btn-solid sr-only focus:not-sr-only focus:absolute focus:right-5 focus:top-28 focus:z-30"
+        >
+          {paused ? "let the header move again" : "stop the header changing"}
+        </button>
       )}
       <canvas ref={webRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${failed ? "hidden" : ""}`} />
       <canvas ref={bodyRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 h-full w-full ${failed ? "hidden" : ""}`} />

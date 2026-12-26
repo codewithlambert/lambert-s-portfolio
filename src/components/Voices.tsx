@@ -16,6 +16,12 @@ const VOICES = [
     words: "I've known Lambert for quite some time, and one thing that has consistently stood out to me is his focus and ambition. He's someone who takes his work seriously and remains intentional about the goals he sets for himself. He doesn't treat his projects casually, and you can tell from the effort he puts into the things he's passionate about. His determination and commitment to becoming better are qualities I genuinely admire.",
   },
   {
+    name: "Iibienaan Oruan",
+    role: "student, uses lynktern",
+    line: "this app is a lifesaver and makes IT so much easier",
+    words: "From getting placement to sorting out your logbook, report and even defense preparation, this app is a lifesaver and makes IT so much easier. It saves time and reduces the stress involved in the whole IT process. Highly recommended!",
+  },
+  {
     name: "Tsola",
     role: "founder, bilplit",
     line: "one of the decisions I'm glad I made",

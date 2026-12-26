@@ -25,6 +25,12 @@ const Points = ({ items }: { items: string[] }) => (
   <ul className="space-y-4">{items.map((x) => <li key={x} className="border-b border-white/15 pb-4 last:border-0 last:pb-0">{x}</li>)}</ul>
 );
 
+/** Real reviews from lynktern.pro, word for word. */
+const STUDENTS_SAY = [
+  { name: "Iibienaan Oruan", words: "From getting placement to sorting out your logbook, report and even defense preparation, this app is a lifesaver and makes IT so much easier. It saves time and reduces the stress involved in the whole IT process. Highly recommended!" },
+  { name: "Dapa Alexa Mienye", words: "The most useful feature for me was the logbook assistant. It helped me generate proper weekly entries without guessing what to write, considering how lazy I can get. It made my logbook filling much easier." },
+];
+
 /** Story first, unless they asked for the page before, or their device has motion turned off. */
 const wantsPage = () => {
   if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
@@ -102,6 +108,18 @@ function Project({ projectId }: { projectId: string }) {
           <Part title="what I built."><p>{p.overview}</p></Part>
           <Part title="what it does."><Points items={p.features} /></Part>
           <Part title="how it works."><p>{p.howItWorks}</p><p className="mt-6 text-muted-foreground">{p.stack.join(", ")}</p></Part>
+          {p.slug === "lynktern" && (
+            <Part title="what students say.">
+              <div className="space-y-8">
+                {STUDENTS_SAY.map(({ name, words }) => (
+                  <figure key={name} className="border-b border-white/15 pb-8 last:border-0 last:pb-0">
+                    <blockquote className="text-xl leading-snug text-white lg:text-2xl lg:leading-snug">“{words}”</blockquote>
+                    <figcaption className="mt-4"><b className="text-white">{name}</b>, computer science, 300 level</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Part>
+          )}
           {p.slug === "naija-pidgin-lm" && (
             <>
               <Part title="read its answers."><PidginAnswers /></Part>
