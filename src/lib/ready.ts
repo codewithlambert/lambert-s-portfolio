@@ -11,3 +11,6 @@ let web: Promise<void> = Promise.resolve();
 export const webUp = (until: Promise<void>) => { web = until; };
 /** Nothing is covering the page: neither the opening loader nor the web between pages. */
 export const whenClear = () => whenReady.then(() => web);
+
+/** Set by components/PageWeb.tsx: covers the screen from the middle, calls `covered`, then tears open. */
+export const burst: { run?: (covered: () => void) => Promise<void> } = {};

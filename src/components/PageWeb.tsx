@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
-import { webUp } from "@/lib/ready";
+import { burst, webUp } from "@/lib/ready";
 
 const COVER = 620, OPEN = 820; // ms
 const SPOKES = 15, RINGS = 9;
@@ -33,7 +33,7 @@ export function PageWeb() {
     };
 
     const draw = (x: number, y: number, grown: number, torn: number) => {
-      const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(1.5, window.devicePixelRatio || 1);
       if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
@@ -78,15 +78,15 @@ export function PageWeb() {
       frame = requestAnimationFrame(step);
     });
 
-    const travel = async (href: string, x: number, y: number) => {
+    const travel = async (x: number, y: number, covered: () => Promise<unknown> | void, cover = COVER) => {
       busy = true;
       let clear = () => {};
       webUp(new Promise<void>((r) => { clear = r; }));
       canvas.style.display = "block";
       try {
         // Shoots out fast, then slows as it reaches the corners.
-        await run(COVER, (t) => draw(x, y, 1 - (1 - t) ** 2.4, 0));
-        await Promise.race([router.navigate({ href }), new Promise((r) => setTimeout(r, 2500))]);
+        await run(cover, (t) => draw(x, y, 1 - (1 - t) ** 2.4, 0));
+        await Promise.race([covered(), new Promise((r) => setTimeout(r, 2500))]);
         await new Promise((r) => setTimeout(r, 140));
         // Strains for a moment, then goes.
         await run(OPEN, (t) => { if (t > 0.7) clear(); draw(x, y, 1, t < 0.22 ? (t / 0.22) * 0.05 : 0.05 + ((t - 0.22) / 0.78) ** 2.2 * 0.95); });
@@ -96,6 +96,16 @@ export function PageWeb() {
         busy = false;
       }
     };
+
+    const visit = (href: string) => async () => {
+      await router.navigate({ href });
+      await new Promise((r) => setTimeout(r, 60));
+      // The site scrolls smoothly, which would show the new page sliding into place as the web opens.
+      const hash = href.split("#")[1];
+      if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    burst.run = (covered) => travel(window.innerWidth / 2, window.innerHeight / 2, covered, 460);
 
     const click = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
@@ -107,7 +117,7 @@ export function PageWeb() {
       e.preventDefault();
       if (busy) return;
       const box = a.getBoundingClientRect(), keyed = !e.clientX && !e.clientY;
-      travel(to.pathname + to.search + to.hash, keyed ? box.left + box.width / 2 : e.clientX, keyed ? box.top + box.height / 2 : e.clientY);
+      travel(keyed ? box.left + box.width / 2 : e.clientX, keyed ? box.top + box.height / 2 : e.clientY, visit(to.pathname + to.search + to.hash));
     };
     document.addEventListener("click", click, true);
     return () => { document.removeEventListener("click", click, true); cancelAnimationFrame(frame); };

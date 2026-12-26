@@ -34,7 +34,7 @@
         ]
       }
     </script>
-    <style>.boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#000}
+    <style>.boot{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;background:#000}
 .boot-web{position:relative;width:min(84vw,27rem);aspect-ratio:1;animation:boot-shake .55s linear 3.67s both}
 .boot svg{position:absolute;overflow:visible;fill:none;stroke:#fff;stroke-width:.85;stroke-linecap:round}
 .boot-s{inset:0;width:100%;height:100%;animation:boot-out .55s cubic-bezier(.16,.9,.3,1) .6s both}
@@ -45,8 +45,6 @@
 .boot-a{animation:boot-walk 2.2s linear 1.05s both}
 .boot-b{animation:boot-far 2.60s linear 1.05s both}
 .boot img{position:absolute;left:50%;top:50%;width:13%;height:auto;max-width:none;margin:-13% 0 0 -6.5%;filter:brightness(1.6);animation:boot-drop .65s cubic-bezier(.3,1.25,.5,1) both}
-.boot-open{pointer-events:none;opacity:0;transition:opacity .45s ease .4s}
-.boot-open .boot-web{transform:scale(9);animation:none;transition:transform .85s cubic-bezier(.7,0,.9,.5)}
 @keyframes boot-out{from{transform:scale(0)}}
 @keyframes boot-in{from{opacity:0}}
 @keyframes boot-drop{from{transform:translateY(-90vh)}}
