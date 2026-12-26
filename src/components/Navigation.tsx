@@ -62,7 +62,7 @@ export function Navigation() {
               </Link>
             ))}
           </div>
-          <Link to="/contact" className="site-cta">contact</Link>
+          <Link to="/contact" className="site-cta"><span aria-hidden="true" className="open-dot site-cta-dot" />hire me</Link>
         </nav>
       </header>
 

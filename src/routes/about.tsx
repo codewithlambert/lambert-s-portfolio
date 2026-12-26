@@ -2,6 +2,7 @@ import { useRef, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
 import { GithubGraph } from "@/components/GithubGraph";
+import { OpenCard } from "@/components/OpenCard";
 import { NoteDemo } from "@/components/NoteDemo";
 import { Silk, strum, type SilkHandle } from "@/components/Silk";
 import { PROJECTS } from "@/lib/projects";
@@ -61,8 +62,11 @@ function AboutPage() {
         {/* Story, skills and jobs on the left; the video stays beside them. */}
         <div className="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-[8vw]">
           <figure className="lg:sticky lg:top-28 lg:order-2 lg:self-start">
-            <video src="/lambert-portrait.mp4" poster="/lambert-portrait.webp" autoPlay loop muted playsInline aria-label="lambert, hand on his chin, looking at the camera" className="aspect-[3/4] w-full rounded-[1.75rem] bg-white/5 object-cover" />
-            <figcaption className="mt-4 text-lg leading-snug">
+            <div className="relative">
+              <video src="/lambert-portrait.mp4" poster="/lambert-portrait.webp" autoPlay loop muted playsInline aria-label="lambert, hand on his chin, looking at the camera" className="aspect-[3/4] w-full rounded-[1.75rem] bg-white/5 object-cover" />
+              <OpenCard className="absolute -bottom-10 right-3 lg:-bottom-12 lg:-left-12 lg:right-auto" />
+            </div>
+            <figcaption className="mt-16 text-lg leading-snug">
               Dorborobari Samuel Lambert
               <span className="block text-muted-foreground">port harcourt, nigeria. backed by God.</span>
             </figcaption>
