@@ -2,33 +2,42 @@ import { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import type { MotionPiece } from "@/lib/motion";
 
-/** Video card: muted preview plays on hover (always on touch), click opens a full player with sound. */
+/** Video card: a silent clip plays by itself whenever the card is on screen. Click for the full film with sound. */
 export function MotionCard({ piece, large = false }: { piece: MotionPiece; large?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [open, setOpen] = useState(false);
 
-  const play = () => ref.current?.play().catch(() => {});
-  const stop = () => {
-    if (!ref.current) return;
-    ref.current.pause();
-  };
+  useEffect(() => {
+    const el = ref.current!;
+    let seen = false;
+    // Phones only autoplay a video that is really muted, and some wait for the first touch.
+    el.muted = true;
+    const play = () => { if (seen && !open) el.play().catch(() => {}); else el.pause(); };
+    const watch = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; play(); }, { threshold: 0.2 });
+    watch.observe(el);
+    el.addEventListener("canplay", play);
+    document.addEventListener("visibilitychange", play);
+    window.addEventListener("touchend", play, { passive: true });
+    return () => {
+      watch.disconnect();
+      el.removeEventListener("canplay", play);
+      document.removeEventListener("visibilitychange", play);
+      window.removeEventListener("touchend", play);
+    };
+  }, [open]);
 
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        onMouseEnter={play}
-        onMouseLeave={stop}
-        onFocus={play}
-        onBlur={stop}
         aria-label={`play ${piece.title}`}
         className="group block w-full text-left"
       >
         <div className={`relative overflow-hidden rounded-[1.25rem] bg-black ${large ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]"}`}>
           <video
             ref={ref}
-            src={piece.video}
+            src={piece.loop}
             poster={piece.poster}
             muted
             loop

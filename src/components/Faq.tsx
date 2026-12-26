@@ -25,7 +25,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "how long does it take?",
-    a: "about four days, depending on the scope. a bigger build takes longer, and I'll tell you how long before we start.",
+    a: "you get a date before I start. how far off it is depends on what you need. you also get a live link early, so you never have to ask how it's going.",
   },
   {
     q: "what do you build with?",

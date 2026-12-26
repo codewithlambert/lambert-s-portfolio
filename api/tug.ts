@@ -15,9 +15,10 @@ async function knock(url: string) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { "user-agent": "tug, lambert's uptime check" } });
     await res.body?.cancel();
-    return { url, up: res.ok, ms: Date.now() - started };
-  } catch {
-    return { url, up: false, ms: Date.now() - started };
+    // Some sites turn robots away with a 401, 403 or 429. That's still an answer, so the site is standing.
+    return { url, up: res.status < 500 && res.status !== 404, status: res.status, ms: Date.now() - started };
+  } catch (e) {
+    return { url, up: false, status: 0, why: String((e as { cause?: { code?: string } }).cause?.code ?? (e as Error).name), ms: Date.now() - started };
   }
 }
 

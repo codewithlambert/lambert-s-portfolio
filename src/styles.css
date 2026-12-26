@@ -202,21 +202,6 @@
   .spin-window { height: 1.15em; overflow: hidden; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
   .spin-strip span { display: block; height: 1.15em; white-space: nowrap; }
 
-  /* Opening loader and the curtain between pages (components/WebLoader.tsx). */
-  .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000; transition: opacity 0.35s ease 0.25s; }
-  .loader-web { position: relative; width: min(58vw, 19rem); transition: transform 0.6s cubic-bezier(0.6, 0, 0.9, 0.4); }
-  .loader-web svg { display: block; width: 100%; overflow: visible; fill: none; stroke: rgb(255 255 255 / 0.75); stroke-width: 1; }
-  .loader-web path { stroke-dasharray: 1; animation: thread-draw 0.35s ease-out both; }
-  .loader-web img { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: auto; max-width: none; transform: translate(-50%, -58%); filter: brightness(1.5); animation: loader-drop 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both; }
-  .loader-web::before { content: ""; position: absolute; left: 50%; bottom: 50%; width: 1px; height: 60vh; background: rgb(255 255 255 / 0.6); transform-origin: top; animation: loader-line 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both; }
-  .loader[data-phase="tear"] { opacity: 0; pointer-events: none; }
-  .loader[data-phase="tear"] .loader-web { transform: scale(7); }
-  @keyframes loader-drop { from { transform: translate(-50%, -75vh); } }
-  @keyframes loader-line { from { transform: translateY(-60vh); } }
-  .curtain { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #0a0a0a; pointer-events: none; animation: curtain 0.75s cubic-bezier(0.7, 0, 0.2, 1) both; }
-  .curtain img { width: 3.2rem; height: auto; filter: brightness(1.5); }
-  @keyframes curtain { 0%, 28% { clip-path: inset(0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-  @media (prefers-reduced-motion: reduce) { .loader, .curtain { display: none; } }
 
   /* Project stories (components/story). */
   .story { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: #000; touch-action: pan-y; user-select: none; }
@@ -396,12 +381,12 @@
   .voice { position: relative; display: flex; flex: none; width: min(88vw, 29rem); padding: 3.6rem 0.75rem 0; scroll-snap-align: center; }
   .voice > svg { position: absolute; left: 0; top: 0; width: 100%; height: 2.5rem; fill: none; stroke: #fff; stroke-width: 1.5; overflow: visible; }
   .voice > svg path { vector-effect: non-scaling-stroke; }
-  .voice-paper { position: relative; display: flex; width: 100%; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: 1.75rem; padding: 1.75rem; transform-origin: 50% -1.5rem; }
+  .voice-paper { position: relative; display: flex; width: 100%; flex-direction: column; justify-content: space-between; gap: 2.5rem; border: 1.5px solid rgb(255 255 255 / 0.38); border-radius: 1.75rem; background: #000; padding: 1.75rem; transform-origin: 50% -1.5rem; }
   .voice-paper::before { content: ""; position: absolute; left: 50%; top: -1.5rem; height: 2.3rem; width: 1.5px; background: #fff; }
-  .voice-paper::after { content: ""; position: absolute; left: 50%; top: 0.65rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 99px; background: #000; }
+  .voice-paper::after { content: ""; position: absolute; left: 50%; top: 0.65rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; border-radius: 99px; background: #fff; }
   .voice blockquote { padding-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; font-weight: 500; }
   .voice figcaption b { display: block; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.045em; }
-  .voice figcaption span { display: block; margin-top: 0.3rem; font-size: 1.05rem; }
+  .voice figcaption span { display: block; margin-top: 0.3rem; font-size: 1.05rem; color: hsl(0 0% 68%); }
   .voice-spider { position: absolute; top: 2.1rem; z-index: 1; width: 1.7rem; height: auto; max-width: none; margin-left: -0.85rem; filter: brightness(1.6); transform: rotate(90deg); pointer-events: none; }
   .voice-go { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 99px; border: 1.5px solid rgb(255 255 255 / 0.4); transition: background 0.2s, color 0.2s; }
   .voice-go:hover { background: #fff; color: #000; }
@@ -461,6 +446,7 @@
   .flash-silk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
   .flash-edge { stroke: rgb(0 0 0 / 0.7); stroke-width: 5; }
   .flash-line { stroke-width: 3; }
+  .flash-twist { stroke-width: 1.4; opacity: 0.85; }
   .flash-wind { position: fixed; inset: 0; display: none; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; }
   .news-back { position: absolute; inset: 0.6rem -0.5rem -0.7rem 0.4rem; background: #8f8f8b; transform: rotate(-3.4deg); }
   .news-page { position: relative; filter: url(#creased); padding: 1.1rem 1.15rem 3.6rem; background: #d6d6d1; }

@@ -13,8 +13,8 @@ const Shot = ({ slug, alt, className = "object-top" }: { slug: string; alt: stri
 export function Film({ open }: { open: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (open && !still) ref.current?.play().catch(() => {});
+    if (ref.current) ref.current.muted = true;
+    if (open) ref.current?.play().catch(() => {});
     else ref.current?.pause();
   }, [open]);
   return (

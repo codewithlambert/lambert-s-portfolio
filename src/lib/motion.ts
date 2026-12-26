@@ -9,6 +9,8 @@ export type MotionPiece = {
   role: string[];
   tools: string[];
   video: string;
+  /** Short, small, silent clip that plays by itself on the card. */
+  loop: string;
   poster: string;
   featured?: boolean;
 };
@@ -26,6 +28,7 @@ export const MOTION: MotionPiece[] = [
     role: ["creative direction", "motion design", "kinetic typography", "product ui animation", "sound design"],
     tools: ["remotion", "react", "three.js", "ffmpeg"],
     video: "/motion/lynktern-whole-degree.mp4",
+    loop: "/motion/reel-loop.mp4",
     poster: "/motion/lynktern-whole-degree.jpg",
     featured: true,
   },
@@ -41,6 +44,7 @@ export const MOTION: MotionPiece[] = [
     role: ["creative direction", "motion design", "kinetic typography", "product ui animation", "footage edit & grade", "voiceover edit"],
     tools: ["remotion", "react", "ffmpeg"],
     video: "/motion/cha-chow-promo.mp4",
+    loop: "/motion/cha-chow-loop.mp4",
     poster: "/motion/cha-chow-promo.jpg",
   },
   {
@@ -55,6 +59,7 @@ export const MOTION: MotionPiece[] = [
     role: ["creative direction", "motion design", "kinetic typography", "product ui animation", "footage edit & grade", "voiceover edit"],
     tools: ["remotion", "react", "ffmpeg"],
     video: "/motion/aesthura-promo.mp4",
+    loop: "/motion/aesthura-loop.mp4",
     poster: "/motion/aesthura-promo.jpg",
   },
 ];

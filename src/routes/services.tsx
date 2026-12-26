@@ -173,8 +173,8 @@ function ServicesPage() {
           <section className="sect split">
             <h2 className="block-title">how long it takes.</h2>
             <div>
-              <p className="text-[clamp(4.5rem,15vw,15rem)] font-bold leading-[0.82] tracking-[-0.065em]">4 days.</p>
-              <p className="page-lead mt-8 !max-w-[42ch]">about that for most builds, depending on the scope. a bigger one takes longer, and I'll tell you how long before we start.</p>
+              <p className="text-[clamp(4rem,11vw,11rem)] font-bold leading-[0.86] tracking-[-0.065em]">you get a date.</p>
+              <p className="page-lead mt-8 !max-w-[42ch]">before I start, not after. you also get a live link early, so you can watch it come up and tell me what's off while it's still easy to change.</p>
             </div>
           </section>
 
