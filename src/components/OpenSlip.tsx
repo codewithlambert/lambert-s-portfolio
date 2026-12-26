@@ -20,27 +20,27 @@ function torn(seed: number, inset: number) {
 }
 const PAPER = torn(1, 0), PHOTO = torn(2, 5);
 
-const DESK = [["lynktern", "live"], ["ada atelier", "live"], ["cha chow", "live"]];
+const GRADES = [["your competitor", "A"], ["the shop opposite you", "B"], ["site still says coming soon", "E"]];
 
-/** The picture torn out of a page, with a slip taped over it: his work, then an empty row for yours. */
+/** The picture torn out of a page, with a report card for businesses taped over it. A carryover is a failed course you have to sit again. */
 export function OpenSlip({ children }: { children: ReactNode }) {
   return (
     <div className="slip-scene">
       <div className="slip-photo" style={{ clipPath: PAPER }}>
         <div style={{ clipPath: PHOTO }}>{children}</div>
       </div>
-      <Link to="/contact" className="slip" aria-label="on my desk: lynktern, ada atelier and cha chow are live. your project: space is open. get in touch">
+      <Link to="/contact" className="slip" aria-label="business report card. your competitor: A. the shop opposite you: B. site still says coming soon: E. you: F, carryover. get in touch to fix your grade">
         <span aria-hidden="true" className="slip-tape left-[-1.6rem] top-[-0.35rem] -rotate-[38deg]" />
         <span aria-hidden="true" className="slip-tape right-[-1.6rem] top-[-0.35rem] rotate-[38deg]" />
-        <span className="slip-row !border-0 text-[0.95rem] font-medium text-black/65"><span>on my desk</span><span>status</span></span>
-        {DESK.map(([name, status]) => <span key={name} className="slip-row"><span>{name}</span><span>{status}</span></span>)}
+        <span className="slip-row !border-0 text-[0.95rem] font-medium text-black/65"><span>business report card</span><span>grade</span></span>
+        {GRADES.map(([name, status]) => <span key={name} className="slip-row"><span>{name}</span><span>{status}</span></span>)}
         <span className="slip-row slip-yours">
-          <span>yours</span>
+          <span>you</span>
           <span className="slip-hand">
             <svg viewBox="0 0 44 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M42 7C30 10 17 9 3 8M9 2.5C7 4.500 5 6.500 2.500 8C5 9.500 7.500 11.500 9.500 14" /></svg>
-            space dey
+            carryover
           </span>
-          <span>open</span>
+          <span>F</span>
         </span>
       </Link>
     </div>
