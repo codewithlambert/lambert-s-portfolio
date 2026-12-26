@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matcha Fusion at Gele, a product page by Lambert</title>
+<meta name="description" content="A product page concept by Lambert for Gele, a made-up café. Matcha, berry and mocha fusion.">
+<meta name="theme-color" content="#8fc18f">
+<link rel="icon" href="../gele/logo-matcha.svg" type="image/svg+xml">
+<link rel="preload" href="700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../gele/matcha.webp" as="image">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(400-normal.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:500;src:url(500-normal.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:600;src:url(600-normal.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:700;src:url(700-normal.woff2) format("woff2")}@font-face{font-family:Barlow;font-style:italic;font-weight:500;src:url(500-italic.woff2) format("woff2")}
+:root{--main:#2f6b3a;--deep:#1d5a30;--soft:#dcebdc;--out1:#8fc18f;--out2:#e8f5e6;--ink:#0c0f0c}
+[data-k=berry]{--main:#a92a44;--deep:#8d1a33;--soft:#f6dfe2;--out1:#e29aa6;--out2:#fdeef0}
+[data-k=caramel]{--main:#a9651a;--deep:#874a0c;--soft:#fbead2;--out1:#e6b878;--out2:#fff4e4}
+[data-k=mocha]{--main:#6a4129;--deep:#553018;--soft:#efe3d9;--out1:#c5a286;--out2:#f8f0e9}
+*{box-sizing:border-box;margin:0}
+html{font-family:Barlow,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vh,34px) clamp(12px,2.6vw,44px);background:linear-gradient(118deg,var(--out1),var(--out2) 48%,var(--out1));transition:background .6s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card{--u:min(1vw,1.52vh);position:relative;width:min(100%,calc((100svh - 6vh)*1.44));aspect-ratio:1.44;background:#fff;border-radius:calc(var(--u)*2.6);overflow:hidden;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) #0003;container-type:size}
+.card{font-size:1.72cqw}
+.band{position:absolute;inset:0 0 0 auto;width:25.5%;background:linear-gradient(180deg,var(--deep),var(--main));transition:background .6s}
+.blob{position:absolute;border-radius:50%;background:var(--soft);transition:background .6s}.b1{left:-9%;top:-22%;width:41%;aspect-ratio:1}.b2{left:49.5%;bottom:-16%;width:18%;aspect-ratio:1;background:var(--main);opacity:.34}
+nav{position:absolute;z-index:4;inset:4.2% 0 auto;height:9%}
+.logo{position:absolute;left:1.8%;top:-18%;display:flex;align-items:center;gap:.55em;font-weight:700;font-size:1.55em;letter-spacing:.045em}.logo img{height:9.4cqh;width:auto}
+nav ul{list-style:none;padding:0;font-weight:500}nav li{position:absolute;top:24%}nav li:nth-child(1){left:27.8%}nav li:nth-child(2){left:39.5%}nav li:nth-child(3){left:51.2%}nav li:nth-child(4){left:64.6%}nav li:nth-child(5){left:78.6%;color:#fff}
+nav li a:hover,nav li button:hover{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.find{position:absolute;z-index:5;left:27.8%;top:12.6%;width:28.6%}
+.find label{display:flex;align-items:center;gap:.6em;height:5.4cqh;min-height:26px;padding:0 .9em;border-radius:99px;background:#f1f3f1;box-shadow:inset 0 2px 5px #0002}
+.find svg{width:1.05em;height:1.05em;flex:none;fill:none;stroke:#59615a;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;background:none;outline:0;font:italic 500 .95em Barlow;color:var(--ink)}.find input::placeholder{color:#697169;opacity:1}.find label:focus-within{box-shadow:0 0 0 2.5px var(--deep)}
+.hit{position:absolute;left:0;right:0;top:112%;background:#fff;border-radius:1em;box-shadow:0 12px 34px #0003;overflow:hidden}.hit button{display:block;width:100%;text-align:left;padding:.6em 1em;font-weight:500}.hit button:hover,.hit button:focus-visible{background:var(--soft)}
+.say{position:absolute;z-index:2;left:7.6%;top:26.4%;width:44%}
+h1{font-size:8.6cqw;font-weight:700;line-height:.94;letter-spacing:-.005em}h1 em{display:block;font-weight:500;font-style:italic;letter-spacing:.005em}
+.say hr{border:0;height:3px;width:69%;background:var(--ink);margin:2.4cqh 0 3.2cqh}
+.price{font-size:3.9cqw;font-weight:700;line-height:1}
+.say p.d{margin-top:3.6cqh;font-size:1em;line-height:1.42;max-width:37ch;font-weight:500;color:#2b312b;min-height:4.3em}
+.buy{position:absolute;z-index:4;left:7.6%;bottom:9.4%;display:flex;align-items:center;gap:1.4em}
+.add{height:8.4cqh;min-height:44px;padding:0 1.35em;border-radius:.62em;background:var(--main);color:#fff;font-weight:700;font-size:1.28em;letter-spacing:.06em;box-shadow:0 .28em 0 var(--deep),0 .7em 1.1em #0004;transition:transform .12s,box-shadow .12s,background .6s}.add:hover{filter:brightness(1.08)}.add:active{transform:translateY(.24em);box-shadow:0 .04em 0 var(--deep),0 .3em .5em #0004}
+.view{font-size:1.25em;font-weight:500;text-decoration:underline;text-underline-offset:.22em;color:var(--deep)}
+.cup{position:absolute;z-index:3;left:43%;top:-8.5%;height:123%;aspect-ratio:1300/1800;will-change:transform}.cup img{position:absolute;inset:0;width:100%;height:100%;rotate:7deg;filter:drop-shadow(0 2.2cqh 2.4cqh #00000038)}
+.cup img.i{animation:in .75s cubic-bezier(.2,1,.3,1)}.cup img.o{animation:out .5s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes in{from{transform:translateX(calc(var(--d)*70%)) rotate(calc(var(--d)*16deg));opacity:0}}@keyframes out{to{transform:translateX(calc(var(--d)*-60%)) rotate(calc(var(--d)*-14deg));opacity:0}}
+.sw{animation:t .55s cubic-bezier(.2,.9,.3,1)}@keyframes t{from{opacity:0;transform:translateY(.35em)}}
+.ar{position:absolute;z-index:5;top:50%;width:52px;height:64px;margin-top:-32px;display:grid;place-items:center;color:#a3ada3}.ar svg{width:2.1em;height:2.6em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ar.l{left:.6%}.ar.r{right:.6%;color:#ffffffa8}.ar.l:hover{color:var(--deep)}.ar.r:hover{color:#fff}
+@media(max-width:760px){
+ body{padding:10px;place-items:stretch}.card{width:100%;aspect-ratio:auto;height:calc(100svh - 20px);min-height:640px;border-radius:26px;font-size:16px}
+ .band{width:31cqw}.b1{width:78%;top:-15%;left:-24%}.b2{width:42%;left:20%;bottom:-9%}
+ nav{inset:0 0 auto;height:112px}.logo{font-size:23px;top:14px;left:18px;gap:9px}.logo img{height:50px}
+ nav li,nav li:nth-child(n){left:auto;top:68px;font-size:16px}nav li button{min-height:44px}nav li:nth-child(1){left:18px}nav li:nth-child(2){left:21.500cqw}nav li:nth-child(3){left:40.500cqw}nav li:nth-child(4){left:auto;right:16px;color:#fff}nav li:nth-child(5){top:17px;right:16px;color:#fff}
+ .find{left:16px;right:auto;width:calc(69cqw - 30px);top:116px}.find label{height:42px}.find input{font-size:16px}
+ .say{left:18px;top:174px;width:auto;right:auto}h1{font-size:min(15.4cqw,8.4cqh)}[data-k=caramel] h1{font-size:min(13.4cqw,8.4cqh)}.say hr{width:52cqw;margin:11px 0 13px}.price{font-size:34px}.say p.d{display:none}
+ .cup{left:auto;right:calc(50cqw - .385*var(--c));top:auto;bottom:calc(88px - .085*var(--c));height:var(--c);--c:min(142cqw,66cqh)}
+ .buy{left:18px;right:16px;bottom:24px;justify-content:space-between}.add{font-size:18px;height:54px}.view{font-size:17px;color:#fff;min-height:44px}
+ .ar{top:auto;bottom:calc(88px + .30*var(--c,56cqh))}.ar.l{left:2px;color:#5d685d}.ar.r{right:2px;color:#fff}
+}
+@media(max-width:760px) and (max-height:700px){.cup{--c:57cqh;right:calc(42cqw - .385*var(--c))}}
+@media(max-width:375px){nav li,nav li:nth-child(n){font-size:14.500px}.add{font-size:16px;padding:0 1.05em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <i class="blob b1"></i><div class="band"></div><i class="blob b2"></i>
+  <nav aria-label="Main"><a class="logo" href="../gele/index.html" aria-label="Gele home"><img id="lg" src="../gele/logo-matcha.svg" alt="">GELE</a>
+    <ul><li><button data-open="menu">Menu</button></li><li><button data-open="cart">Orders</button></li><li><button id="trend">Trending</button></li><li><button data-open="rewards">Account</button></li><li><button data-open="about">About Us</button></li></ul></nav>
+  <div class="find"><label><span class="sr">Find a drink</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="Find your favourite" autocomplete="off"></label><div class="hit" id="hit" hidden></div></div>
+  <div class="say" id="say" aria-live="polite"><h1><span id="n">MATCHA</span><em>FUSION</em></h1><hr><p class="price" id="pr">$5.99</p><p class="d" id="ds"></p></div>
+  <div class="cup" id="cup"></div>
+  <div class="buy"><button class="add" id="add">ADD TO CART</button><button class="view" data-open="cart" id="vw">View Cart</button></div>
+  <button class="ar l" id="pv" aria-label="Previous drink"><svg viewBox="0 0 16 24"><path d="M12 3 4 12l8 9"/></svg></button><button class="ar r" id="nx" aria-label="Next drink"><svg viewBox="0 0 16 24"><path d="m4 3 8 9-8 9"/></svg></button>
+</main>
+<script src="../gele/shop.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),D=Gele.D,N=D.length,usd=Gele.usd,nice=Gele.name,cup=$('#cup'),card=$('#card');let at=0;
+function show(i,dir=1,first){i=(i+N)%N;if(i===at&&!first)return;at=i;const d=D[i];document.documentElement.dataset.k=d.k;card.style.setProperty('--d',dir);
+ [...cup.children].forEach(o=>{o.className='o';setTimeout(()=>o.remove(),480)});const im=new Image;im.src=`../gele/${d.k}.webp`;im.alt=`${nice(d)}, iced, in a clear cup with whipped cream and a straw`;if(!first)im.className='i';cup.append(im);
+ $('#n').textContent=d.n.toUpperCase();$('#pr').textContent=usd(d.p);$('#ds').textContent=d.d;$('#lg').src=`../gele/logo-${d.k}.svg`;if(!first){const s=$('#say');s.classList.remove('sw');s.offsetWidth;s.classList.add('sw');history.replaceState(null,'','#'+d.k)}}
+const at0=()=>Math.max(0,D.findIndex(d=>'#'+d.k===location.hash));Gele.see=k=>show(D.findIndex(d=>d.k===k));addEventListener('hashchange',()=>show(at0()));$('#trend').onclick=()=>show(0,-1);
+$('#nx').onclick=()=>show(at+1,1);$('#pv').onclick=()=>show(at-1,-1);addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(at+1,1);if(e.key==='ArrowLeft')show(at-1,-1)});
+let sx=null;card.addEventListener('pointerdown',e=>{sx=e.pointerType==='touch'?e.clientX:null});card.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)show(at+(e.clientX<sx?1:-1),e.clientX<sx?1:-1);sx=null});
+Gele.on(n=>$('#vw').textContent=n?`View Cart (${n})`:'View Cart');let tm;
+$('#add').onclick=()=>{Gele.add(D[at].k);cup.lastElementChild.animate([{transform:'none'},{transform:'translateY(-3%) rotate(-2.5deg) scale(1.03)',offset:.4},{transform:'none'}],{duration:420,easing:'ease-out'});$('#add').textContent='ADDED';clearTimeout(tm);tm=setTimeout(()=>$('#add').textContent='ADD TO CART',900)};
+const q=$('#q'),hit=$('#hit');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();hit.innerHTML='';hit.hidden=!v;if(!v)return;const m=D.map((d,i)=>[d,i]).filter(([d])=>(nice(d)+' '+d.d).toLowerCase().includes(v));m.forEach(([d,i])=>{const b=document.createElement('button');b.textContent=nice(d);b.onclick=()=>{show(i);q.value='';hit.hidden=true};hit.append(b)});if(!m.length)hit.innerHTML='<button disabled>No drink like that yet</button>'});q.addEventListener('keydown',e=>{if(e.key==='Enter')hit.querySelector('button:not([disabled])')?.click();if(e.key==='Escape'){hit.hidden=true}});
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function loop(t){mx+=(tx-mx)*.06;my+=(ty-my)*.06;const f=Math.sin((t||0)/1500);cup.style.transform=`translate(${mx*-10}px,${f*6+my*-6}px) rotate(${mx*2+f*.6}deg)`;requestAnimationFrame(loop)})();
+show(at0(),1,true);addEventListener('load',()=>D.forEach(d=>{new Image().src=`../gele/${d.k}.webp`}));
+})();
+</script>
+</body>
+</html>

@@ -85,6 +85,8 @@ function Case({ card }: { card: CaseCard }) {
 }
 
 const DESIGNS = [
+  { slug: "gele", title: "gele", desc: "a made-up café. both drinks are 3D models, down to the water on the cup. tap one to order it." },
+  { slug: "gele-fusion", title: "gele, the menu", desc: "one drink at a time. swipe through four and the whole page changes colour with them." },
   { slug: "tendon", title: "tendon", desc: "a made-up AI that does the job instead of talking about it. hand it something." },
   { slug: "yonda", title: "yonda", desc: "a made-up VR headset. put it on and stand on a Lagos bridge with no traffic." },
 ];
