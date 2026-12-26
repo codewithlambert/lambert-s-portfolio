@@ -9,16 +9,15 @@ import { BACK, EYES, HEAD, LEGS, NAME } from "@/lib/hideout";
  * so only what the lamp reaches is visible. The web is a small spring simulation: the pointer pushes strands,
  * and a click makes the spider shoot silk at that spot.
  *
- * Every few seconds the lamp goes out and comes back on a different scene: on its web, hiding behind the name
- * (lib/hideout.ts), catching the name in silk, and "lights on", where the page turns white and only the shadow is
- * left. One spider at a time. It changes by itself; a button that only shows for the keyboard stops it.
+ * Every few seconds the lamp goes out and comes back on a different scene (see SCENES). Two of them turn the page
+ * white. The pieces of the one that hides behind the name are in lib/hideout.ts. One spider at a time. It changes by itself; a button that only shows for the keyboard stops it.
  *
  * Renders two layers into the nearest positioned parent: the web (behind the text) and the spider (in front).
  */
 const MAP = { src: "/spider-light.webp", w: 644, h: 1170, hubX: 0.499, hubY: 0.43, abdomenTop: 0.222 };
 
-/** On its web, hiding behind the name, catching the name in silk, and only a shadow. */
-const SCENES = 4, [WEB, HIDE, CAUGHT, LIT] = [0, 1, 2, 3];
+/** On its web, its face up close, hiding behind the name, with the lights on, catching the name in silk, and only a shadow. */
+const SCENES = 6, [WEB, FACE, HIDE, LIT, CAUGHT, SHADE] = [0, 1, 2, 3, 4, 5];
 /** Where silk pins the name, on the same 1440 x 900 page as lib/hideout.ts, and the angle it comes in from. */
 const PINS = [[84, 424, -128], [1258, 442, -38], [690, 426, -100], [72, 672, 172], [1342, 668, 18]];
 const HOLD = 8; // seconds each scene stays lit
@@ -127,7 +126,7 @@ export function SpiderHero() {
     let nodes: Node[] = [];
     let loaded = false, visible = true, frame = 0, last = 0;
     let now = WEB, next = -1, power = 0, held = 0, since = 0, first = true;
-    let sheet: HTMLImageElement | null = null;
+    let sheet: HTMLImageElement | null = null, face: HTMLImageElement | null = null;
     let shiver = 0, turn = 0, warned = false;
     // Silk in the air or stuck to the page. `from` is where the spider's spinnerets were in the last frame.
     let shots: { x: number; y: number; at: number; seed: number; landed: boolean }[] = [];
@@ -266,7 +265,7 @@ export function SpiderHero() {
 
     const drawSilk = (time: number) => {
       shots = shots.filter((s) => time - s.at < FLY + STICK + FADE);
-      const dark = now === LIT;
+      const dark = now === LIT || now === SHADE;
       fx.lineCap = "round";
       for (const s of shots) {
         const age = time - s.at, go = Math.min(1, age / FLY), stuck = Math.max(0, age - FLY);
@@ -392,6 +391,41 @@ export function SpiderHero() {
     };
     const pinAt = (i: number) => (still ? -9 : 1 + i * 0.42);
 
+    const drawFace = (ease: number, lift: number) => {
+      if (!face?.complete || !face.naturalWidth) return;
+      const wide = W >= 1024;
+      const fx = W * (wide ? 0.64 : 0.52), fy = H * (wide ? 0.35 : 0.3) - lift;
+      const h = Math.max(H * (wide ? 1.3 : 0.82), (W * (wide ? 0.38 : 0.5)) / 0.275 / 1.705), w = h * 1.705;
+      const dx = (lamp.x - W / 2) * -0.018, dy = (lamp.y - H / 2) * -0.018;
+      const x = fx - w * 0.725 + dx, y = fy - h * 0.54 + dy;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(face, x, y, w, h);
+      ctx.globalCompositeOperation = "multiply";
+      const lit = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, Math.max(H * 0.85, W * 0.45));
+      const g = (v: number) => { const c = Math.round(255 * v); return `rgb(${c},${c},${c})`; };
+      lit.addColorStop(0, g(ease));
+      lit.addColorStop(0.35, g(0.72 * ease));
+      lit.addColorStop(1, g(0.16 * ease));
+      ctx.fillStyle = lit;
+      ctx.fillRect(0, 0, W, H);
+      // A second, brighter pass right under the lamp, so the metal flares where you point.
+      ctx.globalCompositeOperation = "color-dodge";
+      const flare = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, H * 0.42);
+      flare.addColorStop(0, `rgba(150,150,150,${ease})`);
+      flare.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = flare;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      // Melt the photo's lower edge into the page.
+      const end = Math.min(H, y + h);
+      const melt = ctx.createLinearGradient(0, end - H * 0.3, 0, end);
+      melt.addColorStop(0, "rgba(0,0,0,0)");
+      melt.addColorStop(1, "#000");
+      ctx.fillStyle = melt;
+      ctx.fillRect(0, end - H * 0.3, W, H);
+    };
+
     // The spinnerets sit at the tip of the abdomen.
     const aim = (x: number, y: number, size: number, rot: number) => {
       const reach = (MAP.hubY - MAP.abdomenTop) * size * 0.96;
@@ -452,6 +486,27 @@ export function SpiderHero() {
         ctx.restore();
         drawPins(ease, age, at);
         if (loaded) spider({ x: at.x, y: at.y, size, rot: turn + sway }, time, ease);
+      } else if (now === FACE) {
+        drawFace(ease, lift);
+        from.x = W * (W >= 1024 ? 0.625 : 0.5); from.y = H * (W >= 1024 ? 0.43 : 0.335) - lift;
+      } else if (now === LIT) {
+        const wide = W >= 1024;
+        const size = wide ? Math.min(H * 1.3, W * 0.72) : Math.min(H * 0.68, W * 1.5);
+        const creep = still ? 1 : Math.min(1, age / (HOLD + 2));
+        const x = Math.min(W * 0.49, W - 720 > 0 && wide ? W - 720 : W) + (creep - 1) * size * 0.1, y = H * (wide ? 0.27 : 0.21) + creep * size * 0.09 - lift;
+        const pose = { x: x + sx + kick.x, y: y + sy + kick.y, size, rot: -0.72 + turn * 0.5, gait: 0.034 };
+        aim(pose.x, pose.y, size, pose.rot);
+        drawWeb({ x: hub.x, y: hub.y }, 0, ease, "0,0,0", 0.42);
+        if (loaded) {
+          // The shadow falls away from the lamp, softened by drawing it a few times slightly apart.
+          const ox = (pose.x - lamp.x) * 0.09, oy = (pose.y - lamp.y) * 0.09 + size * 0.03;
+          for (let k = 0; k < 11; k++) {
+            const f = 0.9 + k * 0.02;
+            spider({ ...pose, x: pose.x + ox * f, y: pose.y + oy * f, size: size * (1 + k * 0.0012), mode: 2, alpha: 0.03 * ease }, time, ease);
+          }
+          gl.uniform1f(U.alpha, 1);
+          spider({ ...pose, mode: 1 }, time, ease);
+        }
       } else {
         const wide = W >= 1024;
         const size = wide ? Math.min(H * 1.5, W * 0.98) : Math.min(H * 0.86, W * 1.95);
@@ -473,11 +528,11 @@ export function SpiderHero() {
       setScene(n);
     };
     const go = (n: number) => {
-      if (n === HIDE && !sheet) load();
-      if (n === HIDE && !sheet?.complete) return; // not here yet: stay lit and try again
+      if (!sheet) load();
+      if ((n === HIDE && !sheet?.complete) || (n === FACE && !face?.complete)) return; // not here yet: stay lit and try again
       next = n;
     };
-    const load = () => { sheet = new Image(); sheet.decoding = "async"; sheet.src = "/spider-hide.webp"; if (still) sheet.onload = () => draw(0); };
+    const load = () => { face = new Image(); face.decoding = "async"; face.src = "/spider-face.webp"; sheet = new Image(); sheet.decoding = "async"; sheet.src = "/spider-hide.webp"; };
 
     const tick = (t: number) => {
       frame = 0;
@@ -616,7 +671,7 @@ export function SpiderHero() {
 
   // "Lights on" recolours the hero and the menu over it (see .lights-on in styles.css).
   useEffect(() => {
-    document.documentElement.classList.toggle("lights-on", scene === LIT && !failed);
+    document.documentElement.classList.toggle("lights-on", (scene === LIT || scene === SHADE) && !failed);
     return () => document.documentElement.classList.remove("lights-on");
   }, [scene, failed]);
 
