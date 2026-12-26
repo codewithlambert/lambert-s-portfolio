@@ -1,118 +1,126 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link, Outlet, useMatchRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Star } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { PROJECTS } from "@/lib/projects";
+import { MotionCard } from "@/components/MotionCard";
+import { CARDS, Film } from "@/components/ProjectDeck";
+import { Silk, strum, type SilkHandle } from "@/components/Silk";
+import { HaiseStage } from "@/components/work/HaiseStage";
+import { PidginStage } from "@/components/work/PidginStage";
+import { SpinStage } from "@/components/work/SpinStage";
+import { MOTION } from "@/lib/motion";
+import { PROJECTS, PROJECTS_BY_SLUG, type Project } from "@/lib/projects";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
       { title: "work · lambert." },
-      { name: "description", content: "Selected projects and work by lambert" },
+      { name: "description", content: "Projects by Lambert: lynktern, a Pidgin language model, haise, cha chow, ada atelier and more" },
     ],
   }),
   component: WorkPage,
 });
 
-function WorkPage() {
-  const matchRoute = useMatchRoute();
-  const isCaseStudy = matchRoute({ to: "/work/$projectId", fuzzy: false });
+/** The film runs only while it's on screen. */
+function FilmStage() {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { threshold: 0.25 });
+    seen.observe(box.current!);
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box} className="absolute inset-0"><Film open={near} /></div>;
+}
 
-  useScrollAnimation([isCaseStudy]);
+const STAGES: Record<string, ReactNode> = {
+  lynktern: <FilmStage />,
+  "naija-pidgin-lm": <PidginStage />,
+  haise: <HaiseStage />,
+  "cha-chow": <SpinStage />,
+};
 
-  if (isCaseStudy) {
-    return <Outlet />;
-  }
-
+function Case({ card }: { card: (typeof CARDS)[number] }) {
+  const p = PROJECTS_BY_SLUG[card.slug];
   return (
-    <div className="min-h-screen bg-background pb-32 lg:pb-0 page-transition">
-      <Navigation />
-      
-      <main className="page">
-        {/* Header */}
-        <div className="mb-16">
-          <h1 className="page-title">projects.</h1>
-          <p className="page-lead mt-6 !max-w-[46ch] lg:mt-8">
-            every one of these started as a problem somebody had learned to live with. I didn't. this is what I built instead.
-          </p>
-        </div>
-
-        {/* Featured Project */}
-        <Link
-          to={`/work/${PROJECTS[0].slug}`}
-          className="card-surface group mb-8 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,1fr)_1.15fr] scroll-fade-in"
-        >
-          <div className="flex flex-col p-6 sm:p-8">
-            <span className="inline-flex w-fit items-center gap-2 rounded-md bg-secondary px-3 py-1.5 text-sm text-foreground">
-              <Star className="h-3.5 w-3.5 fill-current" />
-              featured
-            </span>
-            <h3 className="mt-8 text-4xl font-semibold tracking-tight lg:text-5xl">
-              {PROJECTS[0].title}
-            </h3>
-            <p className="mt-4 max-w-[28ch] text-[0.95rem] text-muted-foreground">
-              {PROJECTS[0].desc}
-            </p>
-            <span className="mt-10 inline-flex items-center gap-3 text-[0.95rem]">
-              view case study
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </span>
-          </div>
-          <div className="relative min-h-[220px] overflow-hidden md:min-h-[300px]">
-            {PROJECTS[0].videoLoop ? (
-              <video
-                src={PROJECTS[0].videoLoop}
-                poster={PROJECTS[0].img}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label={`${PROJECTS[0].title} launch film`}
-                className="absolute inset-0 h-full w-full object-cover opacity-90 transition-all duration-300"
-              />
-            ) : (
-              <img
-                src={PROJECTS[0].img}
-                alt={`${PROJECTS[0].title} preview`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-left-top opacity-90 transition-all duration-300"
-              />
+    <article className="case" style={{ "--paper": card.paper, "--ink": card.ink } as CSSProperties}>
+      <div className="case-stage" style={{ background: card.stage ?? card.paper }}>
+        {STAGES[card.slug] ?? <img src={p.img} alt={`${p.title} home page`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top" />}
+      </div>
+      <div className="case-body">
+        <p className="mb-10 self-end text-lg font-semibold lg:mb-0">{p.live ? "live" : p.status}</p>
+        <div className="mt-auto">
+          <h2>{card.name}</h2>
+          <p className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em]">{card.line}</p>
+          <p className="mt-3 text-lg leading-relaxed">{card.story}</p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-lg font-semibold">
+            <Link to="/work/$projectId" params={{ projectId: card.slug }} className="deck-link" aria-label={`read the ${card.name} story`}>read the story</Link>
+            {(p.live ?? p.github) && (
+              <a href={p.live ?? p.github} target="_blank" rel="noopener noreferrer" className="deck-link" aria-label={`open ${card.name}${p.live ? "" : " on github"}`}>
+                {p.live ? "visit site" : "see the code"}
+              </a>
             )}
           </div>
-        </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-        {/* Other Projects Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {PROJECTS.slice(1).map((project) => (
-            <Link
-              key={project.title}
-              to={`/work/${project.slug}`}
-              className="card-surface group grid grid-cols-[minmax(0,1fr)_42%] items-stretch overflow-hidden transition-colors hover:border-foreground/25 sm:grid-cols-1 scroll-fade-in"
-            >
-              <div className="relative min-h-[9rem] overflow-hidden sm:order-1 sm:aspect-[4/3] sm:min-h-0">
-                <img
-                  src={project.img}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                  className={`absolute inset-0 h-full w-full ${project.imgClass || 'object-cover'} opacity-90 transition-all duration-300`}
-                />
-              </div>
-              <div className="flex flex-col justify-between p-5 sm:order-2 sm:p-6">
-                <div>
-                  <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-                    {project.desc}
-                  </p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm text-foreground/90">
-                  view case
-                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
+function Row({ project: p }: { project: Project }) {
+  const silk = useRef<SilkHandle>(null);
+  const ring = strum(silk);
+  return (
+    <li onPointerEnter={ring} onPointerLeave={ring}>
+      <Link to="/work/$projectId" params={{ projectId: p.slug }} className="group grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-x-6 py-5 sm:grid-cols-[minmax(0,1fr)_11rem]">
+        <span>
+          <span className="block text-2xl font-bold tracking-[-0.04em] lg:text-4xl">{p.title}</span>
+          <span className="mt-1.5 block text-lg leading-snug text-muted-foreground group-hover:text-foreground">{p.desc}</span>
+          <span className="mt-1.5 block text-foreground/80">{p.live ? "live" : p.status}</span>
+        </span>
+        <img src={p.img} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-xl bg-white/10 object-cover object-top" />
+      </Link>
+      <Silk ref={silk} />
+    </li>
+  );
+}
+
+function WorkPage() {
+  const isCaseStudy = useMatchRoute()({ to: "/work/$projectId", fuzzy: false });
+  if (isCaseStudy) return <Outlet />;
+  const shown = new Set(CARDS.map((c) => c.slug));
+
+  return (
+    <div className="bg-background pb-28 lg:pb-0">
+      <Navigation />
+      <main>
+        <header className="page !pb-10 lg:!pb-16">
+          <h1 className="page-title">open any of them.</h1>
+          <p className="page-lead mt-6 !max-w-[46ch] lg:mt-8">every one started as a problem somebody had learned to live with. some of them you can press right here.</p>
+        </header>
+
+        <div className="px-2 sm:px-4">{CARDS.map((c) => <Case key={c.slug} card={c} />)}</div>
+
+        <div className="page !pt-0">
+          <section className="sect split">
+            <h2 className="block-title">also mine.</h2>
+            <ul>{PROJECTS.filter((p) => !shown.has(p.slug)).map((p) => <Row key={p.slug} project={p} />)}</ul>
+          </section>
+
+          <section className="sect">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 className="block-title">and the films.</h2>
+              <Link to="/motion" className="text-link">all of the motion work</Link>
+            </div>
+            <div className="mt-10 grid gap-x-3 gap-y-10 md:grid-cols-3 lg:mt-14">{MOTION.map((piece) => <MotionCard key={piece.slug} piece={piece} />)}</div>
+          </section>
+
+          <section className="sect">
+            <h2 className="page-title max-w-[11ch]">yours could be next.</h2>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn btn-solid">tell me about it</Link>
+              <Link to="/services" className="btn btn-line">what I do</Link>
+            </div>
+          </section>
         </div>
       </main>
     </div>

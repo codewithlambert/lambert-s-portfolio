@@ -189,6 +189,19 @@
   .hang[data-gone="true"] .hang-parcel { transform: translateX(-50%) scale(1); }
   @media (min-width: 1024px) { .hang { --start: 2rem; width: min(24vw, 22rem); right: 3rem; } }
 
+  /* Work page: one wide panel per project, picture left, words right in the project's own colour. */
+  .case { display: grid; overflow: hidden; border-radius: 1.75rem; }
+  .case + .case { margin-top: 0.75rem; }
+  .case-stage { position: relative; min-height: 25rem; overflow: hidden; }
+  .case-body { display: flex; flex-direction: column; padding: 1.5rem; background: var(--paper); color: var(--ink); }
+  .case-body h2 { font-size: clamp(2.3rem, 3.7vw, 3.9rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.055em; overflow-wrap: anywhere; }
+  @media (min-width: 1024px) {
+    .case { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); min-height: clamp(33rem, 76vh, 44rem); border-radius: 2.25rem; }
+    .case-body { padding: 2.25rem; }
+  }
+  .spin-window { height: 1.15em; overflow: hidden; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; }
+  .spin-strip span { display: block; height: 1.15em; white-space: nowrap; }
+
   /* The startup's name behind its logo (about page). */
   .company { position: relative; container-type: inline-size; }
   .company span { display: block; margin: 0 -0.04em; font-size: 29.4cqw; font-weight: 700; line-height: 0.95; letter-spacing: -0.065em; white-space: nowrap; color: #0ba877; }

@@ -9,7 +9,7 @@ const Shot = ({ slug, alt, className = "object-top" }: { slug: string; alt: stri
 );
 
 /** The launch film plays only while its project is open. */
-function Film({ open }: { open: boolean }) {
+export function Film({ open }: { open: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,7 +65,7 @@ function Scores() {
   );
 }
 
-const CARDS: Card[] = [
+export const CARDS: Card[] = [
   {
     slug: "lynktern",
     name: "lynktern",
