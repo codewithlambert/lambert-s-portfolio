@@ -21,7 +21,7 @@ export const MOTION: MotionPiece[] = [
     title: "your whole degree, finally figured out",
     client: "lynktern",
     year: "2026",
-    duration: "0:50",
+    duration: "0:49",
     format: "16:9 · 1080p",
     desc:
       "launch film for lynktern's study side: the ai tutor, practice questions pulled from a student's own logbook weeks, and the course workspace, cut to kinetic type on the beat.",
