@@ -1,22 +1,21 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Newspaper } from "@/components/Newspaper";
+import { curve, HITS, makeSheet, type P } from "@/lib/sheet";
 
-type P = { x: number; y: number };
 type Shot = { id: number; to: P; from: P; size: number; seed: number };
 
-// The show, in ms: the jet flies in, opens into the page, the page slips, and four webs catch it one by one.
-const JET = 2500;
-const OPEN = 520;
+// The show, in ms: the page blows around in the wind, then four webs catch it one by one.
 const FLY = 430; // silk in the air
 const HOLD = 2600; // how long a strand stays after it lands
 const PINS = [
-  { x: 0.012, y: 0.004, hit: JET + OPEN + 620 },
-  { x: 1.0, y: 0.03, hit: JET + OPEN + 1240 },
-  { x: 0.975, y: 1.0, hit: JET + OPEN + 1860 },
-  { x: -0.025, y: 0.985, hit: JET + OPEN + 2360 },
+  { x: 0.012, y: 0.004, hit: HITS[0] },
+  { x: 1.0, y: 0.03, hit: HITS[1] },
+  { x: 0.975, y: 1.0, hit: HITS[2] },
+  { x: -0.025, y: 0.985, hit: HITS[3] },
 ];
-// The jet's route as shares of the screen: in low from the left, up into a loop, over the top, then down onto the page.
-const ROUTE = [[-0.3, 0.8], [-0.1, 0.78], [0.12, 0.73], [0.34, 0.66], [0.5, 0.5], [0.5, 0.3], [0.37, 0.2], [0.23, 0.29], [0.22, 0.48], [0.36, 0.62], [0.56, 0.58], [0.7, 0.36], [0.8, 0.22]];
+const END = PINS[3].hit + 650;
+// Where the wind takes it, as shares of the screen. It ends beside its place on the wall.
+const ROUTE = [[-0.32, 0.5], [-0.06, 0.6], [0.16, 0.5], [0.3, 0.3], [0.46, 0.24], [0.52, 0.42], [0.42, 0.6], [0.5, 0.74], [0.68, 0.66], [0.8, 0.42]];
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const noise = (i: number, j: number) => {
@@ -41,30 +40,6 @@ function splat(size: number, seed: number) {
     });
   }
   return d;
-}
-
-/** A smooth curve through the points, sampled at even distances so the jet keeps its speed. */
-function curve(points: P[], count: number) {
-  const fine: P[] = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const [a, b, c, d] = [points[Math.max(0, i - 1)], points[i], points[i + 1], points[Math.min(points.length - 1, i + 2)]];
-    for (let s = 0; s < 40; s++) {
-      const t = s / 40, t2 = t * t, t3 = t2 * t;
-      const at = (k: "x" | "y") => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3);
-      fine.push({ x: at("x"), y: at("y") });
-    }
-  }
-  fine.push(points[points.length - 1]);
-  const along = [0];
-  for (let i = 1; i < fine.length; i++) along.push(along[i - 1] + Math.hypot(fine[i].x - fine[i - 1].x, fine[i].y - fine[i - 1].y));
-  const total = along[along.length - 1];
-  let j = 0;
-  return Array.from({ length: count + 1 }, (_, i) => {
-    const want = (i / count) * total;
-    while (j < along.length - 2 && along[j + 1] < want) j++;
-    const k = (want - along[j]) / (along[j + 1] - along[j] || 1);
-    return { x: fine[j].x + (fine[j + 1].x - fine[j].x) * k, y: fine[j].y + (fine[j + 1].y - fine[j].y) * k };
-  });
 }
 
 /** A strand of silk: it travels, hits, rings like a string, holds, then lets go. */
@@ -113,12 +88,11 @@ function Strand({ from, to, size, seed }: Shot) {
   );
 }
 
-/** A newspaper folded into a jet flies in and opens; the spider in the header webs it to the wall. Click the page to fire again. */
+/** A sheet of newspaper blows around the page until the spider in the header webs it to the wall. Click it to fire again. */
 export function Newsflash() {
   const scene = useRef<HTMLDivElement>(null);
   const paper = useRef<HTMLDivElement>(null);
-  const jet = useRef<HTMLDivElement>(null);
-  const wake = useRef<SVGPathElement>(null);
+  const wind = useRef<HTMLCanvasElement>(null);
   const [shots, setShots] = useState<Shot[]>([]);
   const count = useRef(0);
 
@@ -132,7 +106,7 @@ export function Newsflash() {
   }, []);
 
   useLayoutEffect(() => {
-    const el = scene.current!, page = paper.current!, plane = jet.current!;
+    const el = scene.current!, page = paper.current!, canvas = wind.current!;
     const pin = (i: number) => shoot(PINS[i].x * el.offsetWidth, PINS[i].y * el.offsetHeight, Math.min(62, el.offsetWidth * 0.15));
     const reset = () => { count.current = 0; setShots([]); };
     if (calm()) {
@@ -140,73 +114,41 @@ export function Newsflash() {
       return reset;
     }
     page.style.visibility = "hidden";
-    let frame = 0, moves: Animation | undefined;
+    let frame = 0, gone = false;
+    let sheet: ReturnType<typeof makeSheet> = null;
+    const land = () => { page.style.visibility = ""; canvas.style.display = "none"; };
+
+    const picture = new Image();
+    picture.src = el.offsetWidth > 420 ? "/newsprint-wide.webp" : "/newsprint-narrow.webp";
+    const ready = picture.decode().then(() => { sheet = makeSheet(canvas, picture); }).catch(() => {});
 
     const play = () => {
-      const box = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
-      const spot = { x: box.width / 2, y: Math.min(box.height / 2, H * 0.55 - box.top) };
-      const N = 260;
-      const route = curve([...ROUTE.map(([x, y]) => ({ x: x * W - box.left, y: y * H - box.top })), spot], N);
-      const size = Math.max(0.62, Math.min(1, W / 1300));
-      const tilt = getComputedStyle(page).getPropertyValue("--tilt") || "2.6deg";
-      let start = 0, fired = 0, turn = 0, lean = 0, opened = false;
-
-      const open = () => {
-        opened = true;
-        const cx = `${(spot.x / box.width) * 100}%`, cy = `${(spot.y / box.height) * 100}%`;
-        const dart = "polygon(50% 18%, 50% 18%, 76% 78%, 50% 70%, 24% 78%)", sheet = "polygon(-12% -12%, 112% -12%, 112% 112%, 50% 112%, -12% 112%)";
-        const total = PINS[3].hit + 420 - JET;
-        const k = (ms: number, transform: string, more: Keyframe = {}): Keyframe => ({ offset: Math.min(1, ms / total), transform: `perspective(1400px) ${transform}`, easing: "ease-in-out", ...more });
-        const [h1, h2, h3, h4] = PINS.map((p) => p.hit - JET);
-        page.style.visibility = "";
-        page.style.transformOrigin = `${cx} ${cy}`;
-        moves = page.animate([
-          k(0, `scale(0.34) rotateX(48deg) rotateZ(${(turn + 90).toFixed(0)}deg)`, { clipPath: dart }),
-          k(OPEN * 0.45, "scale(0.7) rotateX(-34deg) rotateY(38deg) rotateZ(24deg)", { clipPath: "polygon(20% 0%, 80% 0%, 100% 80%, 50% 92%, 0% 80%)" }),
-          k(OPEN, "scale(1.05) rotateX(9deg) rotateY(-12deg) rotateZ(-3deg)", { clipPath: sheet, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" }),
-          // Nothing holds it yet, so it starts to slide down the wall.
-          k(h1, "translateY(58px) rotateX(-8deg) rotateZ(9deg)", { clipPath: sheet, easing: "cubic-bezier(0.1, 0.9, 0.3, 1)" }),
-          k(h1 + 130, "translateY(6px) rotateY(-12deg) rotateZ(7deg)", { clipPath: sheet }),
-          k(h2, "translateY(10px) rotateY(-17deg) rotateX(3deg) rotateZ(6.5deg)", { clipPath: sheet, easing: "cubic-bezier(0.1, 0.9, 0.3, 1)" }),
-          k(h2 + 130, "rotateX(-8deg) rotateY(4deg) rotateZ(1.2deg)", { clipPath: sheet }),
-          k(h3, "rotateX(-14deg) rotateY(-3deg) rotateZ(3.6deg)", { clipPath: sheet, easing: "cubic-bezier(0.1, 0.9, 0.3, 1)" }),
-          k(h3 + 130, "rotateX(-5deg) rotateY(7deg) rotateZ(1.8deg)", { clipPath: sheet }),
-          k(h4, "rotateX(-7deg) rotateY(9deg) rotateZ(2deg)", { clipPath: sheet, easing: "cubic-bezier(0.1, 0.9, 0.3, 1)" }),
-          k(h4 + 130, "rotateY(-3deg) rotateZ(3.2deg)", { clipPath: sheet }),
-          k(total, `rotateZ(${tilt})`, { clipPath: sheet }),
-        ], { duration: total });
-      };
+      if (gone) return;
+      if (!sheet) { land(); PINS.forEach((_, i) => pin(i)); return; }
+      const draw = sheet;
+      const tilt = (parseFloat(getComputedStyle(page).getPropertyValue("--tilt")) || 0) * (Math.PI / 180);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const first = el.getBoundingClientRect();
+      const home = { x: first.left + w / 2, y: first.top + h / 2 };
+      const route = curve([...ROUTE.map(([x, y]) => ({ x: x * window.innerWidth, y: y * window.innerHeight })), { x: home.x + w * 0.05, y: Math.min(home.y, window.innerHeight * 0.56) }, { x: home.x + w * 0.03, y: home.y - h * 0.01 }], 300);
+      let start = 0, last = 0, fired = 0, angle = tilt, spin = 0;
+      canvas.style.display = "block";
 
       const tick = (now: number) => {
         start ||= now;
-        const age = now - start;
-        const t = Math.min(1, age / JET);
-        if (age < JET + 110) {
-          // Slows a little as it climbs into the loop and picks up speed coming down.
-          const go = t + Math.sin(t * Math.PI * 2) * 0.045;
-          const i = Math.min(N - 1, Math.floor(go * N)), f = go * N - i;
-          const a = route[i], b = route[i + 1], c = route[Math.min(N, i + 7)];
-          const x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
-          let heading = (Math.atan2(c.y - a.y, c.x - a.x) * 180) / Math.PI;
-          if (i >= N - 7) heading = turn;
-          while (heading - turn > 180) heading -= 360;
-          while (heading - turn < -180) heading += 360;
-          const bend = heading - turn;
-          turn = heading;
-          lean += (Math.max(-46, Math.min(46, bend * 9)) - lean) * 0.12;
-          const near = size * (1 + Math.sin(t * Math.PI) * 0.4) * (t > 0.9 ? 1 - (t - 0.9) * 2.4 : 1);
-          plane.style.opacity = String(Math.max(0, 1 - Math.max(0, age - JET) / 110));
-          plane.style.transform = `translate(${x}px, ${y}px) scale(${near.toFixed(3)}) rotateZ(${turn.toFixed(1)}deg) rotateX(${(48 + lean + Math.sin(age / 130) * 4).toFixed(1)}deg)`;
-          const tail = route.slice(Math.max(0, i - 62), Math.max(1, i - 4));
-          wake.current!.setAttribute("d", tail.length > 1 ? `M${tail.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L")}` : "");
-          wake.current!.style.opacity = String(Math.min(1, (1 - t) * 5) * 0.5);
-        } else {
-          plane.style.opacity = "0";
-          wake.current?.setAttribute("d", "");
-        }
-        if (!opened && age >= JET - 60) open();
+        const age = now - start, dt = Math.min(0.034, (now - (last || now)) / 1000);
+        last = now;
+        const box = el.getBoundingClientRect();
+        const held = PINS.filter((p) => age >= p.hit).length;
+        // Held by one corner it swings under it; the second web pulls it straight.
+        const rest = held === 1 ? tilt + 0.42 : tilt;
+        const pull = held === 0 ? 0 : held === 1 ? 46 : 240;
+        spin += ((rest - angle) * pull - spin * (held === 1 ? 3.4 : 17)) * dt;
+        if (held) angle += spin * dt;
+        draw({ age, w, h, x: box.left + w / 2, y: box.top + h / 2, route, tilt, angle, held });
         while (fired < PINS.length && age >= PINS[fired].hit - FLY) pin(fired++);
-        if (fired < PINS.length) frame = requestAnimationFrame(tick);
+        if (age < END) frame = requestAnimationFrame(tick);
+        else land();
       };
       frame = requestAnimationFrame(tick);
     };
@@ -214,15 +156,14 @@ export function Newsflash() {
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       seen.disconnect();
-      play();
+      ready.then(play);
     }, { threshold: 0.3 });
     seen.observe(el);
     return () => {
+      gone = true;
       seen.disconnect();
       cancelAnimationFrame(frame);
-      moves?.cancel();
-      page.style.visibility = "";
-      plane.style.opacity = "0";
+      land();
       reset();
     };
   }, [shoot]);
@@ -244,14 +185,10 @@ export function Newsflash() {
   return (
     <div ref={scene} className="flash" onClick={onClick}>
       <div ref={paper} className="flash-paper"><Newspaper /></div>
+      <canvas ref={wind} aria-hidden="true" className="flash-wind" />
       <svg aria-hidden="true" className="flash-silk">
-        <path ref={wake} className="flash-wake" />
         {shots.map((s) => <Strand key={s.id} {...s} />)}
       </svg>
-      <div ref={jet} aria-hidden="true" className="jet">
-        <span className="jet-keel jet-keel-far" /><span className="jet-keel" />
-        <span className="jet-wing jet-wing-far" /><span className="jet-wing" />
-      </div>
     </div>
   );
 }

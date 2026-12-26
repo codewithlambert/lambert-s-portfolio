@@ -23,6 +23,8 @@ const experience = [
   ["freelance developer", "independent", "2024 to present"],
 ];
 
+const STUDENTS = 429;
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -103,7 +105,7 @@ function AboutPage() {
 
         <section className="sect" aria-label="numbers">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-            {[["2+", "years building"], [PROJECTS.length, "projects built"], [live, "live right now"], [429, "students signed up to lynktern"]].map(([n, label]) => (
+            {[["2+", "years building"], [PROJECTS.length, "projects built"], [live, "live right now"], [STUDENTS, "students signed up to lynktern"]].map(([n, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end border-t border-white/20 pt-5">
                 <dt className="mt-2 text-lg text-muted-foreground">{label}</dt>
                 <dd className="text-[clamp(3.75rem,8.5vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.06em]">{n}</dd>
@@ -115,18 +117,24 @@ function AboutPage() {
         <section className="sect">
           <h2 className="page-title max-w-[12ch]">what you're hiring.</h2>
           <div className="mt-10 grid gap-3 lg:mt-16 lg:grid-cols-12">
-            <article className="flex flex-col rounded-[1.75rem] p-6 lg:col-span-8 lg:row-span-2 lg:p-10" style={panel("#ff7a2f", "#1d0800")}>
+            <article className="flex flex-col rounded-[1.75rem] p-6 lg:col-span-5 lg:row-span-2 lg:p-8" style={panel("#ff7a2f", "#1d0800")}>
               <NoteDemo />
               <div className="mt-14 lg:mt-auto lg:pt-20">
                 <h3 className="text-3xl font-bold tracking-[-0.04em] lg:text-4xl">ai that tells the truth.</h3>
                 <p className="mt-2 max-w-[48ch] text-lg leading-relaxed">lynktern reads students' handwritten logbooks, so I had to care about this. the note above is a made-up example.</p>
               </div>
             </article>
-            <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-4 lg:p-8" style={panel("#12c98f", "#00231a")}>
+            <article className="flex flex-col rounded-[1.75rem] p-6 lg:col-span-7 lg:p-8" style={panel("#00231a", "#fff")}>
+              <div aria-hidden="true" className="dots">{Array.from({ length: STUDENTS }, (_, i) => <span key={i} />)}</div>
+              <h3 className="mt-8 flex flex-wrap items-center gap-x-3 text-3xl font-bold leading-none tracking-[-0.04em] lg:text-5xl">{STUDENTS} students. one of me.</h3>
+              <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-white/85">every dot signed up to lynktern, my startup. when it breaks the night before an exam, nobody else is coming to fix it. I'll look after yours the same way.</p>
+              <a href="https://lynktern.pro" target="_blank" rel="noopener noreferrer" className="deck-link mt-5 self-start text-lg font-semibold">see lynktern</a>
+            </article>
+            <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-4 lg:col-start-6 lg:p-8" style={panel("#12c98f", "#00231a")}>
               <h3 className="text-3xl font-bold leading-none tracking-[-0.04em]">someone who sees the whole system.</h3>
               <p className="mt-4 text-lg leading-relaxed">how data moves, how people behave, where it breaks. I look at the whole machine before I touch one part.</p>
             </article>
-            <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-4 lg:p-8" style={panel("#1c1c1c", "#fff")}>
+            <article className="flex min-h-[17rem] flex-col justify-end rounded-[1.75rem] p-6 lg:col-span-3 lg:p-8" style={panel("#1c1c1c", "#fff")}>
               <h3 className="text-3xl font-bold leading-none tracking-[-0.04em]">one name on it.</h3>
               <p className="mt-4 text-lg leading-relaxed text-white/80">I build alone and I answer for everything that ships, good or bad.</p>
             </article>

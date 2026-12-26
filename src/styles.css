@@ -185,6 +185,12 @@
   .hang[data-gone="true"] .hang-parcel { transform: translateX(-50%) scale(1); }
   @media (min-width: 1024px) { .hang { --start: 2rem; width: min(24vw, 22rem); right: 3rem; } }
 
+  /* One dot for each lynktern student (about page). */
+  .dots { display: grid; grid-template-columns: repeat(33, minmax(0, 1fr)); }
+  .dots span { aspect-ratio: 1; padding: 21%; }
+  .dots span::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 99px; background: #12c98f; transition: transform 0.9s ease-out, background-color 0.9s ease-out; }
+  .dots span:hover::before { transform: scale(1.9); background: #fff; transition-duration: 0.05s; }
+
   /* Services chapters. */
   .chapter { position: relative; overflow: hidden; border-radius: 1.75rem; background: var(--paper); color: var(--ink); padding: 2rem 1.25rem 2.25rem; scroll-margin-top: 5.5rem; transition: background-color 0.6s ease, color 0.6s ease; }
   .chapter + .chapter { margin-top: 0.75rem; }
@@ -213,14 +219,7 @@
   .flash-silk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
   .flash-edge { stroke: rgb(0 0 0 / 0.7); stroke-width: 5; }
   .flash-line { stroke-width: 3; }
-  .flash-wake { stroke-width: 1.5; stroke-dasharray: 7 9; opacity: 0; }
-  /* A page folded into a jet, nose to the right: two wings and the keel you hold it by. */
-  .jet { --ink: repeating-linear-gradient(90deg, transparent 0 3px, rgb(20 20 20 / 0.6) 3px 4.2px, transparent 4.2px 6px); position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transform-style: preserve-3d; pointer-events: none; will-change: transform; }
-  .jet span { position: absolute; left: -7.5rem; width: 15rem; height: 4.6rem; }
-  .jet-wing { top: -4.6rem; transform-origin: 50% 100%; transform: rotateX(-14deg); clip-path: polygon(100% 100%, 0 100%, 0 4%, 7% 0); background: linear-gradient(8deg, rgb(0 0 0 / 0.32), transparent 34%), var(--ink), #e6e6e1; }
-  .jet .jet-wing-far { top: 0; transform-origin: 50% 0; transform: rotateX(14deg); clip-path: polygon(100% 0, 0 0, 0 96%, 7% 100%); background: linear-gradient(172deg, rgb(0 0 0 / 0.5), transparent 40%), var(--ink), #bdbdb8; }
-  .jet .jet-keel { top: 0; height: 2.5rem; transform-origin: 50% 0; transform: rotateX(-84deg); clip-path: polygon(100% 0, 0 0, 4% 100%); background: var(--ink), #a3a39e; }
-  .jet .jet-keel-far { transform: rotateX(-96deg); background: #8a8a86; }
+  .flash-wind { position: fixed; inset: 0; display: none; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; }
   .news-back { position: absolute; inset: 0.6rem -0.5rem -0.7rem 0.4rem; background: #8f8f8b; transform: rotate(-3.4deg); }
   .news-page { position: relative; filter: url(#creased); padding: 1.1rem 1.15rem 3.6rem; background: #d6d6d1; }
   .news-name { font-family: "UnifrakturCook", serif; font-size: clamp(2.2rem, 10.2vw, 3.35rem); line-height: 1; text-align: center; white-space: nowrap; }
