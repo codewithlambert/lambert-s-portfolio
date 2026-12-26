@@ -46,7 +46,7 @@ export function BusinessCard() {
       </div>
       <p role="status" className="mt-6 min-h-7 text-lg text-muted-foreground">{saved && phone === "android" && "now open the download, and your phone will offer to save me."}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href="/lambert.vcf" download={phone === "iphone" ? undefined : "lambert.vcf"} className="btn btn-solid" onClick={() => setSaved(true)}>save my contact</a>
+        <a href="/lambert.vcf" download={phone === "iphone" ? undefined : "lambert.vcf"} className="btn btn-line" onClick={() => setSaved(true)}>save my contact</a>
         <a href="tel:+2349164786698" className="btn btn-line">call me</a>
         <button type="button" className="deck-link min-h-11 text-lg" onClick={() => setTurned((t) => !t)}>turn it over</button>
       </div>

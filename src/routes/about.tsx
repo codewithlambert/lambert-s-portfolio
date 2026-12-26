@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
+import { BusinessCard } from "@/components/BusinessCard";
 import { GithubGraph } from "@/components/GithubGraph";
 import { NoteDemo } from "@/components/NoteDemo";
 import { Silk, strum, type SilkHandle } from "@/components/Silk";
@@ -154,12 +155,15 @@ function AboutPage() {
 
         <div className="sect empty:hidden"><GithubGraph /></div>
 
-        <section className="sect !pt-10 lg:!pt-16">
-          <h2 className="page-title max-w-[12ch]">still early. still building.</h2>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn btn-solid">hire me</Link>
-            <Link to="/work" className="btn btn-line">see my work</Link>
+        <section className="sect grid gap-14 !pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:!pt-16">
+          <div>
+            <h2 className="page-title max-w-[12ch]">still early.<br />still building.</h2>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn btn-solid">hire me</Link>
+              <Link to="/work" className="btn btn-line">see my work</Link>
+            </div>
           </div>
+          <BusinessCard />
         </section>
       </main>
     </div>

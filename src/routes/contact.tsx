@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
-import { BusinessCard } from "@/components/BusinessCard";
 import { LagosClock } from "@/components/LagosClock";
 import { Silk, SilkField, strum, type SilkHandle } from "@/components/Silk";
 import { submitForm } from "@/lib/submitForm";
@@ -250,13 +249,6 @@ function ContactPage() {
               <Email />
               {WAYS.slice(1).map((w) => <Way key={w.name} {...w} />)}
             </div>
-          </section>
-          <section className="sect split lg:pb-16">
-            <div>
-              <h2 className="block-title">take my card.</h2>
-              <p className="page-lead mt-5">keep me in your phone for when you need me.</p>
-            </div>
-            <BusinessCard />
           </section>
         </div>
       </main>
