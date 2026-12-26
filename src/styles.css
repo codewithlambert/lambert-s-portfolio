@@ -203,6 +203,9 @@
   .spin-strip span { display: block; height: 1.15em; white-space: nowrap; }
 
 
+  /* The web between pages (components/PageWeb.tsx). It takes clicks while it is up, so nothing underneath does. */
+  .page-web { position: fixed; inset: 0; z-index: 95; display: none; width: 100vw; height: 100vh; height: 100dvh; }
+
   /* Project stories (components/story). */
   .story { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: #000; touch-action: pan-y; user-select: none; }
   .scene { position: absolute; inset: 0; display: grid; overflow: hidden; padding: 6.25rem 1.25rem 1.5rem; }

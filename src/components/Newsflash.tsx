@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Newspaper } from "@/components/Newspaper";
-import { justOpened, whenReady } from "@/lib/ready";
+import { justOpened, whenClear, whenReady } from "@/lib/ready";
 import { curve, DONE, DRAG, HITS, makeCloth, makeSheet, type P } from "@/lib/sheet";
 
 /** `aim`: where the thing it is chasing is right now. Without one it goes straight to `to`. */
@@ -179,7 +179,7 @@ export function Newsflash() {
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       seen.disconnect();
-      Promise.all([ready, whenReady]).then(() => { if (!gone) late.push(window.setTimeout(play, opened ? 280 : 0)); });
+      Promise.all([ready, whenClear()]).then(() => { if (!gone) late.push(window.setTimeout(play, opened ? 280 : 0)); });
     }, { threshold: 0.2 });
     if (opened) whenReady.then(() => {
       if (gone) return;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { whenReady } from "@/lib/ready";
+import { whenClear } from "@/lib/ready";
 
 export type Scene = {
   bg: string;
@@ -64,7 +64,7 @@ export function StoryPlayer({ story, onPage }: { story: StoryData; onPage: () =>
       if (part >= 1) { if (now.i < n - 1) go(now.i + 1); return; }
       frame = requestAnimationFrame(tick);
     };
-    whenReady.then(() => { if (!gone) frame = requestAnimationFrame(tick); });
+    whenClear().then(() => { if (!gone) frame = requestAnimationFrame(tick); });
     return () => { gone = true; cancelAnimationFrame(frame); };
   }, [now.i, paused, scenes, go]);
 

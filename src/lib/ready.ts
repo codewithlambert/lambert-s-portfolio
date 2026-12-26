@@ -5,3 +5,9 @@ let ready = false;
 /** True until the opening loader clears: the page was just opened or refreshed. */
 export const justOpened = () => !ready;
 export const setReady = () => { ready = true; done(); };
+
+let web: Promise<void> = Promise.resolve();
+/** The web between pages is up until this resolves. */
+export const webUp = (until: Promise<void>) => { web = until; };
+/** Nothing is covering the page: neither the opening loader nor the web between pages. */
+export const whenClear = () => whenReady.then(() => web);

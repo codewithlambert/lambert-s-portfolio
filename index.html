@@ -34,21 +34,19 @@
         ]
       }
     </script>
-    <style>.boot{--k:1;position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#000}
-.boot-web{position:relative;width:min(84vw,27rem);aspect-ratio:1;animation:boot-shake calc(var(--k)*.55s) linear calc(var(--k)*3.67s) both}
+    <style>.boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#000}
+.boot-web{position:relative;width:min(84vw,27rem);aspect-ratio:1;animation:boot-shake .55s linear 3.67s both}
 .boot svg{position:absolute;overflow:visible;fill:none;stroke:#fff;stroke-width:.85;stroke-linecap:round}
-.boot-s{inset:0;width:100%;height:100%;animation:boot-out calc(var(--k)*.55s) cubic-bezier(.16,.9,.3,1) calc(var(--k)*.6s) both}
+.boot-s{inset:0;width:100%;height:100%;animation:boot-out .55s cubic-bezier(.16,.9,.3,1) .6s both}
 .boot-t{position:absolute;inset:0}
-.boot-t svg{animation:boot-in calc(var(--k)*.12s) linear calc(var(--k)*var(--d)*1s) both}
-.boot i{position:absolute;left:50%;bottom:50%;width:1px;height:60vh;background:#fff;animation:boot-line calc(var(--k)*.65s) cubic-bezier(.3,1.25,.5,1) both,boot-gone calc(var(--k)*.3s) ease-in calc(var(--k)*0.85s) forwards}
+.boot-t svg{animation:boot-in .12s linear calc(var(--d)*1s) both}
+.boot i{position:absolute;left:50%;bottom:50%;width:1px;height:60vh;background:#fff;animation:boot-line .65s cubic-bezier(.3,1.25,.5,1) both,boot-gone .3s ease-in 0.85s forwards}
 .boot-a,.boot-b{position:absolute;inset:0}
-.boot-a{animation:boot-walk calc(var(--k)*2.2s) linear calc(var(--k)*1.05s) both}
-.boot-b{animation:boot-far calc(var(--k)*2.60s) linear calc(var(--k)*1.05s) both}
-.boot img{position:absolute;left:50%;top:50%;width:13%;height:auto;max-width:none;margin:-13% 0 0 -6.5%;filter:brightness(1.6);animation:boot-drop calc(var(--k)*.65s) cubic-bezier(.3,1.25,.5,1) both}
+.boot-a{animation:boot-walk 2.2s linear 1.05s both}
+.boot-b{animation:boot-far 2.60s linear 1.05s both}
+.boot img{position:absolute;left:50%;top:50%;width:13%;height:auto;max-width:none;margin:-13% 0 0 -6.5%;filter:brightness(1.6);animation:boot-drop .65s cubic-bezier(.3,1.25,.5,1) both}
 .boot-open{pointer-events:none;opacity:0;transition:opacity .45s ease .4s}
 .boot-open .boot-web{transform:scale(9);animation:none;transition:transform .85s cubic-bezier(.7,0,.9,.5)}
-.boot-page{--k:.4;z-index:90;pointer-events:none;animation:boot-lift 2.1s cubic-bezier(.7,0,.2,1) both}
-.boot-page .boot-web{width:min(60vw,19rem)}
 @keyframes boot-out{from{transform:scale(0)}}
 @keyframes boot-in{from{opacity:0}}
 @keyframes boot-drop{from{transform:translateY(-90vh)}}
@@ -57,7 +55,6 @@
 @keyframes boot-walk{to{transform:rotate(1447deg)}}
 @keyframes boot-far{0%{transform:none}4%{transform:translateX(7.5%)}84%{transform:translateX(45.0%)}100%{transform:none}}
 @keyframes boot-shake{0%,100%{transform:none}15%{transform:rotate(2.2deg) scale(1.03)}35%{transform:rotate(-1.8deg) scale(.985)}55%{transform:rotate(1.1deg) scale(1.012)}75%{transform:rotate(-.5deg)}}
-@keyframes boot-lift{0%,76%{clip-path:inset(0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
 </style>
   </head>
   <body>

@@ -1,19 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { setReady } from "@/lib/ready";
 
-// The opening web is in index.html, so it shows before any of this code arrives.
-const boot = typeof document === "undefined" ? null : document.getElementById("boot");
-const web = boot?.innerHTML ?? "";
-
-/** Opens the page once it has loaded and the web is finished, then spins a quick web between pages. */
+/** The opening web is written in index.html, so it shows before any of this code arrives. This lets the page in once the web is done. */
 export function WebLoader() {
-  const path = useRouterState({ select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname });
-  const [turn, setTurn] = useState(0);
-  const last = useRef(path);
-
   useEffect(() => {
-    if (!boot?.isConnected) return setReady();
+    const boot = document.getElementById("boot");
+    if (!boot) return setReady();
     let gone = false;
     const timers: number[] = [];
     const after = (ms: number) => new Promise<void>((r) => { timers.push(window.setTimeout(r, ms)); });
@@ -29,12 +21,5 @@ export function WebLoader() {
     });
     return () => { gone = true; timers.forEach(clearTimeout); };
   }, []);
-
-  useEffect(() => {
-    if (last.current === path) return;
-    last.current = path;
-    setTurn((t) => t + 1);
-  }, [path]);
-
-  return turn > 0 ? <div key={turn} aria-hidden="true" className="boot boot-page no-print" dangerouslySetInnerHTML={{ __html: web }} /> : null;
+  return null;
 }
