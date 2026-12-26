@@ -1,7 +1,7 @@
 // Runs after `vite build`: writes each page's text into its own HTML file, so search engines, link
 // previews and tools that don't run JavaScript can read it. Visitors with JavaScript never see this
 // copy: the inline script hides it before first paint and React renders into #root as before.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -28,6 +28,15 @@ try {
       const url = esc(SITE + route);
       page = swap(page, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
       page = swap(page, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
+      // Each project shares with its own card. The rest use the home page's.
+      const slug = route.match(/^\/work\/(.+)$/)?.[1];
+      if (slug) {
+        await access(path.join(dist, "og", `${slug}.jpg`));
+        const card = esc(`${SITE}/og/${slug}.jpg`);
+        page = swap(page, /<meta property="og:image" [^>]*>/, `<meta property="og:image" content="${card}" />`);
+        page = swap(page, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${card}" />`);
+        page = swap(page, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(title ?? slug)}" />`);
+      }
       if (title) {
         page = swap(page, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
         page = swap(page, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}" />`);
