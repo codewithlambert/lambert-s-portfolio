@@ -20,7 +20,7 @@ const PINS = [
 const ROUTE = [[-0.34, 0.42], [-0.04, 0.6], [0.26, 0.5], [0.54, 0.3], [0.74, 0.42], [0.64, 0.68], [0.46, 0.7], [0.38, 0.6]];
 
 // A slow frame counts as at most this long, so a slow phone plays the show slower and never skips it.
-const STEP = 50;
+const STEP = 100;
 const noise = (i: number, j: number) => {
   const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
   return v - Math.floor(v) - 0.5;

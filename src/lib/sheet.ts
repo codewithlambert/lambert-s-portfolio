@@ -11,7 +11,7 @@ export type P = { x: number; y: number };
 const MARGIN = 24;
 const COLS = 16, ROWS = 26, WIDE = COLS + 1, COUNT = WIDE * (ROWS + 1);
 const DEPTH = 1400;
-const H = 1 / 120;
+const H = 1 / 90;
 
 /** When each web reaches the paper, in ms. The first one meets it in the middle of its flight. */
 export const HITS = [2300, 3900, 5400, 6700];
@@ -151,7 +151,7 @@ export function makeCloth(w: number, h: number, home: P, tilt: number, route: P[
       const fight = Math.sin(t * Math.PI) * (1 - t) * 48 * size, spin = (age - HITS[i]) / 62;
       pos[n * 3] = from[0] + (wall[n * 2] - from[0]) * g + Math.sin(spin) * fight; pos[n * 3 + 1] = from[1] + (wall[n * 2 + 1] - from[1]) * g + (i ? 0 : Math.sin(g * Math.PI) * 130 * size) + Math.cos(spin * 0.8) * fight; pos[n * 3 + 2] = from[2] * (1 - g) + Math.sin(spin * 1.3) * fight * 1.5;
     });
-    for (let turn = 0; turn < 7; turn++) {
+    for (let turn = 0; turn < 6; turn++) {
       hold();
       for (let i = 0; i < ties.length; i += 4) {
         const a = ties[i] * 3, b = ties[i + 1] * 3, dx = pos[b] - pos[a], dy = pos[b + 1] - pos[a + 1], dz = pos[b + 2] - pos[a + 2];
