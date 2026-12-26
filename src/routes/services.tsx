@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
-import { Newspaper } from "@/components/Newspaper";
+import { Newsflash } from "@/components/Newsflash";
 import { AskDemo } from "@/components/services/AskDemo";
 import { GuessDemo } from "@/components/services/GuessDemo";
 import { OrderDemo } from "@/components/services/OrderDemo";
@@ -114,7 +114,7 @@ function ServicesPage() {
             </nav>
             <p className="page-lead mt-8 lg:mt-12">pick one. every section has something to press, so you can see how I work before you message me.</p>
           </div>
-          <Newspaper />
+          <Newsflash />
         </header>
 
         <div className="px-2 sm:px-4">
