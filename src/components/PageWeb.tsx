@@ -105,7 +105,7 @@ export function PageWeb() {
       if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
       else window.scrollTo({ top: 0, behavior: "instant" });
     };
-    burst.run = (covered) => travel(window.innerWidth / 2, window.innerHeight / 2, covered, 460);
+    burst.run = (covered) => travel(window.innerWidth / 2, window.innerHeight / 2, covered, 700);
 
     const click = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
