@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navigation } from "@/components/Navigation";
+import { LagosClock } from "@/components/LagosClock";
 import { Silk, SilkField, strum, type SilkHandle } from "@/components/Silk";
 import { submitForm } from "@/lib/submitForm";
 import { EMAIL, whatsapp } from "@/lib/contact";
@@ -48,7 +49,7 @@ function Message() {
     const form = e.currentTarget;
     if (read(form, "bot-field") || status === "sending") return;
     const [name, email, message] = ["name", "email", "message"].map((f) => read(form, f));
-    setText(`hey lambert, I'm ${name}. ${message}`);
+    setText(`hey lambert, my name is ${name}. I need ${message}`);
     setStatus("sending");
     const ok = await submitForm({ subject: "New message · lambert.", form_type: "contact", name, email, message });
     setStatus(ok ? "sent" : "failed");
@@ -69,8 +70,9 @@ function Message() {
       <div className="relative">
         <h1 className="page-title max-w-[8ch]">pull a thread.</h1>
         <p className="page-lead mt-6 pr-16 lg:mt-8 lg:pr-0">you have something that needs to exist. tell me what it is, and I'll tell you how it gets built.</p>
+        <LagosClock className="mt-7 max-w-[30rem] pr-16 text-lg leading-snug text-muted-foreground lg:pr-0 lg:text-xl" />
 
-        <div className="mt-14 lg:mt-20 lg:max-w-[60%]">
+        <div className="mt-12 lg:mt-16 lg:max-w-[62%]">
           {status === "sent" ? (
             <div role="status">
               <p className="block-title">got it.</p>
@@ -79,9 +81,10 @@ function Message() {
           ) : (
             <form onSubmit={send} onInput={count} className="flex flex-col gap-9">
               <Trap />
-              <SilkField label="who's this?" name="name" autoComplete="name" placeholder="your name" />
-              <SilkField label="what needs to exist?" name="message" long placeholder="say it how you'd say it out loud" />
-              <SilkField label="where do I write back?" name="email" type="email" autoComplete="email" placeholder="your email" />
+              <p className="text-[clamp(1.6rem,3vw,2.75rem)] font-semibold leading-none tracking-[-0.035em]">lambert, how far?</p>
+              <SilkField inline label="my name is" name="name" autoComplete="name" placeholder="your name" />
+              <SilkField inline label="I need" name="message" long placeholder="an app, a site, anything" />
+              <SilkField inline label="reply me at" name="email" type="email" autoComplete="email" placeholder="your email" />
               <div>
                 <button type="submit" disabled={status === "sending"} className="btn btn-solid disabled:opacity-60">{status === "sending" ? "sending" : "send it"}</button>
                 {status === "failed" && <Failed text={text} />}

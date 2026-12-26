@@ -38,7 +38,7 @@ export function Newspaper({ className = "" }: { className?: string }) {
       </svg>
       <div aria-hidden="true" className="news-back" style={{ clipPath: BACK }} />
       <div className="news-page" style={{ clipPath: FRONT }}>
-        <p className="news-name">The Daily Carryover</p>
+        <p className="news-name">The Daily Lambert</p>
         <p className="news-date"><span>Port Harcourt</span><span>{date}</span><span className="hidden sm:inline">Free</span></p>
         <h2 className="news-head">Nobody cares who you are until they can see you</h2>
         <div className="news-story">

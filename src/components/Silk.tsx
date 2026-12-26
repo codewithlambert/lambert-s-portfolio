@@ -45,10 +45,10 @@ export const strum = (silk: RefObject<SilkHandle>) => (e: PointerEvent<HTMLEleme
   silk.current?.pluck((e.clientX - box.left) / box.width, 0.6);
 };
 
-type FieldProps = { label: string; long?: boolean } & InputHTMLAttributes<HTMLInputElement>;
+type FieldProps = { label: string; long?: boolean; inline?: boolean } & InputHTMLAttributes<HTMLInputElement>;
 
 /** A form field written on a thread: every key shakes it under the letter you just typed. */
-export function SilkField({ label, long, ...rest }: FieldProps) {
+export function SilkField({ label, long, inline, ...rest }: FieldProps) {
   const silk = useRef<SilkHandle>(null);
   const onInput = (e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const el = e.currentTarget;
@@ -61,7 +61,7 @@ export function SilkField({ label, long, ...rest }: FieldProps) {
     }
   };
   return (
-    <label className="silk-field">
+    <label className={`silk-field ${inline ? "silk-inline" : ""}`}>
       <span>{label}</span>
       {long ? (
         <textarea name={rest.name} rows={1} required placeholder={rest.placeholder} onInput={onInput} />
