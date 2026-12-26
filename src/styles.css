@@ -367,22 +367,24 @@
   .knit { fill: none; stroke-width: 8; stroke-linecap: round; }
   .knit path { animation: appear 0.01s linear both; }
 
-  /* What people say: everybody on one web (components/Voices.tsx). */
-  .voices { position: relative; height: clamp(24rem, 112vw, 30rem); }
-  .voices svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; }
-  .voices svg path { vector-effect: non-scaling-stroke; stroke-width: 1.4; transition: stroke-width 0.3s; }
-  .voices svg [data-on="true"] { stroke-width: 3.5; }
-  .voices svg .voices-ring { stroke-width: 1; opacity: 0.42; }
-  .voices-spider { position: absolute; z-index: 1; width: clamp(2.2rem, 8%, 3.4rem); height: auto; max-width: none; filter: brightness(1.7); pointer-events: none; }
-  .voices-name { position: absolute; z-index: 2; width: max-content; max-width: 10rem; border: 1.5px solid #fff; border-radius: 1.4rem; background: #000; padding: 0.6rem 1rem; font-size: 1.05rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-align: center; text-wrap: balance; will-change: transform; transition: background 0.25s, color 0.25s; }
-  .voices-name:hover, .voices-name[aria-pressed="true"] { background: #fff; color: #000; }
+  /* What people say, written into a web by the spider (components/Voices.tsx). */
+  .voices { overflow: hidden; padding-top: 7rem; }
+  .voices-web { position: relative; display: grid; place-items: center; min-height: min(78svh, 40rem); margin: -1rem 0 3.5rem; padding: 5rem 1.25rem 9rem; }
+  .voices-web canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 48%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 50% 48%, #000 45%, transparent 100%); }
+  .voices-line { position: relative; max-width: 11.5em; margin-bottom: 1.5rem; font-size: clamp(2.6rem, 11.5vw, 4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.055em; text-align: center; text-wrap: balance; }
+  .voices-line span { display: inline-block; line-height: 1; }
+  .voices-who { position: absolute; inset: auto 1.25rem 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .voices-who b { display: block; font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.04em; }
+  .voices-who p span { display: block; margin-top: 0.25rem; color: hsl(0 0% 72%); }
+  .voices-spider { position: absolute; left: 0; top: 0; z-index: 1; width: clamp(2.6rem, 5vw, 4.5rem); height: auto; max-width: none; opacity: 0; filter: brightness(1.7) drop-shadow(0 0 6px #000); pointer-events: none; }
+  .voices-names { display: flex; flex-direction: column; align-items: flex-start; }
+  .voices-names button { width: 100%; padding: 0.65rem 0; text-align: left; font-size: 1.35rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; color: hsl(0 0% 58%); transition: color 0.2s; }
+  .voices-names button:hover, .voices-names button[aria-pressed="true"] { color: #fff; }
+  .voices-names button span { display: block; font-size: 1.05rem; font-weight: 400; letter-spacing: 0; }
   .voices-words { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.35s ease, visibility 0.35s; }
   .voices-words[data-on="true"] { visibility: visible; opacity: 1; transition-delay: 0.12s; }
-  .voices-words blockquote { max-width: 40ch; font-size: clamp(1.2rem, 1.75vw, 1.7rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.015em; }
-  .voices-words figcaption { margin-top: 1.75rem; }
-  .voices-words b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.05em; }
-  .voices-words figcaption span { display: block; margin-top: 0.4rem; font-size: 1.1rem; color: hsl(0 0% 68%); }
-  @media (min-width: 1024px) { .voices { height: 41rem; } .voices-name { max-width: 13rem; padding: 0.8rem 1.35rem; font-size: 1.4rem; } }
+  .voices-words blockquote { max-width: 46ch; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.5; letter-spacing: -0.012em; }
+  @media (min-width: 1024px) { .voices { padding-top: 11rem; } .voices-web { min-height: min(92svh, 58rem); margin: -2rem 0 4rem; } .voices-line { font-size: min(7.4vw, 8.25rem); } .voices-who { inset: auto 3rem 1.5rem; flex-direction: row; align-items: center; gap: 2.5rem; } .voices-who b { font-size: 2.1rem; } .voices-names button { font-size: 1.75rem; } }
 
   .scene-still :is(.dish, .grow-cut) { width: min(100%, 30rem); }
   @media (min-width: 1024px) { .kwe { inset: 7rem 3rem auto; } }

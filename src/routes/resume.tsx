@@ -78,13 +78,13 @@ function ResumePage() {
           </header>
 
           <p className="mt-5 max-w-[68ch] print:mt-[3.4mm] print:max-w-none">
-            Computer science student who fine-tunes small language models and ships AI products people use. Founder of Lynktern,
+            Computer science student who fine-tunes small language models and ships AI products people use. Founder and CEO of Lynktern,
             a study and internship platform with 445 registered students. I design, build, deploy and evaluate the whole thing.
           </p>
 
           <Part title="Experience">
             <Entry
-              name="Lynktern" role="founder and engineer" when="June 2026 to present" href="https://lynktern.pro"
+              name="Lynktern" role="founder and CEO" when="June 2026 to present" href="https://lynktern.pro"
               points={[
                 "Built and run an AI platform for Nigerian students: courses, study tools, internship logbooks, reports and placement matching.",
                 "Built a tutor that searches a student's own notes by keyword and meaning (pgvector) and cites the page behind each answer.",

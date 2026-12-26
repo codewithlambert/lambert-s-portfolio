@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SpiderMark } from "./SpiderMark";
-import { Menu, Home, LayoutGrid, User, Mail, Clapperboard } from "lucide-react";
+import { Menu, Home, LayoutGrid, User, Mail, Clapperboard, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -119,6 +119,7 @@ export function Navigation() {
             { label: "home", icon: Home, to: "/" },
             { label: "work", icon: LayoutGrid, to: "/work" },
             { label: "motion", icon: Clapperboard, to: "/motion" },
+            { label: "services", icon: Wrench, to: "/services" },
             { label: "about", icon: User, to: "/about" },
             { label: "contact", icon: Mail, to: "/contact" },
           ].map(({ label, icon: Icon, to }) => {
@@ -158,8 +159,8 @@ export function Navigation() {
                     stiffness: 500,
                     damping: 25,
                   }}
-                  className={`relative z-10 flex h-12 items-center justify-center gap-2 px-3 text-xs font-medium ${
-                    active ? "text-black" : "text-white/45"
+                  className={`relative z-10 flex h-12 items-center justify-center gap-1.5 text-xs font-medium ${
+                    active ? "px-3 text-black" : "px-2 text-white/45"
                   }`}
                 >
                   <Icon size={19} strokeWidth={active ? 2.5 : 1.8} />

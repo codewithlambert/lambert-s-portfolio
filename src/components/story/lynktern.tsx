@@ -83,7 +83,7 @@ export const lynktern: StoryData = {
     { bg: "#12c98f", ink: "#00231a", title: "so I let students write the way they talk.", text: "type what happened, however it comes out. it writes the entry your school wants.", art: <Rewrite />, hold: 13000 },
     { bg: "#0a1f18", ink: "#d8fbec", title: "then it had to stop guessing.", text: "a tutor that makes things up is worse than no tutor. this one answers from your own notes and points at the page.", art: <Cited />, hold: 10000 },
     { bg: "#f2c14e", ink: "#1f1500", title: "the logbook was one pocket.", text: "a student carries a lot more than siwes. so lynktern grew until the whole degree fit inside.", art: <Pack />, hold: 9500 },
-    { bg: "#12c98f", ink: "#00231a", title: "students signed up.", text: "jessica and I started it. I write the code, so when it breaks the night before an exam, my phone is the one that rings.", art: <Count to={445} />, place: "top" },
+    { bg: "#12c98f", ink: "#00231a", title: "students signed up.", text: "I started it alone. jessica joined later and did so much she became my co-founder. I still write the code, so when it breaks the night before an exam, my phone is the one that rings.", art: <Count to={445} />, place: "top" },
     { bg: "#0b4633", ink: "#e9fff5", title: "your whole degree. one bag.", text: "next.js, supabase, and an ai tutor that shows you the page.", art: <img src="/lynktern-logo.svg" alt="" width={480} height={480} className="m-auto h-auto w-[min(70%,46vh)]" /> },
   ],
 };
