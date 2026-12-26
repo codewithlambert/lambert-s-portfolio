@@ -85,6 +85,26 @@ function Row({ project: p }: { project: Project }) {
   );
 }
 
+const DESIGNS = [
+  { slug: "tendon", title: "tendon", desc: "a made-up AI that does the job instead of talking about it. hand it something." },
+  { slug: "yonda", title: "yonda", desc: "a made-up VR headset. put it on and stand on a Lagos bridge with no traffic." },
+];
+
+// These are standalone pages in /public, so a plain link and not a router one.
+function Design({ design: d }: { design: (typeof DESIGNS)[number] }) {
+  return (
+    <li>
+      <a href={`/designs/${d.slug}/index.html`} className="group block">
+        <span className="block overflow-hidden rounded-2xl bg-white/10">
+          <img src={`/designs/${d.slug}/cover.webp`} alt="" width={1200} height={750} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+        </span>
+        <span className="mt-5 block text-2xl font-bold tracking-[-0.04em] lg:text-4xl">{d.title}</span>
+        <span className="mt-1.5 block max-w-[44ch] text-lg leading-snug text-muted-foreground group-hover:text-foreground">{d.desc}</span>
+      </a>
+    </li>
+  );
+}
+
 function WorkPage() {
   const isCaseStudy = useMatchRoute()({ to: "/work/$projectId", fuzzy: false });
   if (isCaseStudy) return <Outlet />;
@@ -105,6 +125,12 @@ function WorkPage() {
           <section className="sect split">
             <h2 className="block-title">also mine.</h2>
             <ul>{PROJECTS.filter((p) => !shown.has(p.slug)).map((p) => <Row key={p.slug} project={p} />)}</ul>
+          </section>
+
+          <section id="designs" className="sect scroll-mt-24">
+            <h2 className="block-title">designs.</h2>
+            <p className="mt-5 max-w-[46ch] text-lg text-muted-foreground lg:text-xl">landing pages for things that don't exist yet. open one and use it, they're real pages.</p>
+            <ul className="mt-10 grid gap-x-3 gap-y-10 md:grid-cols-2 lg:mt-14">{DESIGNS.map((d) => <Design key={d.slug} design={d} />)}</ul>
           </section>
 
           <section className="sect">
