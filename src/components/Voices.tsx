@@ -50,7 +50,7 @@ export function Voices() {
   useEffect(() => {
     const box = stage.current!, el = canvas.current!, ctx = el.getContext("2d")!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0, last = 0, age = 0, shake = 0, seen = false, W = 0, H = 0;
+    let frame = 0, last = 0, age = 0, shake = 0, seen = false, W = 0, H = 0, mid = 0;
     let words: { el: HTMLElement; x: number; y: number; w: number; h: number; from: number; to: number }[] = [];
     let total = 1, end = 1;
     const tip = { x: 0, y: 0 };
@@ -73,13 +73,16 @@ export function Voices() {
         return { el: node, x: r.left - base.left, y, w: r.width, h: r.height, from, to: run };
       });
       total = run || 1;
+      // The web is centred on the words, wherever the title leaves them.
+      const first = words[0], final = words[words.length - 1];
+      mid = first ? (first.y + final.y + final.h) / 2 : H / 2;
       end = Math.min(3600, 1100 + total * 0.95);
     };
 
     const point = (s: number, r: number) => {
-      const { a, k } = spokes[s % SPOKES], far = Math.hypot(W, H) * 0.56;
+      const { a, k } = spokes[s % SPOKES], far = Math.hypot(W, H) * 0.6;
       const d = (r / RINGS) ** 1.18 * far * k;
-      let x = W / 2 + Math.cos(a) * d, y = H * 0.48 + Math.sin(a) * d * 0.86;
+      let x = W / 2 + Math.cos(a) * d, y = mid + Math.sin(a) * d * 0.86;
       if (shake > 0.01) {
         // Shakes hardest around the spider's feet.
         const near = Math.exp(-Math.hypot(x - tip.x, y - tip.y) / 260), wave = Math.sin(age / 24 - Math.hypot(x - tip.x, y - tip.y) / 22);
@@ -102,7 +105,7 @@ export function Voices() {
       ctx.beginPath();
       for (let r = 1; r <= RINGS; r++) for (let s = 0; s < SPOKES; s++) {
         const a = point(s, r), b = point(s + 1, r), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx + (W / 2 - mx) * 0.07, my + (H * 0.48 - my) * 0.07, b.x, b.y);
+        ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx + (W / 2 - mx) * 0.07, my + (mid - my) * 0.07, b.x, b.y);
       }
       ctx.stroke();
 
@@ -172,10 +175,10 @@ export function Voices() {
   const now = VOICES[open];
   return (
     <section className="voices">
-      <h2 className="display px-5 sm:px-8 lg:px-12">oh I think people wanna say sumn about me</h2>
       <div ref={stage} className="voices-web">
         <canvas ref={canvas} aria-hidden="true" />
-        <p ref={text} key={open} className="voices-line" aria-hidden="true">{now.line.split(" ").map((w, i) => <Fragment key={i}><span>{w}</span> </Fragment>)}</p>
+        <h2 className="voices-title">oh I think people wanna say sumn about me</h2>
+        <p ref={text} key={open} className="voices-line" aria-hidden="true">{`“${now.line}”`.split(" ").map((w, i) => <Fragment key={i}><span>{w}</span> </Fragment>)}</p>
         <img ref={spider} src="/spider-mark.webp" alt="" width={108} height={200} className="voices-spider" />
         <div className="voices-who">
           <p><b>{now.name}</b><span>{now.role}</span></p>
