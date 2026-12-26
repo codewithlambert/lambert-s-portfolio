@@ -145,7 +145,7 @@ export function Newsflash() {
         const pull = held === 0 ? 0 : held === 1 ? 46 : 240;
         spin += ((rest - angle) * pull - spin * (held === 1 ? 3.4 : 17)) * dt;
         if (held) angle += spin * dt;
-        draw({ age, w, h, x: box.left + w / 2, y: box.top + h / 2, route, tilt, angle, held });
+        draw({ age, w, h, x: box.left + w / 2, y: box.top + h / 2, route, tilt, angle, held, scrolled: first.top - box.top });
         while (fired < PINS.length && age >= PINS[fired].hit - FLY) pin(fired++);
         if (age < END) frame = requestAnimationFrame(tick);
         else land();

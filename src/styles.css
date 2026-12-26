@@ -189,6 +189,11 @@
   .hang[data-gone="true"] .hang-parcel { transform: translateX(-50%) scale(1); }
   @media (min-width: 1024px) { .hang { --start: 2rem; width: min(24vw, 22rem); right: 3rem; } }
 
+  /* The startup's name behind its logo (about page). */
+  .company { position: relative; container-type: inline-size; }
+  .company span { display: block; margin: 0 -0.04em; font-size: 29.4cqw; font-weight: 700; line-height: 0.95; letter-spacing: -0.065em; white-space: nowrap; color: #0ba877; }
+  .company img { position: relative; width: 40cqw; min-width: 9rem; height: auto; margin: -12.5cqw auto 0; }
+
   /* Services chapters. */
   .chapter { position: relative; overflow: hidden; border-radius: 1.75rem; background: var(--paper); color: var(--ink); padding: 2rem 1.25rem 2.25rem; scroll-margin-top: 5.5rem; transition: background-color 0.6s ease, color 0.6s ease; }
   .chapter + .chapter { margin-top: 0.75rem; }

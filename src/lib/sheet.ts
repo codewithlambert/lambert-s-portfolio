@@ -35,7 +35,7 @@ export function curve(points: P[], count: number) {
   });
 }
 
-type State = { age: number; w: number; h: number; x: number; y: number; route: P[]; tilt: number; angle: number; held: number };
+type State = { age: number; w: number; h: number; x: number; y: number; route: P[]; tilt: number; angle: number; held: number; scrolled: number };
 
 const VERT = `
 attribute vec4 at; attribute vec3 look; varying vec2 uv; varying float lit;
@@ -96,7 +96,7 @@ export function makeSheet(canvas: HTMLCanvasElement, picture: HTMLImageElement) 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  return ({ age, w, h, x, y, route, tilt, angle, held }: State) => {
+  return ({ age, w, h, x, y, route, tilt, angle, held, scrolled }: State) => {
     const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
@@ -112,7 +112,7 @@ export function makeSheet(canvas: HTMLCanvasElement, picture: HTMLImageElement) 
     const go = Math.max(0, Math.min(1, free + Math.sin(free * Math.PI * 5) * 0.028));
     const i = Math.min(route.length - 2, Math.floor(go * (route.length - 1))), f = go * (route.length - 1) - i;
     const cx = route[i].x + (route[i + 1].x - route[i].x) * f + Math.sin(sec * 3.1) * 14;
-    const cy = route[i].y + (route[i + 1].y - route[i].y) * f + Math.sin(sec * 4.3) * 20;
+    const cy = route[i].y + (route[i + 1].y - route[i].y) * f + Math.sin(sec * 4.3) * 20 - scrolled;
     const calm = smooth((free - 0.72) / 0.28);
     const rx = -Math.PI * 2 * smooth((free - 0.1) / 0.62) + Math.sin(sec * 3.4) * 0.5 * (1 - calm * 0.6);
     const ry = Math.sin(sec * 2.5 + 0.6) * 0.85 * (1 - calm * 0.7);

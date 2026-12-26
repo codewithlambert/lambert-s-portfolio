@@ -124,8 +124,11 @@ function AboutPage() {
                 <p className="mt-2 max-w-[48ch] text-lg leading-relaxed">lynktern reads students' handwritten logbooks, so I had to care about this. the note above is a made-up example.</p>
               </div>
             </article>
-            <article className="flex flex-col rounded-[1.75rem] p-6 lg:col-span-7 lg:p-8" style={panel("#12c98f", "#00231a")}>
-              <img src="/lynktern-logo.svg" alt="lynktern logo, a smiling green backpack" width={480} height={480} loading="lazy" className="h-auto w-44 lg:w-64" />
+            <article className="flex flex-col overflow-hidden rounded-[1.75rem] p-6 lg:col-span-7 lg:p-8" style={panel("#12c98f", "#00231a")}>
+              <div className="company">
+                <span aria-hidden="true">Lynktern</span>
+                <img src="/lynktern-logo.svg" alt="lynktern logo, a smiling green backpack" width={480} height={480} loading="lazy" />
+              </div>
               <h3 className="mt-auto pt-10 text-3xl font-bold leading-none tracking-[-0.04em] lg:text-5xl">{STUDENTS} students. one of me.</h3>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">that's how many signed up to lynktern, my startup. when it breaks the night before an exam, nobody else is coming to fix it. I'll look after yours the same way.</p>
               <a href="https://lynktern.pro" target="_blank" rel="noopener noreferrer" className="deck-link mt-5 self-start text-lg font-semibold">see lynktern</a>

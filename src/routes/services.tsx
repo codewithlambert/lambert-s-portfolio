@@ -48,9 +48,9 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-type ChapterProps = { id: string; title: string; paper: string; ink: string; lead: string; more: string; tools: string; proof?: ReactNode; children: ReactNode };
+type ChapterProps = { id: string; title: string; paper: string; ink: string; lead: string; more: string; proof?: ReactNode; children: ReactNode };
 
-function Chapter({ id, title, paper, ink, lead, more, tools, proof, children }: ChapterProps) {
+function Chapter({ id, title, paper, ink, lead, more, proof, children }: ChapterProps) {
   return (
     <section id={id} className="chapter" style={{ "--paper": paper, "--ink": ink } as CSSProperties}>
       <h2>{title}</h2>
@@ -58,7 +58,6 @@ function Chapter({ id, title, paper, ink, lead, more, tools, proof, children }: 
         <div>
           <p className="text-xl font-semibold leading-snug tracking-[-0.02em] lg:text-2xl">{lead}</p>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">{more}</p>
-          <p className="mt-6 max-w-[46ch] opacity-75">{tools}</p>
           {proof && <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-lg font-semibold">{proof}</div>}
         </div>
         <div className="min-w-0">{children}</div>
@@ -83,7 +82,6 @@ function Websites() {
       ink={site.ink}
       lead="a site that looks like your business, not a template."
       more="this section is wearing the colours of the site beside it. pick another and it changes, because no two businesses should look alike. it's fast, easy to read on a phone, and has nothing on it you can't stand behind."
-      tools="next.js, react, tailwind css"
     >
       <div role="group" aria-label="sites I've built" className="flex flex-wrap gap-2">
         {SITES.map((s, i) => (
@@ -125,7 +123,6 @@ function ServicesPage() {
             ink="#00231a"
             lead="it answers from your own documents, and every answer hangs on a thread to where it came from."
             more="assistants, search over your files, reading photos and scans. if the answer isn't there, it says so and gets a person. there's a backup for when one ai provider goes down."
-            tools="python, fastapi, pgvector, gemini, groq, mistral"
             proof={<><Story slug="lynktern">lynktern's tutor works like this</Story></>}
           >
             <AskDemo />
@@ -138,7 +135,6 @@ function ServicesPage() {
             ink="#ffffff"
             lead="I take a small model, teach it your task, and prove it got better."
             more="I build the data, train it, compare it with doing nothing, and tell you what still fails. this one still leaves some pidgin words untranslated going back to english, and I published that too."
-            tools="pytorch, lora, hugging face, scikit-learn"
             proof={<><Story slug="naija-pidgin-lm">read the story</Story><a href="https://github.com/codewithlambert/naija-pidgin-lm" target="_blank" rel="noopener noreferrer" className="deck-link">check the code</a></>}
           >
             <GuessDemo />
@@ -151,7 +147,6 @@ function ServicesPage() {
             ink="#ffffff"
             lead="the customer, the staff and you, all looking at the same thing at the same time."
             more="full products and back offices: orders, stock, customers, payments, staff roles and reports. who can see what is enforced in the database, not hidden on the screen."
-            tools="next.js, react, typescript, supabase, postgresql"
             proof={<><Story slug="cha-chow">cha chow</Story><Story slug="ada-atelier">ada atelier</Story><Story slug="lynktern">lynktern</Story></>}
           >
             <OrderDemo />
