@@ -17,6 +17,37 @@ export type MotionPiece = {
 
 export const MOTION: MotionPiece[] = [
   {
+    slug: "every-idea",
+    title: "every idea starts as a dot",
+    client: "pinterest concept",
+    year: "2026",
+    duration: "1:04",
+    format: "16:9 · 1080p",
+    desc:
+      "an unofficial concept ad for pinterest. one red dot runs through the whole film: it opens the search, saves the pin, builds the board and sends it to a friend, then turns into the logo at the end.",
+    role: ["creative direction", "motion design", "kinetic typography", "product ui animation", "sound design"],
+    tools: [],
+    video: "/motion/pinterest-every-idea.mp4",
+    loop: "/motion/pinterest-every-idea-loop.mp4",
+    poster: "/motion/pinterest-every-idea.jpg",
+    featured: true,
+  },
+  {
+    slug: "kalka",
+    title: "your agent drafts it. you make it yours.",
+    client: "kalka concept",
+    year: "2026",
+    duration: "1:00",
+    format: "16:9 · 1080p",
+    desc:
+      "an unofficial concept film for kalka, an open source design tool. an agent sketches a page for some very loud headphones, then you take over: drop in a player, drag the colours, flip it to dark, and pull the layers apart.",
+    role: ["creative direction", "motion design", "kinetic typography", "product ui animation", "sound design"],
+    tools: [],
+    video: "/motion/kalka-film.mp4",
+    loop: "/motion/kalka-film-loop.mp4",
+    poster: "/motion/kalka-film.jpg",
+  },
+  {
     slug: "whole-degree",
     title: "your whole degree, finally figured out",
     client: "lynktern",
@@ -30,7 +61,6 @@ export const MOTION: MotionPiece[] = [
     video: "/motion/lynktern-whole-degree.mp4",
     loop: "/motion/reel-loop.mp4",
     poster: "/motion/lynktern-whole-degree.jpg",
-    featured: true,
   },
   {
     slug: "cha-chow",

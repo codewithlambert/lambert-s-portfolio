@@ -133,7 +133,7 @@ function WorkPage() {
               <h2 className="block-title">and the films.</h2>
               <Link to="/motion" className="text-link">all of the motion work</Link>
             </div>
-            <div className="mt-10 grid gap-x-3 gap-y-10 md:grid-cols-3 lg:mt-14">{MOTION.map((piece) => <MotionCard key={piece.slug} piece={piece} />)}</div>
+            <div className="mt-10 grid gap-x-3 gap-y-10 md:grid-cols-6 lg:mt-14">{MOTION.map((piece, i) => <div key={piece.slug} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}><MotionCard piece={piece} /></div>)}</div>
           </section>
 
           <section className="sect">

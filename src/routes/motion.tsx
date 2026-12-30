@@ -64,7 +64,7 @@ function MotionPage() {
               </div>
             </div>
           ))}
-          <div className="card-surface flex flex-col justify-between p-6 sm:p-8 scroll-fade-in">
+          <div className={`card-surface flex flex-col justify-between p-6 sm:p-8 scroll-fade-in ${rest.length % 2 ? "" : "md:col-span-2"}`}>
             <div>
               <p className="text-eyebrow">in the studio</p>
               <p className="mt-5 text-2xl font-semibold tracking-tight">more films on the way.</p>
